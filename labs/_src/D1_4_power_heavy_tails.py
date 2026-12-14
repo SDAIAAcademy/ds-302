@@ -5,11 +5,12 @@
 # %% [markdown]
 # # Lab 1.4 · Power by simulation for the search test
 #
-# Day 1 · Session 4 (Power for heavy-tailed metrics) · 25 min.
+# Day 1 · Session 4 (Sizing tests on heavy-tailed metrics) · 25 min.
 #
-# How many triggered customers does T-101 need to detect a 2% lift in revenue per customer? You answer twice:
-# with the two-sample formula, and by simulating the test on Sufrah's own revenue history, heavy tail included.
-# Then you turn customers into weeks of traffic and compare with orders per customer.
+# How many triggered customers does T-101 need to detect a 2% lift in revenue per customer? DS-205 gave you the
+# two-sample formula; here you write it for a relative lift, where the coefficient of variation decides, and check
+# it by simulating the test on Sufrah's own revenue history, heavy tail included. Then you measure how far a size
+# computed from a small sample can mislead, and turn customers into weeks of traffic for two candidate metrics.
 #
 # **AI policy: AI-off for the first attempt.** Compute the sample size yourself first; an assistant may review
 # your code afterwards.
@@ -19,11 +20,11 @@
 #
 # **Tasks**
 # - [ ] 1 · Revenue per triggered customer: mean, spread, tail (4')
-# - [ ] 2 · The formula: customers per arm for a 2% lift (5')
+# - [ ] 2 · The size from the coefficient of variation, for a 2% lift (5')
 # - [ ] 3 · Power by simulation at that size (7')
-# - [ ] 4 · A power curve and the size for 80% power (5')
+# - [ ] 4 · A power curve, and the size a small sample would give (5')
 # - [ ] 5 · Weeks of traffic needed, and the same for orders per customer (4')
-# - [ ] ✱ Stretch · Repeat with a 1% lift and say whether the test is worth running
+# - [ ] ✱ Stretch · Size on all customers instead of the triggered ones, and compare
 
 # %%
 import os, sys, subprocess
@@ -61,26 +62,30 @@ print(f"mean {r.mean():.1f} SAR, sd {r.std():.1f}, median {r.median():.1f}, max 
 print(f"share of revenue from the top 1% of customers: {top.head(len(r) // 100).sum() / r.sum():.1%}")
 
 # %% [markdown]
-# ## 2 · The formula (5')
+# ## 2 · The size from the coefficient of variation (5')
 #
-# For a two-sided test at level alpha with power 1 - beta and an absolute difference delta, each arm needs
-# n = 2 (z_{1-alpha/2} + z_{1-beta})^2 sigma^2 / delta^2.
+# DS-205's formula for an absolute difference delta is n = 2 (z_{1-alpha/2} + z_{1-beta})^2 sigma^2 / delta^2 per
+# arm. A lift is usually relative: delta = lift x mean. Dividing through by the mean leaves
+# n = 2 (z_{1-alpha/2} + z_{1-beta})^2 cv^2 / lift^2, where cv = sigma / mean is the coefficient of variation.
+# For a relative lift, the metric's cv is all that matters: its units and its level drop out.
 #
-# ✏️ **Exercise** · Write `n_formula(sd, delta, alpha=0.05, power=0.8)`.
+# ✏️ **Exercise** · Write `n_relative(cv, lift, alpha=0.05, power=0.8)`.
 
 # %%
-def n_formula(sd: float, delta: float, alpha: float = 0.05, power: float = 0.8) -> int:
+def n_relative(cv: float, lift: float, alpha: float = 0.05, power: float = 0.8) -> int:
     # BEGIN SOLUTION
     z = stats.norm.ppf(1 - alpha / 2) + stats.norm.ppf(power)
-    return int(np.ceil(2 * z ** 2 * sd ** 2 / delta ** 2))
+    return int(np.ceil(2 * z ** 2 * cv ** 2 / lift ** 2))
     # END SOLUTION
 
 
 # %%
 LIFT = 0.02
 delta = LIFT * r.mean()
+cv_rev = r.std() / r.mean()
+print(f"coefficient of variation of revenue: {cv_rev:.2f} (cv squared {cv_rev ** 2:.2f})")
 try:
-    n_star = n_formula(r.std(), delta)
+    n_star = n_relative(cv_rev, LIFT)
 except NotImplementedError:
     n_star = U.reference("d1_4_n_star")
 U.keep("d1_4_n_star", n_star)
@@ -142,10 +147,34 @@ plt.show()
 U.check(curve[-1] > curve[0], "power rises with n")
 
 # %% [markdown]
-# 🔍 **Look at** where the two curves differ. At these sizes the mean of 50,000 heavy-tailed values is close to
-# normal, so the formula holds; what it hides is that its sigma came from one sample, and a sample that missed a
-# few giant group orders gives a sigma, and a sample size, that are too small. Try the formula with the sd of a
-# 2,000-customer subsample.
+# At these sizes the mean of 50,000 heavy-tailed values is close to normal, so the formula holds. What it hides is
+# that its sigma came from one sample. Teams often size a test from a small extract. Draw 2,000 customers from the
+# history many times, size the test from each draw's cv, and look at the spread of the answers.
+
+# %%
+DRAWS, SUB = U.pick(200, 100), U.pick(2_000, 500)   # quick mode has a smaller history, so a smaller extract
+rng_sub = np.random.default_rng(144)
+sub_n = []
+for _ in range(DRAWS):
+    s_ = rng_sub.choice(values, SUB, replace=False)
+    cv_s = s_.std(ddof=1) / s_.mean()
+    try:
+        sub_n.append(n_relative(cv_s, LIFT))
+    except NotImplementedError:
+        sub_n = U.reference("d1_4_subsample")
+        break
+sub_n = [int(x) for x in sub_n]
+U.keep("d1_4_subsample", sub_n)
+p10, p50, p90 = np.percentile(sub_n, [10, 50, 90])
+short = np.mean(np.array(sub_n) < 0.8 * n_star)
+print(f"size from {SUB:,} customers: 10th percentile {p10:,.0f}, median {p50:,.0f}, 90th {p90:,.0f} per arm")
+print(f"{short:.0%} of the draws give a size below 80% of the full-history {n_star:,}")
+U.check(p50 < n_star, "the typical small sample misses the giant orders, so it gives a size that is too small")
+U.check(p90 / p10 > 1.3, "one small sample can give a size that is far too small or far too large")
+
+# %% [markdown]
+# 🔍 **Look at** the median: below the full-history size, because most small samples miss the few giant group
+# orders that carry the variance. Size heavy-tailed metrics on the longest history you have, and check by simulation.
 #
 # ## 5 · Weeks of traffic (4')
 #
@@ -162,8 +191,9 @@ def days_needed(n_per_arm: int, triggered_per_day: float) -> float:
 # %%
 per_day = pc.triggered.sum() / U.DAYS          # new triggered customers per day, roughly
 o = hist.orders_pre
+print(f"coefficient of variation of orders: {o.std() / o.mean():.2f}")
 try:
-    n_orders = n_formula(o.std(), LIFT * o.mean())
+    n_orders = n_relative(o.std() / o.mean(), LIFT)
     d_rev, d_ord = days_needed(n_star, per_day), days_needed(n_orders, per_day)
 except NotImplementedError:
     n_orders, d_rev, d_ord = U.reference("d1_4_days")
@@ -176,16 +206,18 @@ U.check(d_ord < d_rev, "orders per customer needs far less traffic than revenue 
 # Triggered customers do not arrive at a constant rate: most of the people who will ever search do so in the
 # first days, then the rate falls. Use the day count as a lower bound, and plan whole weeks.
 #
-# ## ✱ Stretch · A 1% lift
+# ## ✱ Stretch · All customers instead of the triggered ones
 #
-# Repeat steps 2 and 5 for a 1% lift. The sample size quadruples. Is a 28-day test of revenue worth running, or
-# is the answer "use orders, and the Day 2 methods"?
+# Repeat steps 1, 2 and 5 on `pc.revenue_pre` for every customer, searchers or not. Compare the coefficient of
+# variation, the size and the days. Which population should the plan be sized on, given that T-101 analyses
+# triggered customers only?
 
 # %% [markdown]
 # ## Checkpoint
 #
-# 1. Halving the minimum detectable effect multiplies the sample size by how much? <details><summary>Answer
-#    </summary>By four: n grows with 1 / delta squared.</details>
+# 1. Revenue has a coefficient of variation of 1.46, orders 1.03. For the same relative lift, how many times
+#    more customers does revenue need? <details><summary>Answer</summary>(1.46 / 1.03) squared, about 2.0: the
+#    size grows with the square of the coefficient of variation.</details>
 # 2. Why simulate when the formula exists? <details><summary>Answer</summary>The simulation uses the metric's real
 #    distribution and the real analysis (capping, triggering, a sequential plan), where the formula's assumptions
 #    may not hold.</details>

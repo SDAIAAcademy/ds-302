@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "ds-302",
   "code": "DS-302",
-  "version": "2027.2.0",
+  "version": "2027.3.0",
   "lang": "en",
   "title": {
     "en": "Online Experiments and A/B Testing",
@@ -56,7 +56,7 @@
     },
     {
       "id": "LO5",
-      "text": "Diagnose interference in a marketplace test and design a cluster or switchback alternative with its power, given a simulator in which treated customers take couriers from control customers",
+      "text": "Diagnose interference in a marketplace test and design a switchback alternative with its power, given a simulator in which treated customers take couriers from control customers",
       "level": "Performance",
       "evidence": "a memo quantifying the naive bias and the power of the new design"
     },
@@ -215,11 +215,11 @@
           "summary": "A primary metric that measures the goal, and guardrails for what an AI feature adds: latency, cost and harm"
         },
         {
-          "title": "Power for heavy-tailed metrics",
+          "title": "Sizing tests on heavy-tailed metrics",
           "outcomes": [
-            "Compute a sample size with the two-sample formula",
+            "Size a test for a relative lift from the metric's coefficient of variation",
             "Estimate power by simulation from historical data",
-            "Explain when the formula and the simulation disagree for a heavy-tailed metric"
+            "Explain why a size computed from a small sample of a heavy-tailed metric is unstable"
           ],
           "lo": [
             "LO4"
@@ -227,7 +227,7 @@
           "lab": {
             "id": "1.4",
             "title": "Power by simulation for the search test",
-            "summary": "Size the search test by simulation on revenue per user and compare with the textbook formula, for triggered customers.",
+            "summary": "Size the search test from the coefficient of variation, check it by simulation on revenue per customer, and measure how far a small sample can mislead.",
             "minutes": 25,
             "href": "D1_4_power_heavy_tails.ipynb",
             "steps": [
@@ -236,7 +236,7 @@
                 "minutes": 4
               },
               {
-                "text": "The formula: customers per arm for a 2% lift",
+                "text": "The size from the coefficient of variation, for a 2% lift",
                 "minutes": 5
               },
               {
@@ -244,7 +244,7 @@
                 "minutes": 7
               },
               {
-                "text": "A power curve and the size for 80% power",
+                "text": "A power curve, and the size a small sample would give",
                 "minutes": 5
               },
               {
@@ -252,9 +252,9 @@
                 "minutes": 4
               }
             ],
-            "stretch": "Repeat with a 1% lift and say whether the test is worth running"
+            "stretch": "Size on all customers instead of the triggered ones, and compare"
           },
-          "summary": "Sample size from the formula and from simulation on the real distribution, for the population that is triggered"
+          "summary": "Sample size from the coefficient of variation and by simulation on the real distribution, for the triggered population"
         }
       ],
       "subtitle": "Before any interval: who was assigned, who was exposed, and whether the split can be trusted"
@@ -569,7 +569,7 @@
           "summary": "When treated and control customers share couriers, a customer-randomised test measures stealing, not the change"
         },
         {
-          "title": "Cluster and switchback designs",
+          "title": "Switchback designs",
           "outcomes": [
             "Design a city-by-hour switchback",
             "Estimate its effect with city and hour adjustments",
@@ -624,7 +624,8 @@
           "outcomes": [
             "Analyse an AI-feature test with latency, cost and harm guardrails",
             "Detect novelty decay in a weekly effect",
-            "Apply a decision rule in which harm overrides the primary metric"
+            "Apply a decision rule in which harm overrides the primary metric",
+            "Choose between a proxy metric and a long-term holdout to judge a lasting effect"
           ],
           "lo": [
             "LO4"
@@ -662,11 +663,11 @@
           "summary": "An AI feature adds latency, cost and new harms; the review board stops a test whose harm guardrail worsens"
         },
         {
-          "title": "Many segments",
+          "title": "Many metrics and segments",
           "outcomes": [
-            "Compute how many false wins 20 uncorrected tests produce",
+            "Compute how many false wins many uncorrected metrics or segments produce",
             "Apply Holm and Benjamini-Hochberg corrections",
-            "Report the segments that survive and what that means for the decision"
+            "Report the metrics and segments that survive and what that means for the decision"
           ],
           "lo": [
             "LO6"
@@ -701,7 +702,7 @@
             ],
             "stretch": "Shrink the segment effects toward the overall effect and compare"
           },
-          "summary": "Twenty segments at 5% each will show false wins; control the family or the false discovery rate"
+          "summary": "Many metrics or twenty segments at 5% each will show false wins; control the family or the false discovery rate"
         },
         {
           "title": "Writing the recommendation",

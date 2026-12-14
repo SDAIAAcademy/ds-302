@@ -135,7 +135,8 @@ left join (select customer_id, min(day) as exposed_day
     <ul class="bullets">
       <li>Planned 50/50; observed 50,221 control and 49,028 treatment in T-203.</li>
       <li>A chi-square test against the plan: p = 0.00015.</li>
-      <li>The users who went missing were not missing at random, so the remaining arms are no longer comparable.</li>
+      <li>DS-205 checked the counts once. Here the check is a gate on every test.</li>
+      <li>The missing users were not missing at random: the arms no longer compare.</li>
     </ul>
     <div class="stat"><div class="big">49.4%</div><div class="lbl">treatment share in T-203: small to the eye, decisive to the test</div></div>
   </div>
@@ -317,18 +318,18 @@ left join (select customer_id, min(day) as exposed_day
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
 <section class="slide" id="power-recap" data-lo="LO4" data-label="Recap">
-  <div class="kicker">From the pre-work</div>
+  <div class="kicker">Recall from DS-205</div>
   <h2>Sample size grows with the variance and with one over the effect squared</h2>
   <div class="cols cols-2">
     <pre class="code" data-file="formula"><code class="language-python">n_per_arm = 2 * (z_0.975 + z_0.80)**2 * sd**2 / delta**2
           = 2 * 7.85 * sd**2 / delta**2</code></pre>
     <ul class="bullets small">
-      <li>Halve the effect: four times the customers.</li>
-      <li>Halve the standard deviation: a quarter of them.</li>
-      <li>Day 2 is about the second line.</li>
+      <li>DS-205 sized tests with this formula. It is not re-taught here.</li>
+      <li>This session asks what a heavy tail does to sigma, the standard deviation.</li>
+      <li>Day 2 is about making sigma smaller.</li>
     </ul>
   </div>
-  <aside class="notes"><p>This recaps DS-205 and the pre-work. If the entry quiz showed gaps, spend two minutes on the meaning of power: the chance that a test with the planned size detects an effect of the planned size.</p></aside>
+  <aside class="notes"><p>This recalls DS-205, day 2, session 1. Do not re-teach it. If the entry quiz showed gaps in power, point to DS-205's slides and lab 2.1 for the evening, and move on: the room needs the formula only as a tool.</p></aside>
 </section>
 
 <section class="slide" id="heavy-tail" data-lo="LO4" data-label="The tail">
@@ -341,6 +342,19 @@ left join (select customer_id, min(day) as exposed_day
   </div>
   <p class="small mt">Standard deviation 747 SAR, largest customer 31,104 SAR: catering and group orders, about one order in a hundred.</p>
   <aside class="notes"><p>Numbers from the pre-period of the T-101 stream, full mode. Ask what a mean twice the median tells you before any histogram. The tail is real business, not an error: Day 2 decides whether to cap it.</p></aside>
+</section>
+
+<section class="slide" id="cv-decides" data-lo="LO4" data-label="Relative lift">
+  <div class="kicker">Lab 1.4, step 2</div>
+  <h2>For a relative lift, the coefficient of variation sets the size</h2>
+  <pre class="code s" data-file="formula, relative lift"><code class="language-python">n_per_arm = 2 * 7.85 * cv**2 / lift**2     # cv = sd / mean</code></pre>
+  <table class="t small mt-s">
+    <tr><th>Metric, 28 days</th><th class="num">Mean</th><th class="num">SD</th><th class="num">CV</th><th class="num">Per arm, 2% lift</th></tr>
+    <tr><td>Revenue per customer</td><td class="num">511 SAR</td><td class="num">747 SAR</td><td class="num">1.46</td><td class="num">83,699</td></tr>
+    <tr><td>Orders per customer</td><td class="num">6.43</td><td class="num">6.61</td><td class="num">1.03</td><td class="num">41,480</td></tr>
+  </table>
+  <div class="callout tip mt-s"><b>The units drop out.</b> (1.46 / 1.03)² is about 2, so revenue needs about twice the customers of orders.</div>
+  <aside class="notes"><p>A relative lift sets delta = lift × mean, so sigma² / delta² becomes cv² / lift². The coefficient of variation, sd over mean, is all that matters: 2 × 7.85 × 2.13 / 0.0004 is about 83,700. A heavy tail raises sd far more than the mean, which is why revenue is the costly metric. Numbers from the solution run of Lab 1.4, full mode, triggered customers.</p></aside>
 </section>
 
 <section class="slide" id="power-by-simulation" data-lo="LO4" data-label="Simulation">
@@ -368,8 +382,29 @@ power = hits / sims</code></pre>
     <tr class="hl"><td class="num">83,699</td><td class="num">0.77</td><td class="num">0.80</td></tr>
     <tr><td class="num">104,623</td><td class="num">0.85</td><td class="num">0.88</td></tr>
   </table>
-  <div class="callout warn mt-s"><b>What the formula hides.</b> Its standard deviation came from one sample. A sample that missed a few giant orders gives a sigma, and a size, that are too small.</div>
-  <aside class="notes"><p>With 400 simulations the simulated power has a standard error of about 0.02, so 0.77 against 0.80 is agreement. At these sizes the mean of tens of thousands of heavy-tailed values is close to normal. Ask the room to try the formula with the standard deviation of a 2,000-customer subsample: the answer jumps around.</p></aside>
+  <div class="callout warn mt-s"><b>What the formula hides.</b> Its standard deviation came from one sample: the next slide shows how much that matters.</div>
+  <aside class="notes"><p>With 400 simulations the simulated power has a standard error of about 0.02, so 0.77 against 0.80 is agreement. At these sizes the mean of tens of thousands of heavy-tailed values is close to normal.</p></aside>
+</section>
+
+<section class="slide" id="small-sample-sd" data-lo="LO4" data-label="One sample">
+  <div class="kicker">Lab 1.4, step 4</div>
+  <h2>A size computed from 2,000 customers is usually too small</h2>
+  <div class="cols cols-2">
+    <table class="t small">
+      <tr><th>Sized from</th><th class="num">Customers per arm</th></tr>
+      <tr><td>The full history, 85,080 customers</td><td class="num">83,699</td></tr>
+      <tr class="hl"><td>2,000 customers, median of 200 draws</td><td class="num">73,987</td></tr>
+      <tr><td>2,000 customers, 10th percentile</td><td class="num">62,859</td></tr>
+      <tr><td>2,000 customers, 90th percentile</td><td class="num">128,639</td></tr>
+    </table>
+    <ul class="bullets small">
+      <li>Most small samples miss the few giant group orders.</li>
+      <li>So their standard deviation, and the size, come out too small.</li>
+      <li>One draw in four gives less than 80% of the full-history size.</li>
+    </ul>
+  </div>
+  <div class="callout tip mt-s"><b>So:</b> size a heavy-tailed metric on the longest history you have, and check it by simulation.</div>
+  <aside class="notes"><p>200 draws of 2,000 customers without replacement (seed 144) from the 85,080 triggered customers. A test sized at 62,859 per arm has about 68% power, not 80%, by the formula with the full-history sd. The rare draw that catches a giant order overshoots instead. Day 2's capping lowers the coefficient of variation and also makes it far more stable.</p></aside>
 </section>
 
 <section class="slide" id="traffic" data-lo="LO4" data-label="Traffic">
@@ -383,20 +418,20 @@ power = hits / sims</code></pre>
   <aside class="notes"><p>Days are computed from the average arrival of triggered customers (85,080 in 28 days), which is optimistic: most of the people who will ever search do so in the first days. Plan whole weeks. Day 2 shows how pre-period data would cut the revenue requirement sharply.</p></aside>
 </section>
 
-<section class="slide" id="check-power" data-lo="LO4">
+<section class="slide" id="check-cv" data-lo="LO4">
   <div class="kicker">Checkpoint</div>
-  <h2>How many customers for a smaller effect?</h2>
+  <h2>Which primary metric is cheaper to test?</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">A test needs 41,000 customers per arm to detect a 2% lift in orders with 80% power. The product manager now wants to detect 1%. Roughly how many per arm?</p>
+    <p class="lead">A test must detect a 3% lift. Basket value: mean 80 SAR, standard deviation 120 SAR. Orders per customer: mean 2.0, standard deviation 1.6. Which needs fewer customers per arm, and about how many fewer?</p>
     <div class="opts">
-      <div class="opt" data-why="Assumes sample size grows in proportion to precision, when it grows with its square">82,000</div>
-      <div class="opt" data-why="Applies the square root the wrong way round">58,000</div>
-      <div class="opt" data-why="Confuses halving the effect with halving the power">20,500</div>
-      <div class="opt" data-ok>164,000</div>
+      <div class="opt" data-why="Compares numbers in different units; for a relative lift only sd divided by the mean matters">Basket value: 3% of 80 SAR is a larger difference</div>
+      <div class="opt" data-why="Forgets that the size grows with the square of the coefficient of variation">Orders, about 1.9 times fewer, since 1.5 / 0.8 is about 1.9</div>
+      <div class="opt" data-why="Ignores that the spread relative to the mean differs between the metrics">Neither: the same 3% lift needs the same size on any metric</div>
+      <div class="opt" data-ok>Orders, about 3.5 times fewer, since (1.5 / 0.8)² is about 3.5</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The sample size grows with one over the effect squared: half the effect needs four times the customers.</div>
+    <div class="callout tip why"><b>Why.</b> The coefficients of variation are 120 / 80 = 1.5 and 1.6 / 2.0 = 0.8. The size grows with their square: 2.25 against 0.64.</div>
   </div>
-  <aside class="notes"><p>Answer: D. Then ask whether Sufrah has 328,000 triggered customers in four weeks. It does not; the answer is a longer test, a less noisy metric, or Day 2's methods.</p></aside>
+  <aside class="notes"><p>Answer: D. Follow-up: basket value is still a useful guardrail, with a one-sided limit, as revenue is for T-101.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-1-4" data-auto="lab" data-lab="1.4">

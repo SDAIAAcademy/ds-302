@@ -5,7 +5,7 @@
 # %% [markdown]
 # # Lab 4.2 · Twenty segment results, corrected
 #
-# Day 4 · Session 2 (Many segments) · 25 min.
+# Day 4 · Session 2 (Many metrics and segments) · 25 min.
 #
 # T-205 added photos to restaurant menus. The team then cut the results by the
 # cuisine of each customer's favourite restaurant: twenty segments, four of them "significant". You compute the

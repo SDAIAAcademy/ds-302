@@ -30,10 +30,10 @@ Participants run the statistics behind an experimentation programme that include
 
 | Unit | Title | Sessions | Slides |
 |---|---|---|---|
-| Day 1 | Trustworthy experiments | Assignment, exposure and triggering; Sample ratio mismatch and A/A tests; Metrics for AI features; Power for heavy-tailed metrics | [`slides/day1.html`](slides/day1.html) |
+| Day 1 | Trustworthy experiments | Assignment, exposure and triggering; Sample ratio mismatch and A/A tests; Metrics for AI features; Sizing tests on heavy-tailed metrics | [`slides/day1.html`](slides/day1.html) |
 | Day 2 | Precision | Variance and heavy tails; Regression adjustment; Ratio metrics; Stratification | [`slides/day2.html`](slides/day2.html) |
-| Day 3 | Monitoring and interference | Group sequential designs; Always-valid tests; Interference in marketplaces; Cluster and switchback designs | [`slides/day3.html`](slides/day3.html) |
-| Day 4 | Decide and review | Testing AI features; Many segments; Writing the recommendation; The review board | [`slides/day4.html`](slides/day4.html) |
+| Day 3 | Monitoring and interference | Group sequential designs; Always-valid tests; Interference in marketplaces; Switchback designs | [`slides/day3.html`](slides/day3.html) |
+| Day 4 | Decide and review | Testing AI features; Many metrics and segments; Writing the recommendation; The review board | [`slides/day4.html`](slides/day4.html) |
 | Capstone | The capstone review board |  | [`slides/capstone.html`](slides/capstone.html) |
 <!-- /academy:units -->
 

@@ -120,6 +120,19 @@
   <aside class="notes"><p>Ask before revealing: what goes into next year's plan? Months 4 to 6 move within each other's intervals, so the effect has settled; month 3 is higher because the last launches were still new. Every number is from labs/_tools/holdout_example.py (seed 901, 200,000 customers); no lab reads it. If someone asks to stop reading the holdout once it shows a win: it is a measurement, not a stopping rule; nothing is launched or withdrawn on a monthly reading.</p></aside>
 </section>
 
+<section class="slide" id="proxy-or-holdout" data-lo="LO4" data-label="Proxy or holdout">
+  <div class="kicker">Seeing past the test</div>
+  <h2>A proxy metric answers early; a long-term holdout answers late</h2>
+  <table class="t small">
+    <tr><th></th><th>Proxy metric</th><th>Long-term holdout</th></tr>
+    <tr><td><b>What it is</b></td><td>A short-term metric chosen because it predicts the goal</td><td>Customers kept off every launch for months</td></tr>
+    <tr><td><b>When it answers</b></td><td>Inside the test, in weeks</td><td>Months later, for all launches together</td></tr>
+    <tr><td><b>How it fails</b></td><td>The feature moves the proxy, not the goal</td><td>A wide interval; the held-out customers miss improvements</td></tr>
+  </table>
+  <div class="callout tip mt"><b>Use both.</b> Trust a proxy only where past tests show it moved with the goal. The holdout is how you check.</div>
+  <aside class="notes"><p>A proxy is also called a surrogate. The chat assistant of this morning is the warning: week-one orders rose 5.8% and the settled effect was near zero, so a week-one proxy would have misled. A team validates a proxy by comparing, over many past tests, the proxy's effect in the test with the long-run effect the holdout reads. A proxy that the feature can move directly, such as clicks on the feature itself, is the weakest kind.</p></aside>
+</section>
+
 <section class="slide" id="harm-overrides" data-lo="LO4" data-label="Harm first">
   <div class="kicker">Lab 4.1, step 5</div>
   <h2>The rule says stop, and it would say so with any lift</h2>
@@ -154,6 +167,22 @@
 
 <!-- ======================= SESSION 2 ======================= -->
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
+
+<section class="slide" id="many-metrics" data-lo="LO6" data-label="Many metrics">
+  <div class="kicker">Many metrics</div>
+  <h2>A scorecard of many metrics is many chances of a false win</h2>
+  <div class="cols cols-2">
+    <div class="stat"><div class="big">46%</div><div class="lbl">chance that at least one of 12 independent diagnostic metrics shows p below 0.05 when nothing changed: 1 - 0.95¹²</div></div>
+    <table class="t small">
+      <tr><th>Role</th><th>How to read it</th></tr>
+      <tr><td><b>Primary</b></td><td>One, named in advance: no correction</td></tr>
+      <tr><td><b>Guardrails</b></td><td>Against their written limits</td></tr>
+      <tr><td><b>Diagnostics</b></td><td>Explain only; correct them if you report them as findings</td></tr>
+    </table>
+  </div>
+  <div class="callout warn mt"><b>What goes wrong.</b> "The primary did not move, but four other metrics did." Those four are where false wins hide.</div>
+  <aside class="notes"><p>Metrics on one scorecard are usually correlated, so the true chance is lower than 46%, but still far above 5%. The same corrections as for segments apply: Holm when one false claim is costly, Benjamini-Hochberg for a list of leads. A metric promoted to primary after the data is in is the same error in another form.</p></aside>
+</section>
 
 <section class="slide" id="twenty-segments" data-lo="LO6" data-label="Twenty cuts">
   <div class="kicker">Lab 4.2 · the case</div>

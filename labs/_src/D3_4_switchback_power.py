@@ -5,7 +5,7 @@
 # %% [markdown]
 # # Lab 3.4 · A city-by-hour switchback and its power
 #
-# Day 3 · Session 4 (Cluster and switchback designs) · 25 min.
+# Day 3 · Session 4 (Switchback designs) · 25 min.
 #
 # If customers in one city and hour share couriers, randomise the city-hour: every order in a block gets the same
 # dispatch rule, so treated orders can no longer steal couriers from control orders. You design that switchback for
