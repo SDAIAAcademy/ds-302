@@ -28,7 +28,7 @@
       "day": "day1",
       "session": 1,
       "level": "apply",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
     },
     {
@@ -57,7 +57,7 @@
       "day": "day1",
       "session": 1,
       "level": "apply",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
     },
     {
@@ -86,7 +86,7 @@
       "day": "day1",
       "session": 2,
       "level": "apply",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
     },
     {
@@ -115,7 +115,7 @@
       "day": "day1",
       "session": 2,
       "level": "understand",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
     },
     {
@@ -144,7 +144,7 @@
       "day": "day1",
       "session": 3,
       "level": "apply",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
     },
     {
@@ -173,7 +173,7 @@
       "day": "day1",
       "session": 3,
       "level": "understand",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
     },
     {
@@ -202,36 +202,7 @@
       "day": "day1",
       "session": 3,
       "level": "apply",
-      "pool": "practice",
-      "weight": 1
-    },
-    {
-      "id": "power-quadruple",
-      "type": "single",
-      "prompt": "A test needs 30,000 customers per arm to detect a 3% lift with 80% power. How many per arm are needed to detect a 1.5% lift with the same power?",
-      "options": [
-        "60,000",
-        "42,000",
-        "120,000",
-        "15,000"
-      ],
-      "correct": [
-        2
-      ],
-      "explanation": "Sample size grows with one over the effect squared: half the effect needs four times the customers.",
-      "misconceptions": [
-        "Scales the sample size linearly with precision",
-        "Scales by the square root of two",
-        "",
-        "Thinks a smaller effect needs fewer customers"
-      ],
-      "lo": [
-        "LO4"
-      ],
-      "day": "day1",
-      "session": 4,
-      "level": "apply",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
     },
     {
@@ -260,7 +231,7 @@
       "day": "day1",
       "session": 4,
       "level": "understand",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
     },
     {
@@ -289,7 +260,7 @@
       "day": "day2",
       "session": 1,
       "level": "apply",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
     },
     {
@@ -318,7 +289,7 @@
       "day": "day2",
       "session": 1,
       "level": "understand",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
     },
     {
@@ -347,7 +318,7 @@
       "day": "day2",
       "session": 2,
       "level": "apply",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
     },
     {
@@ -376,7 +347,7 @@
       "day": "day2",
       "session": 2,
       "level": "apply",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
     },
     {
@@ -405,7 +376,7 @@
       "day": "day2",
       "session": 2,
       "level": "understand",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
     },
     {
@@ -434,7 +405,7 @@
       "day": "day2",
       "session": 3,
       "level": "apply",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
     },
     {
@@ -463,7 +434,7 @@
       "day": "day2",
       "session": 3,
       "level": "apply",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
     },
     {
@@ -492,7 +463,7 @@
       "day": "day2",
       "session": 3,
       "level": "understand",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
     },
     {
@@ -521,7 +492,7 @@
       "day": "day2",
       "session": 4,
       "level": "understand",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
     },
     {
@@ -550,7 +521,7 @@
       "day": "day2",
       "session": 4,
       "level": "apply",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
     },
     {
@@ -579,7 +550,7 @@
       "day": "day3",
       "session": 1,
       "level": "understand",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
     },
     {
@@ -608,7 +579,7 @@
       "day": "day3",
       "session": 1,
       "level": "understand",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
     },
     {
@@ -637,7 +608,7 @@
       "day": "day3",
       "session": 1,
       "level": "apply",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
     },
     {
@@ -666,7 +637,7 @@
       "day": "day3",
       "session": 2,
       "level": "understand",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
     },
     {
@@ -695,7 +666,7 @@
       "day": "day3",
       "session": 2,
       "level": "apply",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
     },
     {
@@ -724,7 +695,7 @@
       "day": "day3",
       "session": 2,
       "level": "understand",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
     },
     {
@@ -753,7 +724,7 @@
       "day": "day3",
       "session": 3,
       "level": "apply",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
     },
     {
@@ -782,7 +753,7 @@
       "day": "day3",
       "session": 3,
       "level": "understand",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
     },
     {
@@ -811,7 +782,7 @@
       "day": "day3",
       "session": 4,
       "level": "apply",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
     },
     {
@@ -840,7 +811,7 @@
       "day": "day3",
       "session": 4,
       "level": "understand",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
     },
     {
@@ -869,7 +840,7 @@
       "day": "day3",
       "session": 4,
       "level": "apply",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
     },
     {
@@ -898,7 +869,7 @@
       "day": "day4",
       "session": 1,
       "level": "apply",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
     },
     {
@@ -927,7 +898,7 @@
       "day": "day4",
       "session": 1,
       "level": "understand",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
     },
     {
@@ -956,7 +927,7 @@
       "day": "day4",
       "session": 1,
       "level": "apply",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
     },
     {
@@ -985,7 +956,7 @@
       "day": "day4",
       "session": 1,
       "level": "analyze",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
     },
     {
@@ -1014,7 +985,7 @@
       "day": "day4",
       "session": 2,
       "level": "understand",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
     },
     {
@@ -1043,7 +1014,7 @@
       "day": "day4",
       "session": 2,
       "level": "apply",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
     },
     {
@@ -1072,7 +1043,7 @@
       "day": "day4",
       "session": 2,
       "level": "apply",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
     },
     {
@@ -1101,7 +1072,7 @@
       "day": "day4",
       "session": 3,
       "level": "apply",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
     },
     {
@@ -1130,7 +1101,7 @@
       "day": "day4",
       "session": 3,
       "level": "understand",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
     },
     {
@@ -1159,7 +1130,7 @@
       "day": "day4",
       "session": 4,
       "level": "apply",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
     },
     {
@@ -1188,7 +1159,7 @@
       "day": "day4",
       "session": 4,
       "level": "apply",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
     },
     {
@@ -1217,8 +1188,630 @@
       "day": "day4",
       "session": 4,
       "level": "apply",
-      "pool": "practice",
+      "pool": "checkpoint",
       "weight": 1
+    },
+    {
+      "id": "x-trigger-agreement",
+      "type": "single",
+      "prompt": "The marketplace tests AI-ranked search on 120,000 customers split 50/50. The trigger, a first search, is logged in both arms, and 42,000 customers trigger. Orders per triggered customer are 7.40 in treatment and 7.16 in control. Orders per assigned customer are 5.162 in treatment and 5.078 in control. Which conclusion about the two results is best supported?",
+      "options": [
+        "They agree: 0.24 times the trigger rate of 0.35 gives 0.084, the difference over everyone assigned",
+        "They disagree: the difference over everyone should also be 0.24, so untriggered customers hide a harm",
+        "They disagree: the difference over everyone should be 0.24 / 0.35 = 0.69, so triggers were lost",
+        "They cannot be compared: a cut on the trigger breaks randomisation, so the 0.24 is biased"
+      ],
+      "correct": [
+        0
+      ],
+      "misconceptions": [
+        "",
+        "Forgets that the 78,000 untriggered customers add zero effect, so the effect over everyone shrinks by the trigger rate",
+        "Applies the dilution in the wrong direction: divides by the trigger rate instead of multiplying",
+        "Thinks any cut on behaviour breaks randomisation, even when the same trigger is logged in both arms before the change is shown"
+      ],
+      "explanation": "Untriggered customers cannot be affected, so the difference over everyone assigned should equal the triggered difference times the trigger rate. Trigger rate: 42,000 / 120,000 = 0.35. Triggered difference: 7.40 - 7.16 = 0.24. Expected overall difference: 0.24 × 0.35 = 0.084. Observed: 5.162 - 5.078 = 0.084. The two agree, which supports a trigger logged the same way in both arms.",
+      "lo": [
+        "LO4"
+      ],
+      "day": "day1",
+      "session": 1,
+      "slide": "diluted-vs-triggered",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "x-aa-false-win-rate",
+      "type": "single",
+      "prompt": "The analyst runs A/A tests on 28 days of pre-period revenue at the marketplace. Each run splits customers at random into two halves and applies one analysis.\nRuns: 400.\nOrder-level test, each order as a row: 61 runs with p below 0.05.\nCustomer-level Welch test: 23 runs with p below 0.05.\nOne standard error of a 5% rate over 400 runs: 1.1 points.\nWhich conclusion is best supported?",
+      "options": [
+        "Use the order-level test: its rate of 15.3% shows that it finds more effects than the other test",
+        "Use the customer-level test: its rate of 5.8% is within the simulation noise around 5%",
+        "Use neither test: both rates differ from 5.0%, so both analyses are miscalibrated for this data",
+        "Use either test: an A/A split has no true effect, so its false wins say nothing about real tests"
+      ],
+      "correct": [
+        1
+      ],
+      "misconceptions": [
+        "Reads a false-win rate as power; with no true effect, every p below 0.05 is a false win",
+        "",
+        "Ignores simulation noise; 400 runs of a calibrated test land within about 2 points of 5%",
+        "Misses the purpose of an A/A test: it measures the false-win rate the real analysis will have"
+      ],
+      "explanation": "An A/A split has no true effect, so the share of runs with p below 0.05 is the false-win rate the analysis really has. Order level: 61 / 400 = 15.25%, three times the nominal 5%, because one customer's orders are not independent. Customer level: 23 / 400 = 5.75%. A calibrated test lands within about 1.96 × 1.1 = 2.2 points of 5%, so between 2.8% and 7.2%. 5.75% is inside that range; 15.25% is far outside it.",
+      "lo": [
+        "LO6"
+      ],
+      "day": "day1",
+      "session": 2,
+      "slide": "aa-tests",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "x-srm-split-check",
+      "type": "single",
+      "prompt": "A test of saved baskets at the marketplace planned a 50/50 split. The team flags a sample ratio mismatch (SRM) when the chi-square statistic is above 10.83, which means p below 0.001.\nControl: 40,600 users.\nTreatment: 39,400 users.\nExpected: 40,000 users in each arm.\nWhat does the sample ratio check show?",
+      "options": [
+        "Chi-square 0.02, from the percentage shares, so the split matches the plan and the metrics can be read",
+        "Chi-square 9.0, from the treatment arm alone, so the split passes and the metrics can be read",
+        "Chi-square 18.0, from both arms, so the split fails and the cause must be found first",
+        "Chi-square 36.0, from the 1,200-user gap squared over 40,000, so the split fails and the cause must be found first"
+      ],
+      "correct": [
+        2
+      ],
+      "misconceptions": [
+        "Runs the test on percentages instead of counts, which throws away the evidence that 80,000 users carry",
+        "Sums only one cell of the chi-square and forgets the equal share from the control arm",
+        "",
+        "Divides the squared gap between the arms by one arm's expected count, which doubles the statistic"
+      ],
+      "explanation": "Expected count: 80,000 / 2 = 40,000 per arm. Each arm is 600 users from plan, so each contributes 600² / 40,000 = 360,000 / 40,000 = 9.0. Chi-square = 9.0 + 9.0 = 18.0, far above 10.83 (p ≈ 0.00002). The split fails, so no metric of the test can be trusted until the cause is found and fixed.",
+      "lo": [
+        "LO6"
+      ],
+      "day": "day1",
+      "session": 2,
+      "slide": "srm-what",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "x-ai-guardrail-pair",
+      "type": "multi",
+      "prompt": "The marketplace plans a 28-day test of AI-written dish descriptions, with orders per customer as the primary metric. A 7-day ramp showed AI descriptions on 4% of menu views. Against the current descriptions, median page load rose from 310 to 360 milliseconds (ms). The 95th-percentile load rose from 640 ms to 1,180 ms. Model cost rose from SAR 0.1 to SAR 3.4 per 1,000 views. Which two metrics should the spec add as guardrails? (Choose TWO.)",
+      "options": [
+        "Mean page load time, treatment minus control, with a limit fixed before the test starts",
+        "95th-percentile page load time, treatment minus control, with a limit fixed before the test starts",
+        "Clicks on the first dish shown, treatment minus control, with a limit fixed before the test starts",
+        "Model cost per 1,000 menu views in SAR, treatment minus control, with a limit fixed before the test starts"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "misconceptions": [
+        "Watches the mean; the ramp shows that the model's delay sits in the tail, not in the middle",
+        "",
+        "Treats a diagnostic metric, which explains why the primary moved, as a guardrail the business will not trade",
+        ""
+      ],
+      "explanation": "A model call adds delay in the tail and a cost on every call, so both need written limits. The 95th percentile rose by 1,180 - 640 = 540 ms, while the median rose by only 360 - 310 = 50 ms, so a guardrail on the mean would hide most of the delay. Cost rose by 3.4 - 0.1 = SAR 3.3 per 1,000 views. Clicks on the first dish explain why the primary moved; they are a diagnostic, not a line the business refuses to cross.",
+      "lo": [
+        "LO4"
+      ],
+      "day": "day1",
+      "session": 3,
+      "slide": "ai-adds-three",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "x-primary-by-noise",
+      "type": "single",
+      "prompt": "The search product manager wants revenue per customer as the primary metric of a 28-day test of AI-ranked restaurant lists. The goal is to detect a 2.5% relative lift with 80% power. In 28 days the test can reach about 60,000 triggered customers per arm. Over 28 days of history, orders per customer have a mean of 6.0 and a standard deviation of 6.6. Revenue per customer has a mean of SAR 480 and a standard deviation of SAR 960. The orders metric needs about 30,400 customers per arm. In another month, a few catering orders raised the standard deviation of revenue to SAR 1,300. Which plan should the analyst recommend?",
+      "options": [
+        "Revenue as primary with about 30,400 per arm, since a 2.5% relative lift needs the same sample on any metric",
+        "Revenue as primary with about 55,300 per arm, scaling the orders size by the ratio of the two coefficients of variation",
+        "Revenue as primary with about 100,500 per arm, sized on the SAR 960 month and run for about 47 days",
+        "Orders as primary with about 30,400 per arm, and revenue as a guardrail, as revenue needs 100,500 or more"
+      ],
+      "correct": [
+        3
+      ],
+      "misconceptions": [
+        "Thinks a relative lift needs the same sample on any metric, and ignores that revenue is noisier relative to its mean",
+        "Scales by the ratio of the coefficients of variation instead of by its square",
+        "Trusts one month's standard deviation of a heavy-tailed metric and ignores the 28-day limit of the test",
+        ""
+      ],
+      "explanation": "For a relative lift, the sample size scales with the squared coefficient of variation (CV = standard deviation / mean). Orders: CV = 6.6 / 6.0 = 1.1. Revenue: CV = 960 / 480 = 2.0. Revenue needs (2.0 / 1.1)² = 3.31 times the customers: 30,400 × 3.31 ≈ 100,500 per arm. With SAR 1,300, CV = 1,300 / 480 = 2.71, and the size is 30,400 × (2.71 / 1.1)² ≈ 184,000. Both are above the 60,000 per arm that 28 days give; 100,500 alone would take 100,500 / 60,000 × 28 ≈ 47 days. The unsquared ratio gives 30,400 × 1.82 ≈ 55,300, which looks feasible but leaves revenue underpowered. Orders fit the test, so orders is the primary and revenue becomes a guardrail. The unstable standard deviation is also a reason to check power by resampling historical customers.",
+      "lo": [
+        "LO4"
+      ],
+      "day": "day1",
+      "session": 4,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90,
+      "slide": "cv-decides"
+    },
+    {
+      "id": "x-capped-revenue-read",
+      "type": "single",
+      "prompt": "A 28-day test has a pre-registered primary: revenue per triggered customer. Each order is capped at SAR 360, the pooled 99th percentile. Each arm has 20,000 customers.\nUncapped difference: +SAR 6.40 per customer; p = 0.04.\nCapped difference: +SAR 0.80 per customer; p = 0.71.\nRevenue above the cap: SAR 190,000 in treatment; SAR 78,000 in control.\nWhat should the analyst do?",
+      "options": [
+        "Report the uncapped +SAR 6.40 as the result, because capping removed real revenue from treatment",
+        "Recompute the cap at each arm's own 99th percentile, so each arm is judged on its own data",
+        "Delete the orders above SAR 360 as outliers and rerun the uncapped test on the orders left",
+        "Report the capped +SAR 0.80 as the result, with the uncapped +SAR 6.40 beside it"
+      ],
+      "correct": [
+        3
+      ],
+      "misconceptions": [
+        "Switches the primary after seeing the data; most of the uncapped lift comes from a few orders above the cap",
+        "Sets a cap that depends on the arm, which can create a difference by itself",
+        "Deletes real orders instead of capping them, and changes the metric after seeing the result",
+        ""
+      ],
+      "explanation": "The capped metric was pre-registered, so it decides. Revenue above the cap differs by (190,000 - 78,000) / 20,000 = SAR 5.60 per customer. That is 5.60 / 6.40 = 87.5% of the uncapped lift, so the uncapped result rests on a few large orders. The capped difference, +SAR 0.80 with p = 0.71, shows no lift. Reporting the uncapped figure beside it shows that nothing was hidden.",
+      "lo": [
+        "LO1"
+      ],
+      "day": "day2",
+      "session": 1,
+      "slide": "cap-reporting",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "x-cuped-customers",
+      "type": "single",
+      "prompt": "Pre-period revenue has a correlation of 0.75 with test-period revenue. An unadjusted test needs 90,000 customers per arm. With regression adjustment on pre-period revenue (CUPED), about how many per arm give the same precision?",
+      "options": [
+        "About 22,500 per arm, because the variance is multiplied by 1 - 0.75",
+        "About 39,400 per arm, because the variance is multiplied by 1 - 0.75²",
+        "About 50,600 per arm, because the variance is multiplied by 0.75²",
+        "About 59,500 per arm, because the sample is multiplied by √(1 - 0.75²)"
+      ],
+      "correct": [
+        1
+      ],
+      "misconceptions": [
+        "Uses 1 - r instead of 1 - r squared",
+        "",
+        "Uses r squared, the share of variance removed, as the share that remains",
+        "Applies the factor of the standard error to the sample size, which follows the variance"
+      ],
+      "explanation": "Regression adjustment multiplies the variance by 1 - r² = 1 - 0.5625 = 0.4375. The sample size for a given precision scales with the variance: 90,000 × 0.4375 = 39,375, about 39,400 per arm. The effective sample-size gain is 1 / 0.4375 ≈ 2.3 times.",
+      "lo": [
+        "LO1"
+      ],
+      "day": "day2",
+      "session": 2,
+      "slide": "effective-n",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "x-cuped-covariate-choice",
+      "type": "single",
+      "prompt": "A test of AI-ranked search at the marketplace reports orders per triggered customer in three ways.\nUnadjusted: +0.31; standard error 0.052.\nAdjusted on orders in the 28 pre-period days, correlation 0.80: +0.29; standard error 0.031.\nAdjusted on searches during the test, correlation 0.93: +0.06; standard error 0.019.\nWhich result should the write-up report as the effect?",
+      "options": [
+        "The pre-period adjustment, +0.29, because the treatment cannot change data from before assignment",
+        "The search adjustment, +0.06, because its standard error of 0.019 is the smallest of the three",
+        "The unadjusted result, +0.31, because any adjustment moves the estimate away from the raw data",
+        "Both adjusted results side by side, so the review board can choose the covariate it trusts"
+      ],
+      "correct": [
+        0
+      ],
+      "misconceptions": [
+        "",
+        "Picks the smallest standard error; searches during the test are moved by the AI ranking, so adjusting for them removes the effect",
+        "Distrusts any adjustment; a pre-period term has mean zero in each arm, so the expected difference is unchanged",
+        "Chooses the analysis after seeing the results, which turns the choice into a search for a preferred number"
+      ],
+      "explanation": "Pre-period orders were fixed before assignment, so the treatment cannot move them; adjusting removes noise and keeps the effect. Its standard error fits the rule: 0.052 × √(1 - 0.80²) = 0.052 × 0.6 = 0.031. Searches during the test are moved by the AI ranking, so adjusting for them absorbs most of the effect: the estimate falls from 0.31 to 0.06. Its small error, 0.052 × √(1 - 0.93²) = 0.019, is precision around the wrong quantity.",
+      "lo": [
+        "LO1"
+      ],
+      "day": "day2",
+      "session": 2,
+      "slide": "habits-persist",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "x-order-value-interval",
+      "type": "single",
+      "prompt": "A test randomises 64,000 customers at the marketplace and reports average order value, revenue divided by orders. The pre-registered test is two-sided at 5%. The difference is +SAR 1.00. Treating the 410,000 orders as independent gives a standard error of SAR 0.19. The delta method over customers gives SAR 0.55. Which conclusion should the write-up report?",
+      "options": [
+        "No lift shown: the interval over customers, -0.08 to +2.08 SAR, includes zero",
+        "A lift: the interval with orders as independent rows, +0.63 to +1.37 SAR, excludes zero",
+        "A lift: the customer-level z of 1.82 is above 1.645, the one-sided line at 5%",
+        "No conclusion yet: a bootstrap that resamples the 410,000 orders must decide the standard error"
+      ],
+      "correct": [
+        0
+      ],
+      "misconceptions": [
+        "",
+        "Treats one customer's orders as independent although customers were randomised, so the interval is far too narrow",
+        "Switches to a one-sided test after seeing the result; the pre-registered test is two-sided",
+        "Resamples orders instead of customers, which repeats the naive error"
+      ],
+      "explanation": "Customers were randomised, so the variance must be computed over customers, which the delta method does. Interval: 1.00 ± 1.96 × 0.55 = 1.00 ± 1.08, from -0.08 to +2.08 SAR. It includes zero, so the two-sided test shows no lift (z = 1.00 / 0.55 = 1.82, below 1.96). The order-level interval, 1.00 ± 1.96 × 0.19 = +0.63 to +1.37, is 0.55 / 0.19 ≈ 2.9 times too narrow.",
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 3,
+      "slide": "naive-too-narrow",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "x-post-strat-estimate",
+      "type": "single",
+      "prompt": "A pilot at the marketplace randomised 2,400 customers simply, without strata. Area A has 1,600 customers, 860 treated and 740 control, and a difference of +0.40 orders. Area B has 800 customers, 340 treated and 460 control, and a difference of +0.10 orders. Area A customers order about twice as much as area B customers. The simple difference is +0.62. What is the post-stratified estimate?",
+      "options": [
+        "+0.25 orders, the plain average of the two areas' differences",
+        "+0.30 orders, each area's difference weighted by its share of all 2,400 customers",
+        "+0.32 orders, each area's difference weighted by its share of the 1,200 treated customers",
+        "+0.62 orders, the simple difference, because randomisation already balances the areas"
+      ],
+      "correct": [
+        1
+      ],
+      "misconceptions": [
+        "Weights the areas equally, though area A holds two thirds of the customers",
+        "",
+        "Weights by one arm's counts instead of each area's share of all customers",
+        "Trusts the simple difference; in a small pilot the arms got different area mixes, which inflates it"
+      ],
+      "explanation": "Post-stratification takes each area's difference and weights it by the area's share of all customers. Weights: 1,600 / 2,400 = 2/3 and 800 / 2,400 = 1/3. Estimate: 2/3 × 0.40 + 1/3 × 0.10 = 0.267 + 0.033 = 0.30. The simple difference is inflated: 860 / 1,200 = 72% of treated customers are in area A, against 740 / 1,200 = 62% of control customers, and area A orders about twice as much.",
+      "lo": [
+        "LO1"
+      ],
+      "day": "day2",
+      "session": 4,
+      "slide": "post-strat-formula",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "x-three-look-plan",
+      "type": "single",
+      "prompt": "A 21-day test at the marketplace pre-registered an O'Brien-Fleming plan, two-sided at 5%. It looks at the data on days 7, 14 and 21. The boundaries for |z| are 3.39, 2.41 and 2.02. The observed z values are 2.21 on day 7, 2.30 on day 14 and 2.12 on day 21. What does the plan conclude?",
+      "options": [
+        "A win on day 7, because z = 2.21 is already above the fixed-test line of 1.96",
+        "A win on day 14, because z stayed above 1.96 at two looks in a row",
+        "A win on day 21, because z = 2.12 crosses the planned final boundary of 2.02",
+        "No win, because Bonferroni over three looks needs z above 2.39 on day 21"
+      ],
+      "correct": [
+        2
+      ],
+      "misconceptions": [
+        "Compares an early look with the fixed-test line; the plan spends almost no alpha on day 7",
+        "Reads repeated crossings of 1.96 as stronger evidence; the planned day-14 boundary was not crossed",
+        "",
+        "Applies Bonferroni over correlated looks, which is stricter than the spending plan that already holds 5%"
+      ],
+      "explanation": "Each look is judged against its own planned boundary. Day 7: 2.21 < 3.39, continue. Day 14: 2.30 < 2.41, continue. Day 21: 2.12 > 2.02, stop with a win. The plan keeps the false-win rate at 5% over all three looks. Bonferroni would test each look at 0.05 / 3 = 0.0167, |z| > 2.39, which is too strict because the looks are correlated and the plan already spends the 5%.",
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 1,
+      "slide": "alpha-spending",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "x-always-valid-price",
+      "type": "single",
+      "prompt": "A team uses an always-valid test, the mixture sequential probability ratio test (mSPRT), because people check results at any time. On a fixed 21-day test, why does it have less power than a group sequential plan?",
+      "options": [
+        "It uses only the data at the latest look, so earlier days add no information to the decision",
+        "It tests in one direction only, so effects in the other direction are never detected",
+        "It applies Bonferroni over every look, so each daily look is tested at 5% divided by the looks",
+        "Its guarantee covers every look, even after day 21, so it spends well under 5% by day 21"
+      ],
+      "correct": [
+        3
+      ],
+      "misconceptions": [
+        "Thinks a sequential test discards earlier data; its statistic uses all the data so far",
+        "Confuses the mixture over possible effects with a one-sided test",
+        "Thinks the guarantee comes from splitting alpha; it comes from how the likelihood ratio behaves under no effect",
+        ""
+      ],
+      "explanation": "Under no effect, the chance that an always-valid statistic ever reaches 1 / alpha is at most alpha, whatever the number of looks and with no end date. That guarantee also covers looks after day 21, so a 21-day test spends well under its 5%: the course's simulation showed about 1.4% false wins on a 28-day test. The unspent error is lost power. A group sequential plan spends the whole 5% by its planned last look.",
+      "lo": [
+        "LO3"
+      ],
+      "day": "day3",
+      "session": 2,
+      "slide": "msprt-result",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "x-courier-bias",
+      "type": "single",
+      "prompt": "The marketplace tested a courier-priority rule for 21 days, randomised by customer. A simulator also ran the rule for every order and for no order.\nTest, treated orders: mean delivery time 31.6 minutes.\nTest, control orders: mean delivery time 39.4 minutes.\nSimulator, new rule for every order: 36.7 minutes.\nSimulator, old rule for every order: 38.4 minutes.\nWhat is the bias of the customer-randomised estimate of the effect?",
+      "options": [
+        "-7.8 minutes: the test difference itself, taken as the bias of a design with interference",
+        "-6.8 minutes: treated orders in the test against the old rule for every order",
+        "-6.1 minutes: the test difference of -7.8 minus the global effect of -1.7",
+        "+1.0 minute: control orders in the test against the old rule for every order"
+      ],
+      "correct": [
+        2
+      ],
+      "misconceptions": [
+        "Takes the naive estimate itself as the bias and forgets that the rule has a real global effect",
+        "Compares treated orders with a world without the rule, which mixes the two designs and leaves out the harm to control orders",
+        "",
+        "Counts only the delay pushed onto control orders and forgets the extra gain of treated orders"
+      ],
+      "explanation": "Naive effect: 31.6 - 39.4 = -7.8 minutes. Global effect, all against none: 36.7 - 38.4 = -1.7 minutes. Bias = naive - global = -7.8 - (-1.7) = -6.1 minutes. It has two parts. Treated orders gained 31.6 - 36.7 = -5.1 minutes beyond the global rule, and control orders lost 39.4 - 38.4 = +1.0 minute while they waited for the same couriers: -5.1 - 1.0 = -6.1.",
+      "lo": [
+        "LO5"
+      ],
+      "day": "day3",
+      "session": 3,
+      "slide": "global-vs-naive",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "x-switchback-washout",
+      "type": "single",
+      "prompt": "The head of courier operations wants to test a batching rule in one region of the marketplace. Customers there share couriers, so the analyst plans a switchback. Each time block in the region gets the old or the new rule at random. The region runs 12 operating hours a day, and the test may last only 21 days. A pilot shows that orders under one rule keep couriers busy for about 20 minutes after a switch. Simulations with a true effect of -1.0 minute give these results.\nDesign A, 1-hour blocks, all minutes: 252 blocks; mean estimate -0.7; standard error 0.20.\nDesign B, 1-hour blocks, first 20 minutes dropped: 252 blocks; mean estimate -1.0; standard error 0.23.\nDesign C, 4-hour blocks, all minutes: 63 blocks; mean estimate -0.9; standard error 0.36.\nWhich design should the analyst recommend?",
+      "options": [
+        "Design A, because its standard error of 0.20 is the smallest of the three designs",
+        "Design B, because it removes the carryover bias and still keeps all 252 one-hour blocks",
+        "Design B analysed with each order as a row, because thousands of orders shrink the standard error",
+        "Design C, because longer blocks dilute the carryover and need fewer switches of the rule"
+      ],
+      "correct": [
+        1
+      ],
+      "misconceptions": [
+        "Chooses precision over bias; carryover shrinks the estimate of Design A from -1.0 to -0.7",
+        "",
+        "Treats orders as the unit; the block was randomised, so the standard error must be computed over blocks",
+        "Values fewer switches over power; 63 blocks give a standard error about 1.6 times larger, and some bias remains"
+      ],
+      "explanation": "In a switchback the randomised unit is the block, so power comes from the number of blocks: 12 × 21 = 252 one-hour blocks, against 12 / 4 × 21 = 63 four-hour blocks. Carryover from the previous block's rule pulls Design A toward zero: -0.7 against a true -1.0. Dropping the first 20 minutes of each block as a washout removes that bias (-1.0) and keeps all 252 blocks. Its standard error, 0.23, is smaller than the 0.36 of Design C (0.36 / 0.23 ≈ 1.6), and Design C keeps some bias (-0.9).",
+      "lo": [
+        "LO5"
+      ],
+      "day": "day3",
+      "session": 4,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90,
+      "slide": "carryover"
+    },
+    {
+      "id": "x-harm-bound-rule",
+      "type": "single",
+      "prompt": "The marketplace tests an AI menu assistant that answers questions about dishes. The written rule has three parts. Stop if the harm guardrail fails. Otherwise, launch if the primary interval is above zero and every guardrail holds. Iterate if a non-harm guardrail fails. After 28 days the results are these.\nPrimary, orders per customer: +2.6%, 95% interval +1.1% to +4.1%.\nResponse time, 95th percentile: 3.1 seconds; limit 4 seconds.\nCost per conversation: SAR 0.06; limit SAR 0.10.\nHarm, wrong-allergen answers per 1,000 orders: difference +0.09, standard error 0.07; limit +0.20 on the upper 95% bound.\nThe product manager notes that the harm difference is not significant. What decision does the rule give?",
+      "options": [
+        "Launch, because the harm difference of +0.09 is not significant and the other checks pass",
+        "Launch, because the harm estimate of +0.09 is below the +0.20 limit and the other checks pass",
+        "Iterate, because the upper bound of +0.23 fails but the strong primary earns another round",
+        "Stop, because the upper bound of +0.23 is above the +0.20 limit, whatever the primary shows"
+      ],
+      "correct": [
+        3
+      ],
+      "misconceptions": [
+        "Reads no evidence of harm as evidence of no harm; the rule judges harm on the upper bound",
+        "Compares the point estimate with the limit instead of the upper bound",
+        "Lets a strong primary outweigh a failed harm guardrail; iterate is only for a non-harm guardrail",
+        ""
+      ],
+      "explanation": "Harm is judged on the upper 95% bound: 0.09 + 1.96 × 0.07 = 0.09 + 0.14 = +0.23 per 1,000 orders, which is above the +0.20 limit. The rule checks harm first, so the decision is stop, whatever the primary shows. The difference is not significant (z = 0.09 / 0.07 = 1.3), but the test has not shown that harm is below the limit.",
+      "lo": [
+        "LO4"
+      ],
+      "day": "day4",
+      "session": 1,
+      "slide": "harm-overrides",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "x-proxy-vs-holdout",
+      "type": "single",
+      "prompt": "A team at the marketplace launched three features in one quarter. Each won a 14-day test on a short-term proxy metric, basket additions.\nLaunch 1: +3.5% in basket additions.\nLaunch 2: +2.5% in basket additions.\nLaunch 3: +2.0% in basket additions.\nPast tests: each 1% in basket additions brought about 0.4% in orders.\nA 10% holdout on the old app reads orders per customer, launched over holdout.\nMonth 2: +1.6%, interval +0.6% to +2.6%.\nMonth 4: +1.0%, interval 0.0% to +2.0%.\nMonth 6: +0.7%, interval -0.2% to +1.6%.\nWhat should the team report as the effect of the three launches on orders?",
+      "options": [
+        "+0.7%, the month-six holdout reading, whose interval of -0.2% to +1.6% includes zero",
+        "+1.1%, the mean of the three holdout readings taken in months two, four and six",
+        "+3.2%, the 8.0% total gain in basket additions times 0.4% in orders per 1%",
+        "+8.0%, the sum of the three basket-addition wins from their separate 14-day tests"
+      ],
+      "correct": [
+        0
+      ],
+      "misconceptions": [
+        "",
+        "Averages in the early months, when novelty still lifts the launched group",
+        "Trusts the proxy's past link to orders; the holdout measures orders directly and settles far lower",
+        "Adds proxy wins, which are in another metric and overlap as the features compete for the same orders"
+      ],
+      "explanation": "The holdout measures the settled, combined effect on orders directly. It falls from +1.6% in month 2 to +0.7% in month 6, with an interval of -0.2% to +1.6% that includes zero. The proxy route gives (3.5 + 2.5 + 2.0) × 0.4 = 8.0 × 0.4 = +3.2%, more than four times the holdout. The mean of the holdout readings, (1.6 + 1.0 + 0.7) / 3 = 1.1%, still includes the early months.",
+      "lo": [
+        "LO4"
+      ],
+      "day": "day4",
+      "session": 1,
+      "slide": "proxy-or-holdout",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "x-week-since-exposure",
+      "type": "single",
+      "prompt": "A test of AI-written dish descriptions enrols customers at their first menu visit, over four weeks. By calendar week, the lift in orders is +5.6%, +4.0%, +3.0% and +3.0%. By week since first exposure, it is +5.6%, +2.4%, +0.9% and +0.3%. In calendar week 4, 40% of treated customers are in their first week of exposure. Each of the other three weeks holds 20%. The write-up says the lift has settled at +3.0%. What is the best estimate of the lift after four weeks of use?",
+      "options": [
+        "About +0.3%, the lift in the fourth week since first exposure, after novelty has faded",
+        "About +2.3%, the mean of the four weekly lifts by week since first exposure",
+        "About +3.0%, the calendar-week lift, which held steady over the last two weeks",
+        "About +5.6%, the first-week lift, which shows what the feature can deliver"
+      ],
+      "correct": [
+        0
+      ],
+      "misconceptions": [
+        "",
+        "Averages over weeks that still carry novelty",
+        "Reads a calendar-week figure as settled, though it mixes in new customers whose novel first week raises it",
+        "Takes the novelty lift of the first week as the potential of the feature"
+      ],
+      "explanation": "Novelty shows in the lift by week since first exposure, which falls from +5.6% to +0.3%. Each calendar week mixes customers at different weeks of exposure. Calendar week 4: 0.4 × 5.6 + 0.2 × 2.4 + 0.2 × 0.9 + 0.2 × 0.3 = 2.24 + 0.48 + 0.18 + 0.06 = 2.96, about +3.0%. That steady figure comes from new customers in their novel first week. Customers in their fourth week show +0.3%.",
+      "lo": [
+        "LO6"
+      ],
+      "day": "day4",
+      "session": 1,
+      "slide": "novelty",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "x-scorecard-fdr",
+      "type": "single",
+      "prompt": "A test's scorecard has 10 metrics. The team will report every metric that moved. It accepts that up to 5% of the reported metrics may be false wins. The five smallest p-values are these.\nOrders per customer: p = 0.002.\nBasket size: p = 0.0052.\nRepeat orders: p = 0.013.\nSearch exits: p = 0.034.\nCoupon use: p = 0.047.\nThe other five metrics have p above 0.30.\nHow many metrics should the analyst report as moved?",
+      "options": [
+        "1 metric: only orders per customer is below the Bonferroni line of 0.05 / 10 = 0.005",
+        "2 metrics: Holm keeps the two smallest p-values, then 0.013 fails its line of 0.05 / 8",
+        "3 metrics: the third smallest p, 0.013, is within its Benjamini-Hochberg line of 0.015",
+        "5 metrics: each of the five p-values shown is below the usual line of 0.05"
+      ],
+      "correct": [
+        2
+      ],
+      "misconceptions": [
+        "Uses Bonferroni, which controls the chance of any false win; the team asked to control the share of false wins",
+        "Uses Holm, which also controls the chance of any false win and is stricter than the stated goal",
+        "",
+        "Ignores that 10 metrics were tested; with no effect, 10 tests give about 0.5 false wins at 0.05"
+      ],
+      "explanation": "The goal, a limit on the share of false wins among the reported metrics, is the false discovery rate, so Benjamini-Hochberg fits. Sort the p-values and compare the k-th with 0.05 × k / 10: 0.002 ≤ 0.005; 0.0052 ≤ 0.010; 0.013 ≤ 0.015; 0.034 > 0.020; 0.047 > 0.025; the rest are above 0.30. The largest k that passes is 3. Holm would keep 2 (0.013 > 0.05 / 8 = 0.00625) and Bonferroni 1.",
+      "lo": [
+        "LO6"
+      ],
+      "day": "day4",
+      "session": 2,
+      "slide": "many-metrics",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "x-segment-after-flat",
+      "type": "single",
+      "prompt": "The marketplace tested AI-ranked search for 28 days. The pre-registered rule says stop if the primary interval is not above zero or the harm guardrail fails. It says launch if every guardrail holds, and iterate otherwise. The primary, orders per customer, shows +0.4%, with a 95% interval of -0.6% to +1.4%. All guardrails hold. After the test, the analyst split the result into 8 segments by app language, platform, and new or returning customers. Customers who use the Arabic interface show +3.1%, with p = 0.01. The product manager wants a recommendation by the end of the week. What should the recommendation say?",
+      "options": [
+        "Launch for Arabic-interface customers only, because their lift of +3.1% has p = 0.01",
+        "Launch for everyone, because one segment shows a significant gain and every guardrail holds",
+        "Iterate, because the Arabic-interface lift shows that the ranking works and needs more traffic",
+        "Stop, because the primary interval includes zero, and pre-register a new test on that segment"
+      ],
+      "correct": [
+        3
+      ],
+      "misconceptions": [
+        "Launches on a segment found after the test; with 8 segments, the chance of at least one p below 0.05 by luck is about 1 in 3",
+        "Lets one segment found after the fact override the pre-registered primary",
+        "Changes the rule: iterate is for a failed non-harm guardrail, not for a flat primary",
+        ""
+      ],
+      "explanation": "The pre-registered rule decides. The primary interval, -0.6% to +1.4%, is not above zero, so the decision is stop. The Arabic-interface result was found after the test among 8 segments. With 8 tests and no effect, the chance of at least one p below 0.05 is 1 - 0.95⁸ = 1 - 0.66 = 34%, and Bonferroni gives 0.01 × 8 = 0.08. A segment like this earns a new, pre-registered test, not a launch.",
+      "lo": [
+        "LO4"
+      ],
+      "day": "day4",
+      "session": 3,
+      "slide": "t101-decision",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
+    },
+    {
+      "id": "x-board-two-faults",
+      "type": "multi",
+      "prompt": "The review board reads a write-up for a reorder reminder. The plan was a 50/50 split and one two-sided test at 5% on day 28, on orders per customer only. The write-up reports 30,000 control and 31,000 treatment users. The test stopped on day 10, when p first fell below 0.05, with a lift of +2.4%. The lifts in its two weeks were +2.5% and +2.3%. Which two faults should the board name? (Choose TWO.)",
+      "options": [
+        "A sample ratio mismatch: 31,000 against 30,000 gives a chi-square of about 16, far above 10.83",
+        "Novelty: the lift fell from +2.5% to +2.3%, so the settled effect is not yet shown",
+        "Peeking: the test stopped on day 10 at the first p below 0.05, not at the planned day 28",
+        "Multiplicity: the two weekly lifts are two tests, so each needs a Holm correction first"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "misconceptions": [
+        "",
+        "Reads a small, noisy change between two weeks as novelty decay; the lift is stable",
+        "",
+        "Corrects weekly slices of one pre-registered metric as if they were separate claims"
+      ],
+      "explanation": "Split: expected 61,000 / 2 = 30,500 per arm; each arm is 500 users from plan, so chi-square = 2 × 500² / 30,500 = 16.4 (p ≈ 0.00005), far above 10.83. That is a sample ratio mismatch. Timing: the plan had one look on day 28; stopping at the first p below 0.05 on day 10 is peeking, which inflates false wins. The weekly lifts, +2.5% and +2.3%, do not fade, and one metric tested once needs no multiplicity correction.",
+      "lo": [
+        "LO6"
+      ],
+      "day": "day4",
+      "session": 4,
+      "slide": "board-checklist",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
     }
   ]
 }
