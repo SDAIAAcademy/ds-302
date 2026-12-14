@@ -60,22 +60,22 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 | | Session | Lab | File |
 |---|---|---|---|
-| 1.1 | Day 1 · Session 1 | Triggered and diluted effects in SQL | [`D1_1_triggered_exposure.ipynb`](labs/D1_1_triggered_exposure.ipynb) |
-| 1.2 | Day 1 · Session 2 | Sample ratio and A/A checks | [`D1_2_srm_aa_checks.ipynb`](labs/D1_2_srm_aa_checks.ipynb) |
-| 1.3 | Day 1 · Session 3 | A metric spec for AI-ranked search | [`D1_3_ai_search_metrics.ipynb`](labs/D1_3_ai_search_metrics.ipynb) |
-| 1.4 | Day 1 · Session 4 | Power by simulation for the search test | [`D1_4_power_heavy_tails.ipynb`](labs/D1_4_power_heavy_tails.ipynb) |
-| 2.1 | Day 2 · Session 1 | Capping order value | [`D2_1_capping.ipynb`](labs/D2_1_capping.ipynb) |
-| 2.2 | Day 2 · Session 2 | Regression adjustment with 28 pre-period days | [`D2_2_cuped.ipynb`](labs/D2_2_cuped.ipynb) |
-| 2.3 | Day 2 · Session 3 | Orders per session: delta method and bootstrap | [`D2_3_delta_method.ipynb`](labs/D2_3_delta_method.ipynb) |
-| 2.4 | Day 2 · Session 4 | City strata in the search test | [`D2_4_stratification.ipynb`](labs/D2_4_stratification.ipynb) |
-| 3.1 | Day 3 · Session 1 | Group sequential boundaries | [`D3_1_group_sequential.ipynb`](labs/D3_1_group_sequential.ipynb) |
-| 3.2 | Day 3 · Session 2 | An always-valid test on the same simulator | [`D3_2_always_valid.ipynb`](labs/D3_2_always_valid.ipynb) |
-| 3.3 | Day 3 · Session 3 | The bias of a customer-randomised dispatch test | [`D3_3_courier_interference.ipynb`](labs/D3_3_courier_interference.ipynb) |
-| 3.4 | Day 3 · Session 4 | A city-by-hour switchback and its power | [`D3_4_switchback_power.ipynb`](labs/D3_4_switchback_power.ipynb) |
-| 4.1 | Day 4 · Session 1 | The Luqma chat-assistant test | [`D4_1_chat_assistant_test.ipynb`](labs/D4_1_chat_assistant_test.ipynb) |
-| 4.2 | Day 4 · Session 2 | Twenty segment results, corrected | [`D4_2_segment_fdr.ipynb`](labs/D4_2_segment_fdr.ipynb) |
-| 4.3 | Day 4 · Session 3 | A one-page recommendation for T-101 | [`D4_3_launch_recommendation.ipynb`](labs/D4_3_launch_recommendation.ipynb) |
-| 4.4 | Day 4 · Session 4 | Two write-ups, and the capstone change | [`D4_4_review_board.ipynb`](labs/D4_4_review_board.ipynb) |
+| 1.1 | Day 1 · Session 1 | Triggered and diluted effects in SQL | [`D1_1_triggered_exposure.ipynb`](labs/D1_1_triggered_exposure.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D1_1_triggered_exposure.ipynb) |
+| 1.2 | Day 1 · Session 2 | Sample ratio and A/A checks | [`D1_2_srm_aa_checks.ipynb`](labs/D1_2_srm_aa_checks.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D1_2_srm_aa_checks.ipynb) |
+| 1.3 | Day 1 · Session 3 | A metric spec for AI-ranked search | [`D1_3_ai_search_metrics.ipynb`](labs/D1_3_ai_search_metrics.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D1_3_ai_search_metrics.ipynb) |
+| 1.4 | Day 1 · Session 4 | Power by simulation for the search test | [`D1_4_power_heavy_tails.ipynb`](labs/D1_4_power_heavy_tails.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D1_4_power_heavy_tails.ipynb) |
+| 2.1 | Day 2 · Session 1 | Capping order value | [`D2_1_capping.ipynb`](labs/D2_1_capping.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D2_1_capping.ipynb) |
+| 2.2 | Day 2 · Session 2 | Regression adjustment with 28 pre-period days | [`D2_2_cuped.ipynb`](labs/D2_2_cuped.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D2_2_cuped.ipynb) |
+| 2.3 | Day 2 · Session 3 | Orders per session: delta method and bootstrap | [`D2_3_delta_method.ipynb`](labs/D2_3_delta_method.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D2_3_delta_method.ipynb) |
+| 2.4 | Day 2 · Session 4 | City strata in the search test | [`D2_4_stratification.ipynb`](labs/D2_4_stratification.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D2_4_stratification.ipynb) |
+| 3.1 | Day 3 · Session 1 | Group sequential boundaries | [`D3_1_group_sequential.ipynb`](labs/D3_1_group_sequential.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D3_1_group_sequential.ipynb) |
+| 3.2 | Day 3 · Session 2 | An always-valid test on the same simulator | [`D3_2_always_valid.ipynb`](labs/D3_2_always_valid.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D3_2_always_valid.ipynb) |
+| 3.3 | Day 3 · Session 3 | The bias of a customer-randomised dispatch test | [`D3_3_courier_interference.ipynb`](labs/D3_3_courier_interference.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D3_3_courier_interference.ipynb) |
+| 3.4 | Day 3 · Session 4 | A city-by-hour switchback and its power | [`D3_4_switchback_power.ipynb`](labs/D3_4_switchback_power.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D3_4_switchback_power.ipynb) |
+| 4.1 | Day 4 · Session 1 | The Luqma chat-assistant test | [`D4_1_chat_assistant_test.ipynb`](labs/D4_1_chat_assistant_test.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D4_1_chat_assistant_test.ipynb) |
+| 4.2 | Day 4 · Session 2 | Twenty segment results, corrected | [`D4_2_segment_fdr.ipynb`](labs/D4_2_segment_fdr.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D4_2_segment_fdr.ipynb) |
+| 4.3 | Day 4 · Session 3 | A one-page recommendation for T-101 | [`D4_3_launch_recommendation.ipynb`](labs/D4_3_launch_recommendation.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D4_3_launch_recommendation.ipynb) |
+| 4.4 | Day 4 · Session 4 | Two write-ups, and the capstone change | [`D4_4_review_board.ipynb`](labs/D4_4_review_board.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D4_4_review_board.ipynb) |
 <!-- /academy:labs -->
 
 ## Capstone
