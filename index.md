@@ -9,7 +9,7 @@ source: "https://sdaiaacademy.github.io/ds-302/index.html"
 
 # Online Experiments and A/B Testing
 
-التجارب عبر الإنترنت واختبارات A/B
+التجارب عبر الإنترنت واختبارات أ/ب
 
 Data Science Track · 4 teaching days + capstone day · 26 hours · Level 300
 
@@ -202,4 +202,4 @@ A design and analysis pack for an AI-feature change (pre-registration, sequentia
 
 SDAIA Academy · Data Science Track · Online Experiments and A/B Testing
 
-Course version 2027.2.0 · engine 1.0.2 · built 2026-12-14 · commit 4f05044
+Course version 2027.2.0 · engine 1.0.2 · built 2026-12-14 · commit 55ca036
