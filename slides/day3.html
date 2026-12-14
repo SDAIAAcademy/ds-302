@@ -26,7 +26,7 @@
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
 <section class="slide" id="peeking-cost" data-lo="LO3" data-label="Peeking">
-  <div class="kicker">Lab 3.1, step 1</div>
+  <div class="kicker">Recall from DS-205 · Lab 3.1, step 1</div>
   <h2>Stopping at the first p below 0.05 gives 28% false wins</h2>
   <div class="cols cols-2">
     <div class="stat"><div class="big">28.1%</div><div class="lbl">of 4,000 simulated tests with no effect cross 1.96 on at least one of 28 daily looks</div></div>
@@ -34,8 +34,10 @@
       <li>Each look is another chance for noise to cross the line.</li>
       <li>The daily z values are correlated, so the rate is not 1 - 0.95²⁸, but it is still far above 5%.</li>
       <li>The fixed test, one look on day 28: 5.3%.</li>
+      <li>DS-205 measured this and banned the daily look. Today keeps the looks and repairs the error rate.</li>
     </ul>
   </div>
+  <p class="small mt">In plain words: a |z| above 1.96 means p below 0.05.</p>
   <aside class="notes"><p>The simulator: orders per customer, mean 5.0, standard deviation 6.0, 3,000 new customers per arm each day, 28 days. Numbers from the solution run of Lab 3.1, full mode. DS-205 measured this inflation; today repairs it.</p></aside>
 </section>
 
@@ -55,6 +57,7 @@
     </table>
   </div>
   <p class="small mt">Almost nothing early, when the data is thin; nearly all at the end.</p>
+  <div class="callout note mt-s"><b>Three terms.</b> <b>Alpha spending</b> shares the 5% among the looks. A <b>spending function</b> sets each share; O'Brien-Fleming is one type. Its input t, the <b>information fraction</b>, is the share of planned data seen: day 14 of 28 is 0.5.</div>
   <aside class="notes"><p>Lan and DeMets introduced spending functions so the looks need not be equally spaced. Spotify's engineering blog describes its platform as using group sequential tests with Lan-DeMets alpha spending (course sources). A Pocock-type function spends evenly instead: easier early stops, a stricter last look.</p></aside>
 </section>
 
@@ -72,6 +75,7 @@
     <div class="row"><span>Day 21</span><div class="bar c-teal" style="--w:61%"></div><span class="val">2.44</span></div>
     <div class="row"><span>Day 28</span><div class="bar c-teal" style="--w:54%"></div><span class="val">2.14</span></div>
   </div>
+  <div class="callout note mt-s"><b>In plain words.</b> A <b>boundary</b> is the |z| a test must pass on that day to stop and declare a win. Day 28 needs 2.14, not 1.96, because earlier looks used some alpha.</div>
   <aside class="notes"><p>Days 1 to 6 have an infinite boundary: the alpha spent there is less than one test in 40,000. Exact boundaries come from numerical integration (R's ldbounds, or gsDesign); the simulation gives the same idea in ten lines and works for any spending function. The last boundary, 2.14, is above 1.96 because a little alpha was spent on earlier looks.</p></aside>
 </section>
 
@@ -84,6 +88,7 @@
     <tr><td>Daily peeking at 1.96</td><td class="num">0.281</td><td class="num">not valid</td><td class="num">not valid</td></tr>
     <tr class="hl"><td>Group sequential, O'Brien-Fleming</td><td class="num">0.052</td><td class="num">0.759</td><td class="num">21.1</td></tr>
   </table>
+  <p class="small mt">The plan keeps false wins at 5%. Two points of power buy about a week.</p>
   <aside class="notes"><p>LO3's evidence: error rates at or below the nominal level, with expected stopping times. 0.052 is within simulation error of 0.05 (band plus or minus 0.007 with 4,000 simulations). The cost of 28 looks is two points of power; the gain is stopping about a week early when the effect is real.</p></aside>
 </section>
 
@@ -131,8 +136,9 @@
       <li>Its statistic is a likelihood ratio averaged over possible effects; under no effect it never drifts upward on average.</li>
       <li>So the chance it ever reaches 1 / alpha is at most alpha.</li>
     </ul>
-    <div class="card c-purple"><h4>Names you will meet</h4><p class="small mb0">mixture SPRT (mSPRT), confidence sequences, anytime-valid inference.</p></div>
+    <div class="card c-purple"><h4>Names you will meet</h4><p class="small mb0">mixture sequential probability ratio test (mSPRT), confidence sequences, anytime-valid inference.</p></div>
   </div>
+  <div class="callout note mt"><b>In plain words.</b> A likelihood ratio compares how likely the data are with an effect and without one. An <b>always-valid p-value</b> may be read at every look. Stopping when it falls below 0.05 keeps false wins at or below 5%.</div>
   <aside class="notes"><p>Johari, Pekelis and Walsh brought the mixture SPRT to A/B testing (course sources). GrowthBook's documentation says its sequential testing uses asymptotic confidence sequences (Waudby-Smith and colleagues), close to the generalised anytime-valid approach Spotify compared. The martingale argument is Ville's inequality; one sentence is enough for this room.</p></aside>
 </section>
 
@@ -143,6 +149,7 @@
 lam = sqrt(v / (v + tau**2)) * exp(tau**2 * est**2 / (2 * v * (v + tau**2)))
 stop = lam &gt;= 1 / alpha                     # 20 for alpha = 0.05</code></pre>
   <ul class="bullets small mt-s">
+    <li><b>est</b> is the difference in mean orders, <b>se</b> its standard error, <b>lam</b> the mixture likelihood ratio.</li>
     <li><b>tau</b>, the mixture width, says which effects the test is tuned to: here 0.08 orders, the effect we hope for.</li>
     <li>Platforms expose it as a tuning parameter; GrowthBook's default is 5,000 observations.</li>
   </ul>
@@ -159,7 +166,7 @@ stop = lam &gt;= 1 / alpha                     # 20 for alpha = 0.05</code></pre
     <tr><td>mSPRT, tau = 0.04</td><td class="num">0.004</td><td class="num">0.333</td><td class="num">25.5</td></tr>
     <tr><td>mSPRT, tau = 0.32</td><td class="num">0.018</td><td class="num">0.378</td><td class="num">23.3</td></tr>
   </table>
-  <p class="small mt-s">The always-valid test spends far less than its 5%: it is built to stay valid beyond day 28 too.</p>
+  <p class="small mt-s">The always-valid test spends far less than its 5%: it is built to stay valid beyond day 28 too. That unused alpha is the power it gives up.</p>
   <aside class="notes"><p>Numbers from the solution of Lab 3.2. The always-valid test's false-positive rate over 28 days is well below 5% because its guarantee covers an unlimited horizon; that unused alpha is the power it gives up. Spotify's comparison reached the same conclusion: when the maximum sample size can be estimated, the group sequential test has the highest power.</p></aside>
 </section>
 
@@ -209,7 +216,8 @@ stop = lam &gt;= 1 / alpha                     # 20 for alpha = 0.05</code></pre
     <div class="arrow">→</div>
     <div class="step c-coral"><b>Control order</b>Waits longer than it would without the test</div>
   </div>
-  <div class="callout warn mt"><b>No interference is an assumption.</b> A randomised comparison is unbiased only if a unit's outcome depends on its own treatment alone.</div>
+  <p class="small mt">This is <b>interference</b>. It appears whenever units share a limited resource: couriers, kitchen capacity, a budget, stock.</p>
+  <div class="callout warn mt-s"><b>No interference is an assumption.</b> A randomised comparison is unbiased only if a unit's outcome depends on its own treatment alone. Its name is SUTVA, the stable unit treatment value assumption.</div>
   <aside class="notes"><p>The assumption has a name, SUTVA (stable unit treatment value). It fails whenever units share a limited resource: couriers, kitchen capacity, a promotion budget, inventory, a ranking slot.</p></aside>
 </section>
 
@@ -233,6 +241,7 @@ stop = lam &gt;= 1 / alpha                     # 20 for alpha = 0.05</code></pre
     <div class="row"><span>Bias</span><div class="bar c-purple" style="--w:83%"></div><span class="val">-8.6 min</span></div>
   </div>
   <p class="small mt">Conversion: +4.4 points naive, +0.7 global. The naive test overstates the delivery gain 5.8 times.</p>
+  <div class="callout note mt-s"><b>In plain words.</b> The <b>global effect</b> compares everyone on the rule with no one on it. Priority creates no couriers: it moves waiting from control orders to treated ones.</div>
   <aside class="notes"><p>Priority does not create couriers: it moves waiting from control to treated orders, so the difference counts the transfer twice. Only the batching gain, which exists when a whole city-hour runs the rule, is real. The stretch shows that the naive effect also changes with the share treated.</p></aside>
 </section>
 
@@ -268,14 +277,15 @@ stop = lam &gt;= 1 / alpha                     # 20 for alpha = 0.05</code></pre
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
 <section class="slide" id="randomise-the-cluster" data-lo="LO5" data-label="Clusters">
-  <div class="kicker">The fix</div>
+  <div class="kicker">The fix: randomise in time</div>
   <h2>Randomise what shares the couriers: the city-hour</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Cluster design</h4><p class="small mb0">Whole cities on the new rule. Six units: hopeless power.</p></div>
+    <div class="card c-teal"><h4>Recall: cluster randomisation</h4><p class="small mb0">DS-205 put whole groups on one arm. Here that means whole cities: six units, hopeless power.</p></div>
     <div class="card c-cyan"><h4>Switchback</h4><p class="small mb0">Each city switches between rules hour by hour, at random: 6 cities × 14 hours × 14 days = 1,176 blocks.</p></div>
   </div>
-  <p class="small mt">Inside a block every order has the same rule, so nobody jumps a queue of the other arm.</p>
-  <aside class="notes"><p>Bojinov, Simchi-Levi and Zhao give the design and analysis of switchback experiments (course sources). Delivery platforms use switchbacks for dispatch and pricing for exactly this reason.</p></aside>
+  <p class="small mt">A <b>block</b> is one city in one hour. Inside a block every order has the same rule, so nobody jumps a queue of the other arm.</p>
+  <p class="small">A switchback reuses each city many times. The price: one period can spill into the next, called <b>carryover</b>.</p>
+  <aside class="notes"><p>Cluster randomisation and the design effect belong to DS-205; recall them in one sentence and move on. Bojinov, Simchi-Levi and Zhao give the design and analysis of switchback experiments (course sources). Delivery platforms use switchbacks for dispatch and pricing for exactly this reason.</p></aside>
 </section>
 
 <section class="slide" id="switchback-schedule" data-lo="LO5" data-label="A schedule">
@@ -303,6 +313,7 @@ fit.params["treat"], fit.bse["treat"]      # one run: -1.19, se 0.30</code></pre
     <li>One row per city-hour block, not per order: the block was randomised.</li>
     <li>Each block counts once; weight by orders when the decision is about orders.</li>
   </ul>
+  <div class="callout note mt-s"><b>In plain words.</b> <b>Fixed effects</b> add one term per city and per hour of the day. They remove the gaps between cities and between hours.</div>
   <aside class="notes"><p>The regression weights every city-hour equally; the global effect of Lab 3.3 weights every order. That is why the switchback's mean estimate, -1.51, sits below the per-order -1.78 in size: busy hours, where the gain is largest, count once like quiet ones.</p></aside>
 </section>
 
@@ -315,6 +326,7 @@ fit.params["treat"], fit.bse["treat"]      # one run: -1.19, se 0.30</code></pre
     <tr class="hl"><td class="num">7</td><td class="num">-1.53</td><td class="num">0.41</td><td class="num">0.95</td><td class="num">0.050</td></tr>
     <tr><td class="num">14</td><td class="num">-1.51</td><td class="num">0.30</td><td class="num">1.00</td><td class="num">0.035</td></tr>
   </table>
+  <p class="small mt">Power is the share of runs that found the real gain. Spread is how much the estimate varies between runs.</p>
   <aside class="notes"><p>LO5's evidence, second half: the power of the new design. The false-win rate is measured with the batching gain set to zero, where the rule has no global effect. With 200 runs the band around 5% is about plus or minus 3 points, so 3.5% is consistent with 5%.</p></aside>
 </section>
 
@@ -368,7 +380,7 @@ fit.params["treat"], fit.bse["treat"]      # one run: -1.19, se 0.30</code></pre
   <h2>Next: deciding, and defending the decision</h2>
   <ul class="bullets">
     <li>The Luqma chat-assistant test and its harm guardrail</li>
-    <li>Twenty segments and the false wins hiding in them</li>
+    <li>Many metrics, twenty segments and the false wins hiding in them</li>
     <li>A one-page recommendation and the review board</li>
   </ul>
   <aside class="notes"><p>Ask participants to think about which AI-feature change they would like for the capstone; Lab 4.4 makes the choice.</p></aside>

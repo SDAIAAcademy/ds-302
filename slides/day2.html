@@ -29,11 +29,12 @@
   <div class="kicker">Lab 2.1, step 1</div>
   <h2>One customer in a hundred carries half the variance of revenue</h2>
   <div class="cols cols-3">
-    <div class="stat"><div class="big">753</div><div class="lbl">SAR, standard deviation of revenue per triggered customer</div></div>
+    <div class="stat"><div class="big">753</div><div class="lbl">SAR (Saudi riyals), standard deviation of revenue per triggered customer</div></div>
     <div class="stat"><div class="big">536</div><div class="lbl">SAR, the same without the top 1% of customers</div></div>
     <div class="stat"><div class="big">49%</div><div class="lbl">of the variance from that top 1%</div></div>
   </div>
   <p class="small mt">85,080 triggered customers, 561,609 test-period orders. About one order in a hundred is a group order worth many baskets.</p>
+  <div class="callout tip mt-s"><b>Why it matters.</b> The width of the interval grows with this variance. So a few large orders decide how precise the revenue test is.</div>
   <aside class="notes"><p>Numbers from the solution run of Lab 2.1, full mode. The variance of a mean is the variance of the metric over n: half the variance in a few customers means half the width of the interval decided by who placed a catering order this month.</p></aside>
 </section>
 
@@ -51,7 +52,8 @@ revenue = v.groupby(orders.customer_id).sum()</code></pre>
       <tr><td>95th percentile</td><td class="num">184</td></tr>
     </table>
   </div>
-  <div class="callout warn mt"><b>Never set the cap per arm.</b> A cap that depends on the treatment can create a difference on its own.</div>
+  <p class="small mt-s">In plain words: an order above the cap counts as the cap. At the 99th percentile, a SAR 2,000 order counts as SAR 337.</p>
+  <div class="callout warn mt-s"><b>Never set the cap per arm.</b> A cap that depends on the treatment can create a difference on its own.</div>
   <aside class="notes"><p>Cap percentiles are from the pooled test-period orders of triggered customers. In a real programme the cap is fixed in the pre-registration, from historical data, before the test starts. Ask: what does a cap at the 99th percentile mean for a customer who places one SAR 2,000 catering order? It counts as SAR 337.</p></aside>
 </section>
 
@@ -66,6 +68,7 @@ revenue = v.groupby(orders.customer_id).sum()</code></pre>
     </ul>
     <div class="card c-purple"><h4>Only in synthetic data</h4><p class="small mb0">The generator knows every customer's orders under both arms, so the true effect of each cap is exact. No real test can measure this bias; a simulation can.</p></div>
   </div>
+  <div class="callout note mt"><b>Two terms.</b> The <b>estimand</b> is the quantity a test sets out to estimate. <b>Bias</b> is an error that stays on average, however large the test.</div>
   <aside class="notes"><p>This is why the course uses synthetic data: the potential outcomes (_potential in the stream) let you compute the true uncapped effect, 17.91 SAR per triggered customer, and the true effect under each cap. In practice you estimate the bias the same way, by simulating on historical data.</p></aside>
 </section>
 
@@ -79,13 +82,15 @@ revenue = v.groupby(orders.customer_id).sum()</code></pre>
     <tr class="hl"><td>99th</td><td class="num">19.11</td><td class="num">4.02</td><td class="num">16.70</td><td class="num">-1.21</td><td class="num">4.20</td></tr>
     <tr><td>95th</td><td class="num">17.92</td><td class="num">3.72</td><td class="num">15.91</td><td class="num">-1.99</td><td class="num">4.23</td></tr>
   </table>
-  <p class="small mt-s">SAR per triggered customer over 28 days.</p>
+  <p class="small mt-s">SAR per triggered customer over 28 days. Bias: each cap's true effect minus the uncapped one, 17.91.</p>
+  <div class="callout note mt-s"><b>In plain words.</b> Root mean square error joins both errors: the square root of bias² plus standard error². It is smallest at the 99th percentile.</div>
   <aside class="notes"><p>Read the columns in order: the standard error falls as the cap tightens, the bias grows, and the root mean square error (bias and noise together) bottoms out at the 99th percentile. The 95th is close behind; with a smaller test the noise would dominate and a tighter cap would win. Note the uncapped estimate, 20.13, against the truth, 17.91: one test's noise is larger than any cap's bias.</p></aside>
 </section>
 
 <section class="slide" id="cap-reporting" data-lo="LO1" data-label="Reporting">
   <div class="kicker">Writing it down</div>
   <h2>Pre-register the cap, report the uncapped result beside it</h2>
+  <p class="lead">To pre-register is to write the analysis rules down before the test starts.</p>
   <ol class="bullets">
     <li>The percentile and the data it comes from: pooled, before the test.</li>
     <li>What the metric now means: revenue with each order counted up to SAR 337.</li>
@@ -129,11 +134,12 @@ revenue = v.groupby(orders.customer_id).sum()</code></pre>
       <li>The pre-period cannot carry the effect: it ended before assignment.</li>
     </ul>
   </div>
+  <div class="callout note mt"><b>In plain words.</b> The pre-period is the 28 days before the test. Heavy orderers then are heavy orderers now, in either arm.</div>
   <aside class="notes"><p>Correlation from Lab 2.2, full mode. For revenue the correlation is lower, 0.59, because group orders are not habits. Ask what a correlation of zero would mean: nothing to gain.</p></aside>
 </section>
 
 <section class="slide" id="cuped-formula" data-lo="LO1" data-label="CUPED">
-  <div class="kicker">CUPED</div>
+  <div class="kicker">CUPED: controlled-experiment using pre-experiment data</div>
   <h2>Subtract theta times the centred pre-period metric</h2>
   <div class="cols cols-2">
     <pre class="code" data-file="Lab 2.2"><code class="language-python">theta = cov(y, x) / var(x)       # both arms pooled
@@ -142,9 +148,11 @@ diff_ci(y_cuped, t)</code></pre>
     <ul class="bullets small">
       <li>Same expected difference: the term has mean zero in each arm.</li>
       <li>Variance multiplied by 1 - rho²: here 0.27.</li>
+      <li>rho is the correlation between pre-period and test orders.</li>
       <li>theta = 0.864 for orders in T-101.</li>
     </ul>
   </div>
+  <div class="callout note mt"><b>In plain words.</b> Each result goes down by theta per past order above the average, and up per order below it.</div>
   <aside class="notes"><p>The method was published by Deng, Xu, Kohavi and Walker (2013) under the name CUPED. GrowthBook's documentation describes the same estimator, with theta from a regression of post-exposure on pre-exposure data pooled across the variations, and 14 days of pre-exposure data by default. Sources: the CUPED paper and GrowthBook's CUPED page (course sources).</p></aside>
 </section>
 
@@ -160,6 +168,7 @@ diff_ci(y_cuped, t)</code></pre>
     <div class="stat"><div class="big">73%</div><div class="lbl">less variance</div></div>
     <div class="stat"><div class="big">3.7×</div><div class="lbl">the customers an unadjusted test would need for the same precision</div></div>
   </div>
+  <div class="callout note mt-s"><b>Why the estimate moved.</b> By chance, the treatment arm ordered slightly more before the test. The adjustment removes that head start.</div>
   <aside class="notes"><p>This is LO1's evidence: unadjusted and adjusted intervals with the effective sample-size gain. The estimate moved from 0.253 to 0.226 because the treatment arm happened to have slightly heavier orderers before the test (6.449 against 6.418 orders); the adjustment corrects that chance imbalance. Both are estimates of the same effect.</p></aside>
 </section>
 
@@ -172,6 +181,7 @@ fit.params["treat"], fit.bse["treat"]    # 0.2261, 0.0241</code></pre>
   <ul class="bullets small mt-s">
     <li>The regression form extends to several covariates: pre-period orders, revenue, city.</li>
     <li>Use robust standard errors; centre the covariate so the treatment coefficient is the average effect.</li>
+    <li>A covariate is a variable that helps predict the outcome. HC2 is one kind of robust standard error.</li>
   </ul>
   <aside class="notes"><p>With one covariate and theta pooled, CUPED and the regression with a common slope are the same estimator. With many covariates, keep them few and measured before assignment; a covariate measured after assignment can carry part of the effect.</p></aside>
 </section>
@@ -179,6 +189,7 @@ fit.params["treat"], fit.bse["treat"]    # 0.2261, 0.0241</code></pre>
 <section class="slide" id="effective-n" data-lo="LO1" data-label="Effective size">
   <div class="kicker">Reporting the saving</div>
   <h2>Report the gain as customers: it is what the business buys</h2>
+  <p class="lead">Effective sample size: the customers an unadjusted test would need for the same precision.</p>
   <div class="bars">
     <div class="row"><span>Orders, 28 pre-period days</span><div class="bar c-teal" style="--w:100%"></div><span class="val">3.7× the customers</span></div>
     <div class="row"><span>Revenue, 28 pre-period days</span><div class="bar c-cyan" style="--w:41%"></div><span class="val">about 1.5×</span></div>
@@ -217,6 +228,7 @@ fit.params["treat"], fit.bse["treat"]    # 0.2261, 0.0241</code></pre>
   <div class="cols cols-2">
     <ul class="bullets">
       <li>Randomised: customers. Counted: sessions and orders.</li>
+      <li>The unit of randomisation is what the coin flip assigns: here, the customer.</li>
       <li>The metric: all orders over all sessions in the arm, a ratio of two sums.</li>
       <li>Not the mean of each customer's own rate, which weights a one-session customer like a fifty-session one.</li>
     </ul>
@@ -232,7 +244,8 @@ fit.params["treat"], fit.bse["treat"]    # 0.2261, 0.0241</code></pre>
     <div class="row"><span>Naive, sessions as trials</span><div class="bar c-coral" style="--w:38%"></div><span class="val">± 0.0009</span></div>
     <div class="row"><span>Delta method, by customer</span><div class="bar c-teal" style="--w:100%"></div><span class="val">± 0.0024</span></div>
   </div>
-  <div class="callout warn mt"><b>Why it matters.</b> An interval 2.6 times too narrow turns noise into wins: the A/A test of Day 1 would show far more than 5% false wins.</div>
+  <p class="small mt-s">The naive formula treats 2.8 million sessions as independent trials. But one customer's sessions are alike, so only the 85,080 customers are independent.</p>
+  <div class="callout warn mt-s"><b>Why it matters.</b> An interval 2.6 times too narrow turns noise into wins. The A/A test of Day 1, with two identical arms, would show far more than 5% false wins.</div>
   <aside class="notes"><p>Standard errors from Lab 2.3: naive 0.00048, delta method 0.00124. Sessions of one customer are alike: same habits, same appetite. The binomial formula assumes 2.8 million independent trials when there are 85,080 independent customers.</p></aside>
 </section>
 
@@ -244,9 +257,10 @@ r = o.mean() / s.mean()
 c = np.cov(o, s)
 var_r = (c[0,0] - 2*r*c[0,1] + r**2*c[1,1]) / (n * s.mean()**2)</code></pre>
   <ul class="bullets small mt-s">
-    <li>A first-order Taylor expansion of mean(O) / mean(S) around its expectation.</li>
+    <li>A first-order Taylor expansion of mean(O) / mean(S) around its expectation: a straight-line approximation.</li>
     <li>Every term is per customer, the unit that was randomised.</li>
   </ul>
+  <div class="callout note mt-s"><b>In plain words.</b> The delta method approximates the variance of a ratio from the spread of its two parts. Here the parts are each customer's orders and sessions.</div>
   <aside class="notes"><p>Deng, Knoblich and Lu (2018) describe the method for metric analytics and its pitfalls (course sources). The formula is per arm; the variance of the difference is the sum of the two. For a relative difference apply the method once more (the stretch).</p></aside>
 </section>
 
@@ -259,7 +273,8 @@ var_r = (c[0,0] - 2*r*c[0,1] + r**2*c[1,1]) / (n * s.mean()**2)</code></pre>
     <tr class="hl"><td>Delta method</td><td class="num">0.00124</td><td class="num">+0.0048 to +0.0096</td></tr>
     <tr class="hl"><td>Bootstrap, 1,000 resamples of customers</td><td class="num">0.00120</td><td class="num">+0.0048 to +0.0095</td></tr>
   </table>
-  <p class="small mt-s">Poisson bootstrap: each customer gets a weight from Poisson(1), all their sessions and orders with it.</p>
+  <p class="small mt-s">Poisson bootstrap: each customer gets a weight from Poisson(1), all their sessions and orders with it. A weight of zero leaves a customer out; two counts them twice.</p>
+  <div class="callout tip mt-s"><b>Why it matters.</b> Two different methods agree, so the delta method's approximation holds here.</div>
   <aside class="notes"><p>This is LO2's evidence: two agreeing intervals and a note on why the naive one is too narrow. The bootstrap resamples the unit that was randomised; resampling sessions would reproduce the naive interval's mistake.</p></aside>
 </section>
 
@@ -289,6 +304,7 @@ var_r = (c[0,0] - 2*r*c[0,1] + r**2*c[1,1]) / (n * s.mean()**2)</code></pre>
 <section class="slide" id="two-ways-strata" data-lo="LO1" data-label="Two ways">
   <div class="kicker">Stratification</div>
   <h2>Use the strata in the design, or in the analysis</h2>
+  <p class="lead">A stratum is a group of similar customers, here a city.</p>
   <div class="cols cols-2">
     <div class="card c-teal"><h4>Stratified assignment</h4><p class="small mb0">Randomise 50/50 inside each city. The arms cannot differ in their city mix.</p></div>
     <div class="card c-cyan"><h4>Post-stratification</h4><p class="small mb0">Randomise simply, then estimate city by city and weight by each city's share.</p></div>
@@ -304,6 +320,12 @@ var_r = (c[0,0] - 2*r*c[0,1] + r**2*c[1,1]) / (n * s.mean()**2)</code></pre>
 w = (g["size"][0] + g["size"][1]) / len(d)
 est = (w * (g["mean"][1] - g["mean"][0])).sum()
 se = sqrt((w**2 * (g["var"][1]/g["size"][1] + g["var"][0]/g["size"][0])).sum())</code></pre>
+  <ol class="bullets small mt-s">
+    <li>Mean, variance and count of orders for each city and arm.</li>
+    <li>Each city's weight: its share of all triggered customers.</li>
+    <li>The estimate: the city differences, weighted and added.</li>
+    <li>The standard error: each city's variance of the difference, times its share squared, added, then the square root.</li>
+  </ol>
   <aside class="notes"><p>Walk through the four lines. The weights are each city's share of all triggered customers, so the estimate averages over the same population as the simple difference.</p></aside>
 </section>
 
@@ -319,6 +341,7 @@ se = sqrt((w**2 * (g["var"][1]/g["size"][1] + g["var"][0]/g["size"][0])).sum())<
     <div class="row"><span>Abha</span><div class="bar c-teal" style="--w:69%"></div><span class="val">5.09</span></div>
   </div>
   <p class="small mt-s">Orders per triggered customer in the test period. The spread inside each city (standard deviations of 5 to 7.4) dwarfs the spread between them.</p>
+  <div class="callout note mt-s"><b>In plain words.</b> A customer's city says little about how much they order. So city strata can remove little noise.</div>
   <aside class="notes"><p>A 45% difference between Riyadh and Abha looks large, and still explains only 1.2% of the variance, because customers within a city differ far more than the cities do.</p></aside>
 </section>
 
@@ -332,7 +355,8 @@ se = sqrt((w**2 * (g["var"][1]/g["size"][1] + g["var"][0]/g["size"][0])).sum())<
     <tr class="hl"><td>Post-stratified by pre-period deciles</td><td class="num">+0.227</td><td class="num">0.028</td></tr>
     <tr class="hl"><td>CUPED, pre-period orders (Lab 2.2)</td><td class="num">+0.226</td><td class="num">0.024</td></tr>
   </table>
-  <p class="small mt-s">On a 3,000-customer pilot repeated 1,000 times, city post-stratification cut the variance by 1.3%.</p>
+  <p class="small mt-s">On a 3,000-customer pilot repeated 1,000 times, city post-stratification cut the variance by 1.3%. Deciles: ten equal groups of customers, ranked by pre-period orders.</p>
+  <div class="callout note mt-s"><b>In plain words.</b> Strata help only as much as they predict the outcome.</div>
   <aside class="notes"><p>The decile row is the lab's stretch, computed on the same data. The honest finding: for Sufrah, city strata matter for reporting per city, not for precision. Strata on a strong predictor behave like a coarse regression adjustment.</p></aside>
 </section>
 
