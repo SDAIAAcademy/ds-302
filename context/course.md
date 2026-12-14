@@ -159,7 +159,7 @@ Lab 1.1 · 25 min
 
 Trace assignment and exposure in SQL and compare the triggered effect with the diluted overall effect, on the event stream of the AI-ranked search test.
 
-[D1_1_triggered_exposure.ipynb](https://sdaiaacademy.github.io/ds-302/labs/D1_1_triggered_exposure.ipynb)
+[D1_1_triggered_exposure.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D1_1_triggered_exposure.ipynb)
 
 - [ ] Read the four tables and their keys (4 min)
 - [ ] Join assignments to the first search: who was exposed, when (6 min)
@@ -254,7 +254,7 @@ Lab 1.2 · 25 min
 
 Run A/A and sample ratio checks on three tests and name the faulty one, then find the segment that causes the mismatch.
 
-[D1_2_srm_aa_checks.ipynb](https://sdaiaacademy.github.io/ds-302/labs/D1_2_srm_aa_checks.ipynb)
+[D1_2_srm_aa_checks.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D1_2_srm_aa_checks.ipynb)
 
 - [ ] Users per arm for three tests (3 min)
 - [ ] A chi-square sample ratio test for each (5 min)
@@ -353,7 +353,7 @@ Lab 1.3 · 25 min
 
 Define a primary metric and latency, cost and harm guardrails for the AI-ranked search test from its ramp data, and decide which fields the analysis may use.
 
-[D1_3_ai_search_metrics.ipynb](https://sdaiaacademy.github.io/ds-302/labs/D1_3_ai_search_metrics.ipynb)
+[D1_3_ai_search_metrics.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D1_3_ai_search_metrics.ipynb)
 
 - [ ] Baselines from the ramp: latency, cost, conversion, complaints (6 min)
 - [ ] The primary metric and its unit (4 min)
@@ -453,7 +453,7 @@ Lab 1.4 · 25 min
 
 Size the search test by simulation on revenue per user and compare with the textbook formula, for triggered customers.
 
-[D1_4_power_heavy_tails.ipynb](https://sdaiaacademy.github.io/ds-302/labs/D1_4_power_heavy_tails.ipynb)
+[D1_4_power_heavy_tails.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D1_4_power_heavy_tails.ipynb)
 
 - [ ] Revenue per triggered customer: mean, spread, tail (4 min)
 - [ ] The formula: customers per arm for a 2% lift (5 min)
@@ -599,7 +599,7 @@ Lab 2.1 · 25 min
 
 Measure how capping order value changes variance and bias, using the potential outcomes the generator knows.
 
-[D2_1_capping.ipynb](https://sdaiaacademy.github.io/ds-302/labs/D2_1_capping.ipynb)
+[D2_1_capping.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D2_1_capping.ipynb)
 
 - [ ] Where the variance of revenue comes from (5 min)
 - [ ] Cap at the pooled 99th and 99.9th percentiles (5 min)
@@ -699,7 +699,7 @@ Lab 2.2 · 25 min
 
 Adjust for pre-period behaviour and report the reduction in interval width and the effective sample-size gain.
 
-[D2_2_cuped.ipynb](https://sdaiaacademy.github.io/ds-302/labs/D2_2_cuped.ipynb)
+[D2_2_cuped.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D2_2_cuped.ipynb)
 
 - [ ] The unadjusted effect and interval (4 min)
 - [ ] Theta from the pooled pre-period (5 min)
@@ -783,7 +783,7 @@ Lab 2.3 · 25 min
 
 Compute a delta-method interval for orders per session and check it by a bootstrap over customers.
 
-[D2_3_delta_method.ipynb](https://sdaiaacademy.github.io/ds-302/labs/D2_3_delta_method.ipynb)
+[D2_3_delta_method.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D2_3_delta_method.ipynb)
 
 - [ ] Orders per session in each arm (3 min)
 - [ ] The naive interval, sessions as independent (5 min)
@@ -868,7 +868,7 @@ Lab 2.4 · 25 min
 
 Estimate a city-stratified test with and without post-stratification, on the full test and on a small pilot.
 
-[D2_4_stratification.ipynb](https://sdaiaacademy.github.io/ds-302/labs/D2_4_stratification.ipynb)
+[D2_4_stratification.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D2_4_stratification.ipynb)
 
 - [ ] Orders by city: how much the cities differ (4 min)
 - [ ] The simple difference and its standard error (4 min)
@@ -1017,7 +1017,7 @@ Lab 3.1 · 25 min
 
 Add group sequential boundaries to the daily-peeking simulator and measure the false-positive rate and the stopping day.
 
-[D3_1_group_sequential.ipynb](https://sdaiaacademy.github.io/ds-302/labs/D3_1_group_sequential.ipynb)
+[D3_1_group_sequential.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D3_1_group_sequential.ipynb)
 
 - [ ] Daily peeking with no effect: the false-win rate (4 min)
 - [ ] The O'Brien-Fleming spending function (4 min)
@@ -1102,7 +1102,7 @@ Lab 3.2 · 25 min
 
 Run an always-valid sequential test on the same simulator and compare its error rate and stopping times with the group sequential design.
 
-[D3_2_always_valid.ipynb](https://sdaiaacademy.github.io/ds-302/labs/D3_2_always_valid.ipynb)
+[D3_2_always_valid.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D3_2_always_valid.ipynb)
 
 - [ ] The mSPRT statistic for a difference in means (7 min)
 - [ ] False-positive rate under daily looks (5 min)
@@ -1177,7 +1177,7 @@ Lab 3.3 · 25 min
 
 Measure the bias of a customer-randomised dispatch test in the marketplace simulator against the effect of running the change everywhere.
 
-[D3_3_courier_interference.ipynb](https://sdaiaacademy.github.io/ds-302/labs/D3_3_courier_interference.ipynb)
+[D3_3_courier_interference.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D3_3_courier_interference.ipynb)
 
 - [ ] Run the customer-randomised test (4 min)
 - [ ] The naive effect on delivery time and conversion (5 min)
@@ -1269,7 +1269,7 @@ Lab 3.4 · 25 min
 
 Design a city-by-hour switchback for the dispatch change and simulate its power.
 
-[D3_4_switchback_power.ipynb](https://sdaiaacademy.github.io/ds-302/labs/D3_4_switchback_power.ipynb)
+[D3_4_switchback_power.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D3_4_switchback_power.ipynb)
 
 - [ ] One switchback run: blocks and arms (4 min)
 - [ ] The estimate with city and hour adjustment (6 min)
@@ -1444,7 +1444,7 @@ Lab 4.1 · 25 min
 
 Analyse a chat-assistant test with latency, cost and complaint guardrails, check the lift week by week and apply the harm rule.
 
-[D4_1_chat_assistant_test.ipynb](https://sdaiaacademy.github.io/ds-302/labs/D4_1_chat_assistant_test.ipynb)
+[D4_1_chat_assistant_test.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D4_1_chat_assistant_test.ipynb)
 
 - [ ] The primary metric with its interval (5 min)
 - [ ] Latency and cost guardrails (5 min)
@@ -1512,7 +1512,7 @@ Lab 4.2 · 25 min
 
 Correct 20 segment results for false discoveries and report what survives.
 
-[D4_2_segment_fdr.ipynb](https://sdaiaacademy.github.io/ds-302/labs/D4_2_segment_fdr.ipynb)
+[D4_2_segment_fdr.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D4_2_segment_fdr.ipynb)
 
 - [ ] Twenty z-tests from the segment table (5 min)
 - [ ] How many false wins by chance: simulate (5 min)
@@ -1590,7 +1590,7 @@ Lab 4.3 · 25 min
 
 Draft a one-page launch recommendation for the AI-ranked search test with effect, interval and guardrails, from its pre-registration.
 
-[D4_3_launch_recommendation.ipynb](https://sdaiaacademy.github.io/ds-302/labs/D4_3_launch_recommendation.ipynb)
+[D4_3_launch_recommendation.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D4_3_launch_recommendation.ipynb)
 
 - [ ] Read the pre-registration (3 min)
 - [ ] The primary effect, adjusted, with its interval (6 min)
@@ -1657,7 +1657,7 @@ Lab 4.4 · 25 min
 
 Decide two seeded write-ups, score the review log against the reference decisions, and choose the capstone change.
 
-[D4_4_review_board.ipynb](https://sdaiaacademy.github.io/ds-302/labs/D4_4_review_board.ipynb)
+[D4_4_review_board.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D4_4_review_board.ipynb)
 
 - [ ] The review checklist (3 min)
 - [ ] W1: check, decide, log (6 min)

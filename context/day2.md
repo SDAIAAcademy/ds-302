@@ -132,7 +132,7 @@ Lab 2.1 · 25 min
 
 Measure how capping order value changes variance and bias, using the potential outcomes the generator knows.
 
-[D2_1_capping.ipynb](https://sdaiaacademy.github.io/ds-302/labs/D2_1_capping.ipynb)
+[D2_1_capping.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D2_1_capping.ipynb)
 
 - [ ] Where the variance of revenue comes from (5 min)
 - [ ] Cap at the pooled 99th and 99.9th percentiles (5 min)
@@ -232,7 +232,7 @@ Lab 2.2 · 25 min
 
 Adjust for pre-period behaviour and report the reduction in interval width and the effective sample-size gain.
 
-[D2_2_cuped.ipynb](https://sdaiaacademy.github.io/ds-302/labs/D2_2_cuped.ipynb)
+[D2_2_cuped.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D2_2_cuped.ipynb)
 
 - [ ] The unadjusted effect and interval (4 min)
 - [ ] Theta from the pooled pre-period (5 min)
@@ -316,7 +316,7 @@ Lab 2.3 · 25 min
 
 Compute a delta-method interval for orders per session and check it by a bootstrap over customers.
 
-[D2_3_delta_method.ipynb](https://sdaiaacademy.github.io/ds-302/labs/D2_3_delta_method.ipynb)
+[D2_3_delta_method.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D2_3_delta_method.ipynb)
 
 - [ ] Orders per session in each arm (3 min)
 - [ ] The naive interval, sessions as independent (5 min)
@@ -401,7 +401,7 @@ Lab 2.4 · 25 min
 
 Estimate a city-stratified test with and without post-stratification, on the full test and on a small pilot.
 
-[D2_4_stratification.ipynb](https://sdaiaacademy.github.io/ds-302/labs/D2_4_stratification.ipynb)
+[D2_4_stratification.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D2_4_stratification.ipynb)
 
 - [ ] Orders by city: how much the cities differ (4 min)
 - [ ] The simple difference and its standard error (4 min)

@@ -161,7 +161,7 @@ Lab 4.1 · 25 min
 
 Analyse a chat-assistant test with latency, cost and complaint guardrails, check the lift week by week and apply the harm rule.
 
-[D4_1_chat_assistant_test.ipynb](https://sdaiaacademy.github.io/ds-302/labs/D4_1_chat_assistant_test.ipynb)
+[D4_1_chat_assistant_test.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D4_1_chat_assistant_test.ipynb)
 
 - [ ] The primary metric with its interval (5 min)
 - [ ] Latency and cost guardrails (5 min)
@@ -229,7 +229,7 @@ Lab 4.2 · 25 min
 
 Correct 20 segment results for false discoveries and report what survives.
 
-[D4_2_segment_fdr.ipynb](https://sdaiaacademy.github.io/ds-302/labs/D4_2_segment_fdr.ipynb)
+[D4_2_segment_fdr.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D4_2_segment_fdr.ipynb)
 
 - [ ] Twenty z-tests from the segment table (5 min)
 - [ ] How many false wins by chance: simulate (5 min)
@@ -307,7 +307,7 @@ Lab 4.3 · 25 min
 
 Draft a one-page launch recommendation for the AI-ranked search test with effect, interval and guardrails, from its pre-registration.
 
-[D4_3_launch_recommendation.ipynb](https://sdaiaacademy.github.io/ds-302/labs/D4_3_launch_recommendation.ipynb)
+[D4_3_launch_recommendation.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D4_3_launch_recommendation.ipynb)
 
 - [ ] Read the pre-registration (3 min)
 - [ ] The primary effect, adjusted, with its interval (6 min)
@@ -374,7 +374,7 @@ Lab 4.4 · 25 min
 
 Decide two seeded write-ups, score the review log against the reference decisions, and choose the capstone change.
 
-[D4_4_review_board.ipynb](https://sdaiaacademy.github.io/ds-302/labs/D4_4_review_board.ipynb)
+[D4_4_review_board.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D4_4_review_board.ipynb)
 
 - [ ] The review checklist (3 min)
 - [ ] W1: check, decide, log (6 min)

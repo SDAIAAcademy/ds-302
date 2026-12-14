@@ -135,7 +135,7 @@ Lab 3.1 · 25 min
 
 Add group sequential boundaries to the daily-peeking simulator and measure the false-positive rate and the stopping day.
 
-[D3_1_group_sequential.ipynb](https://sdaiaacademy.github.io/ds-302/labs/D3_1_group_sequential.ipynb)
+[D3_1_group_sequential.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D3_1_group_sequential.ipynb)
 
 - [ ] Daily peeking with no effect: the false-win rate (4 min)
 - [ ] The O'Brien-Fleming spending function (4 min)
@@ -220,7 +220,7 @@ Lab 3.2 · 25 min
 
 Run an always-valid sequential test on the same simulator and compare its error rate and stopping times with the group sequential design.
 
-[D3_2_always_valid.ipynb](https://sdaiaacademy.github.io/ds-302/labs/D3_2_always_valid.ipynb)
+[D3_2_always_valid.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D3_2_always_valid.ipynb)
 
 - [ ] The mSPRT statistic for a difference in means (7 min)
 - [ ] False-positive rate under daily looks (5 min)
@@ -295,7 +295,7 @@ Lab 3.3 · 25 min
 
 Measure the bias of a customer-randomised dispatch test in the marketplace simulator against the effect of running the change everywhere.
 
-[D3_3_courier_interference.ipynb](https://sdaiaacademy.github.io/ds-302/labs/D3_3_courier_interference.ipynb)
+[D3_3_courier_interference.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D3_3_courier_interference.ipynb)
 
 - [ ] Run the customer-randomised test (4 min)
 - [ ] The naive effect on delivery time and conversion (5 min)
@@ -387,7 +387,7 @@ Lab 3.4 · 25 min
 
 Design a city-by-hour switchback for the dispatch change and simulate its power.
 
-[D3_4_switchback_power.ipynb](https://sdaiaacademy.github.io/ds-302/labs/D3_4_switchback_power.ipynb)
+[D3_4_switchback_power.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D3_4_switchback_power.ipynb)
 
 - [ ] One switchback run: blocks and arms (4 min)
 - [ ] The estimate with city and hour adjustment (6 min)

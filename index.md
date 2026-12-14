@@ -35,22 +35,22 @@ Slides: https://sdaiaacademy.github.io/ds-302/slides/day1.md
   - Separate assignment, exposure and the trigger condition in an event log
   - Compute a triggered effect and the diluted overall effect from it
   - Explain why counterfactual logging keeps the control group comparable
-  - [Lab 1.1: Triggered and diluted effects in SQL (25 min)](https://sdaiaacademy.github.io/ds-302/labs/D1_1_triggered_exposure.ipynb)
+  - [Lab 1.1: Triggered and diluted effects in SQL (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D1_1_triggered_exposure.ipynb)
 - **Session 2: Sample ratio mismatch and A/A tests**
   - Test a split against its plan with a chi-square test
   - Locate the cause of a mismatch by segment
   - Measure a false-positive rate with A/A reshuffles of real data
-  - [Lab 1.2: Sample ratio and A/A checks (25 min)](https://sdaiaacademy.github.io/ds-302/labs/D1_2_srm_aa_checks.ipynb)
+  - [Lab 1.2: Sample ratio and A/A checks (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D1_2_srm_aa_checks.ipynb)
 - **Session 3: Metrics for AI features**
   - Choose a primary metric that the change can move and that matters to the decision
   - Set latency, cost and harm guardrails with thresholds from baseline data
   - Decide which event data a test may use under purpose limitation and data classification
-  - [Lab 1.3: A metric spec for AI-ranked search (25 min)](https://sdaiaacademy.github.io/ds-302/labs/D1_3_ai_search_metrics.ipynb)
+  - [Lab 1.3: A metric spec for AI-ranked search (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D1_3_ai_search_metrics.ipynb)
 - **Session 4: Power for heavy-tailed metrics**
   - Compute a sample size with the two-sample formula
   - Estimate power by simulation from historical data
   - Explain when the formula and the simulation disagree for a heavy-tailed metric
-  - [Lab 1.4: Power by simulation for the search test (25 min)](https://sdaiaacademy.github.io/ds-302/labs/D1_4_power_heavy_tails.ipynb)
+  - [Lab 1.4: Power by simulation for the search test (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D1_4_power_heavy_tails.ipynb)
 
 ### Day 2: Precision
 
@@ -60,22 +60,22 @@ Slides: https://sdaiaacademy.github.io/ds-302/slides/day2.md
   - Measure how a few large orders drive the variance of revenue per customer
   - Cap a metric at a percentile of the pooled data
   - Report the bias and the variance a cap trades
-  - [Lab 2.1: Capping order value (25 min)](https://sdaiaacademy.github.io/ds-302/labs/D2_1_capping.ipynb)
+  - [Lab 2.1: Capping order value (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D2_1_capping.ipynb)
 - **Session 2: Regression adjustment**
   - Estimate the CUPED coefficient from pre-period data
   - Compute adjusted and unadjusted intervals
   - Report the variance reduction as an effective sample-size gain
-  - [Lab 2.2: Regression adjustment with 28 pre-period days (25 min)](https://sdaiaacademy.github.io/ds-302/labs/D2_2_cuped.ipynb)
+  - [Lab 2.2: Regression adjustment with 28 pre-period days (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D2_2_cuped.ipynb)
 - **Session 3: Ratio metrics**
   - Explain why a session-level interval is too narrow when customers are randomised
   - Compute a delta-method interval for a ratio metric
   - Check it with a bootstrap over customers
-  - [Lab 2.3: Orders per session: delta method and bootstrap (25 min)](https://sdaiaacademy.github.io/ds-302/labs/D2_3_delta_method.ipynb)
+  - [Lab 2.3: Orders per session: delta method and bootstrap (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D2_3_delta_method.ipynb)
 - **Session 4: Stratification**
   - Distinguish stratified assignment from post-stratification
   - Compute a post-stratified estimate and its standard error
   - Judge when strata help and when pre-period data helps more
-  - [Lab 2.4: City strata in the search test (25 min)](https://sdaiaacademy.github.io/ds-302/labs/D2_4_stratification.ipynb)
+  - [Lab 2.4: City strata in the search test (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D2_4_stratification.ipynb)
 
 ### Day 3: Monitoring and interference
 
@@ -85,22 +85,22 @@ Slides: https://sdaiaacademy.github.io/ds-302/slides/day3.md
   - Measure the false-positive rate of daily peeking by simulation
   - Compute boundaries from an alpha-spending function
   - Report the false-positive rate, power and expected stopping day of a group sequential test
-  - [Lab 3.1: Group sequential boundaries (25 min)](https://sdaiaacademy.github.io/ds-302/labs/D3_1_group_sequential.ipynb)
+  - [Lab 3.1: Group sequential boundaries (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D3_1_group_sequential.ipynb)
 - **Session 2: Always-valid tests**
   - Compute a mixture sequential probability ratio statistic
   - Measure its false-positive rate under daily monitoring
   - Compare stopping times and power with the group sequential test
-  - [Lab 3.2: An always-valid test on the same simulator (25 min)](https://sdaiaacademy.github.io/ds-302/labs/D3_2_always_valid.ipynb)
+  - [Lab 3.2: An always-valid test on the same simulator (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D3_2_always_valid.ipynb)
 - **Session 3: Interference in marketplaces**
   - Explain how shared couriers break the no-interference assumption
   - Measure the naive effect of a customer-randomised dispatch test
   - Compare it with the global effect and report the bias
-  - [Lab 3.3: The bias of a customer-randomised dispatch test (25 min)](https://sdaiaacademy.github.io/ds-302/labs/D3_3_courier_interference.ipynb)
+  - [Lab 3.3: The bias of a customer-randomised dispatch test (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D3_3_courier_interference.ipynb)
 - **Session 4: Cluster and switchback designs**
   - Design a city-by-hour switchback
   - Estimate its effect with city and hour adjustments
   - Simulate its power and the bias from carryover
-  - [Lab 3.4: A city-by-hour switchback and its power (25 min)](https://sdaiaacademy.github.io/ds-302/labs/D3_4_switchback_power.ipynb)
+  - [Lab 3.4: A city-by-hour switchback and its power (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D3_4_switchback_power.ipynb)
 
 ### Day 4: Decide and review
 
@@ -110,22 +110,22 @@ Slides: https://sdaiaacademy.github.io/ds-302/slides/day4.md
   - Analyse an AI-feature test with latency, cost and harm guardrails
   - Detect novelty decay in a weekly effect
   - Apply a decision rule in which harm overrides the primary metric
-  - [Lab 4.1: The Luqma chat-assistant test (25 min)](https://sdaiaacademy.github.io/ds-302/labs/D4_1_chat_assistant_test.ipynb)
+  - [Lab 4.1: The Luqma chat-assistant test (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D4_1_chat_assistant_test.ipynb)
 - **Session 2: Many segments**
   - Compute how many false wins 20 uncorrected tests produce
   - Apply Holm and Benjamini-Hochberg corrections
   - Report the segments that survive and what that means for the decision
-  - [Lab 4.2: Twenty segment results, corrected (25 min)](https://sdaiaacademy.github.io/ds-302/labs/D4_2_segment_fdr.ipynb)
+  - [Lab 4.2: Twenty segment results, corrected (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D4_2_segment_fdr.ipynb)
 - **Session 3: Writing the recommendation**
   - Compute every number the pre-registration asks for
   - Apply the written decision rule without exception
   - Write a one-page recommendation a decision maker can act on
-  - [Lab 4.3: A one-page recommendation for T-101 (25 min)](https://sdaiaacademy.github.io/ds-302/labs/D4_3_launch_recommendation.ipynb)
+  - [Lab 4.3: A one-page recommendation for T-101 (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D4_3_launch_recommendation.ipynb)
 - **Session 4: The review board**
   - Check a write-up for sample ratio mismatch, peeking and novelty
   - Decide launch, iterate or stop with a stated reason
   - Choose and scope the capstone change
-  - [Lab 4.4: Two write-ups, and the capstone change (25 min)](https://sdaiaacademy.github.io/ds-302/labs/D4_4_review_board.ipynb)
+  - [Lab 4.4: Two write-ups, and the capstone change (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D4_4_review_board.ipynb)
 
 ### Capstone: The capstone review board
 
@@ -202,4 +202,4 @@ A design and analysis pack for an AI-feature change (pre-registration, sequentia
 
 SDAIA Academy · Data Science Track · Online Experiments and A/B Testing
 
-Course version 2027.2.0 · engine 1.0.0 · built 2026-12-09 · commit 4999500
+Course version 2027.2.0 · engine 1.0.2 · built 2026-12-14 · commit 4f05044
