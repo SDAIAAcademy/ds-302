@@ -7,7 +7,7 @@
 #
 # Day 1 · Session 3 (Metrics for AI features) · 25 min.
 #
-# Sufrah's search product manager wants to replace keyword ranking with an AI ranking that
+# The search product manager of the food-delivery marketplace (the case organisation) wants to replace keyword ranking with an AI ranking that
 # calls a model on every search. Before T-101 starts, you write its metric spec: one primary metric, and
 # guardrails for what an AI feature adds (latency, cost and harm), with thresholds taken from the 7-day ramp.
 # Then the data protection officer asks which fields the analysis will read.
@@ -37,14 +37,14 @@ if IN_COLAB:
     os.chdir("/content/online-experiments/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("sufrah.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("marketplace.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import json
 import numpy as np
 import pandas as pd
-import sufrah as U
+import marketplace as U
 
 ramp = U.ramp()
 print(ramp.groupby("variant").size())
@@ -152,7 +152,7 @@ U.check(any(g["harm"] for g in GUARDRAILS), "at least one guardrail is marked as
 # ## 4 · Which fields may the test use? (6')
 #
 # The Personal Data Protection Law lets a controller process personal data for the purposes for which it was
-# collected, and asks that the content be limited to the minimum necessary for that purpose. Sufrah labels its
+# collected, and asks that the content be limited to the minimum necessary for that purpose. The marketplace labels its
 # fields with the four levels of the NDMO Data Classification Policy (Top Secret, Secret, Restricted, Public),
 # and its privacy notice lists "product improvement" as a purpose of collection.
 #

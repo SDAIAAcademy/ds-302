@@ -3,18 +3,18 @@
 # dependencies = ["numpy>=2.0", "pandas>=2.2"]
 # ///
 # %% [markdown]
-# # Lab 4.1 · The Luqma chat-assistant test
+# # Lab 4.1 · The chat-assistant test
 #
 # Day 4 · Session 1 (Testing AI features) · 25 min.
 #
-# T-401 gave half of Sufrah's customers Luqma, an in-app chat assistant for ordering help and support, in place of
+# T-401 gave half the customers of the food-delivery marketplace (the case organisation) an in-app chat assistant for ordering help and support, in place of
 # the old help menu, for four weeks. Customers order more. You analyse the test against its pre-registration: the
 # primary metric, the latency and cost guardrails of an AI feature, complaints and the harm guardrail
 # (wrong ingredient or allergen information), the lift week by week, and the decision.
 #
 # **AI policy: AI-tutor.** An assistant may explain; the analysis and the decision are yours.
 #
-# **Reference state.** `U.luqma()`: weekly orders and conversations per customer, one row per conversation
+# **Reference state.** `U.chat_assistant()`: weekly orders and conversations per customer, one row per conversation
 # (latency, cost) and one row per order (complaint flags). The analysis reads logs only; nothing calls a model.
 #
 # **Tasks**
@@ -23,7 +23,7 @@
 # - [ ] 3 · Complaints and wrong-information complaints (6')
 # - [ ] 4 · The lift by week: novelty (5')
 # - [ ] 5 · The decision and its reason (4')
-# - [ ] ✱ Stretch · Find the city where the harm is largest and say what you would ask the Luqma team
+# - [ ] ✱ Stretch · Find the city where the harm is largest and say what you would ask the chat assistant's team
 
 # %%
 import os, sys, subprocess
@@ -37,22 +37,22 @@ if IN_COLAB:
     os.chdir("/content/online-experiments/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("sufrah.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("marketplace.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import sufrah as U
+import marketplace as U
 
-L = U.luqma()
+L = U.chat_assistant()
 weekly, convs, orders = L["weekly"], L["conversations"], L["orders"]
 print(weekly.groupby("variant").customer_id.nunique(), "\n", len(convs), "conversations;", len(orders), "orders")
 
 # The pre-registration of T-401 (written before the test)
 PREREG = {
     "primary": "orders per customer over 4 weeks; launch needs the 95% interval above zero",
-    "latency_p95_s_max": 5.0,          # Luqma's p95 response time, seconds
+    "latency_p95_s_max": 5.0,          # the chat assistant's p95 response time, seconds
     "cost_per_conversation_max": 0.12,  # SAR, treatment
     "complaints_upper_max": 1.0,        # per 1,000 orders, upper 95% bound of the difference
     "wrong_info_upper_max": 0.3,        # per 1,000 orders, upper 95% bound of the difference: the HARM guardrail
@@ -88,7 +88,7 @@ except NotImplementedError:
     PRIMARY = U.reference("d4_1_primary")
 U.keep("d4_1_primary", PRIMARY)
 print({k: round(v, 4) for k, v in PRIMARY.items()})
-U.check(PRIMARY["diff"] > 0, "customers with Luqma order more (full mode: the interval is above zero)")
+U.check(PRIMARY["diff"] > 0, "customers with the chat assistant order more (full mode: the interval is above zero)")
 
 # %% [markdown]
 # ## 2 · Latency and cost (5')
@@ -117,7 +117,7 @@ cost_ok = OPS.loc["treatment", "cost_per_conversation"] <= PREREG["cost_per_conv
 U.check(latency_ok and cost_ok, "latency and cost guardrails hold")
 
 # %% [markdown]
-# 🔍 **Look at** `escalated`: the share of conversations handed to a human agent. Luqma escalates less. That is
+# 🔍 **Look at** `escalated`: the share of conversations handed to a human agent. The chat assistant escalates less. That is
 # good for cost, and it is also how a wrong answer can reach a customer without a person in between.
 #
 # ## 3 · Complaints and wrong-information complaints (6')
@@ -220,7 +220,7 @@ U.check(DECISION["decision"] == "stop", "harm overrides the primary metric")
 # ## ✱ Stretch · Where is the harm?
 #
 # Merge the city from `weekly` into the orders and compute the wrong-information rate by city and arm. Is the harm
-# everywhere, or concentrated? Write the one question you would put to the Luqma team.
+# everywhere, or concentrated? Write the one question you would put to the chat assistant's team.
 
 # %% [markdown]
 # ## Checkpoint
@@ -234,4 +234,4 @@ U.check(DECISION["decision"] == "stop", "harm overrides the primary metric")
 #    Answer</summary>The SDAIA Generative AI Guidelines, which name misinformation among the risks to assess and
 #    call for monitoring and human supervision.</details>
 #
-# **Carry forward.** Capstone change C2 is Luqma with an allergen checker.
+# **Carry forward.** Capstone change C2 is the chat assistant with an allergen checker.

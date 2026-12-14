@@ -1,6 +1,6 @@
-# Capstone · A design and analysis pack for one AI-feature change at Sufrah
+# Capstone · A design and analysis pack for one AI-feature change at the food-delivery marketplace
 
-The capstone is individual. You take **one of three AI-feature changes** that Sufrah's teams want to test, design
+The capstone is individual. You take **one of three AI-feature changes** that the marketplace's teams want to test, design
 its experiment, analyse it on the course's synthetic data and recommend launch, iterate or stop. You publish the
 pack in a **public repository**. Then you defend it before a review board in **ten minutes: seven to present,
 three for the board's questions**. During the defence the assessor changes the traffic or the pre-period and you
@@ -12,14 +12,14 @@ You chose the change in Lab 4.4 (`artifacts/capstone_choice.json`). The three ch
 | Change | Owner | Goal | Customers | Harm to guard against |
 |---|---|---|---|---|
 | C1 · AI-written dish descriptions | Search product manager | more orders from menus that had no description | 160,000 | a description that names an ingredient the dish does not have |
-| C2 · Luqma with an allergen checker | Head of experimentation | keep Luqma's lift without the wrong-information complaints of T-401 | 120,000 | a wrong ingredient or allergen answer |
+| C2 · The chat assistant with an allergen checker | Head of experimentation | keep the chat assistant's lift without the wrong-information complaints of T-401 | 120,000 | a wrong ingredient or allergen answer |
 | C3 · AI-ranked restaurant list on the home page | Search product manager | more first orders in a session | 200,000 | small restaurants pushed off the first screen |
 
 Use the course's synthetic data only. No personal data and no data from your workplace.
 
 ## The data
 
-`sufrah.capstone_data(change, seed=None, n=None, pre_days=28)` generates the test, and reruns identically for the same arguments:
+`marketplace.capstone_data(change, seed=None, n=None, pre_days=28)` generates the test, and reruns identically for the same arguments:
 
 - `customers`: one row per customer with `city`, `variant`, `orders_pre` and `revenue_pre` (the `pre_days` before
   the test, 28 unless changed) and `orders` and `revenue` (28 days of the test);

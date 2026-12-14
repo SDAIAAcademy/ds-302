@@ -36,14 +36,14 @@ if IN_COLAB:
     os.chdir("/content/online-experiments/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("sufrah.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("marketplace.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
 import statsmodels.formula.api as smf
-import sufrah as U
+import marketplace as U
 
 pc = U.per_customer()
 df = pc.loc[pc.triggered, ["customer_id", "variant", "treat", "orders", "orders_pre", "revenue", "revenue_pre"]]

@@ -37,7 +37,7 @@ if IN_COLAB:
     os.chdir("/content/online-experiments/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("sufrah.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("marketplace.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -45,7 +45,7 @@ import json
 import numpy as np
 import pandas as pd
 from scipy import stats
-import sufrah as U
+import marketplace as U
 
 WRITEUPS = Path("data/writeups")
 
@@ -226,11 +226,11 @@ def choose() -> dict:
     # BEGIN SOLUTION
     return {
         "change": "C2",
-        "why": "Luqma's lift was real in T-401 and the harm was the reason to stop; the allergen checker is the fix, "
+        "why": "The chat assistant's lift was real in T-401 and the harm was the reason to stop; the allergen checker is the fix, "
                "and the board will want proof that the harm is gone",
         "primary": "orders per customer over 28 days, CUPED-adjusted with the 28 pre-period days",
         "unit": "customer",
-        "guardrails": ["Luqma p95 response time", "cost per conversation", "complaints per 1,000 orders"],
+        "guardrails": ["Chat assistant p95 response time", "cost per conversation", "complaints per 1,000 orders"],
         "harm_guardrail": "wrong ingredient or allergen complaints per 1,000 orders, upper 95% bound of the difference",
     }
     # END SOLUTION

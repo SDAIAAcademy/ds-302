@@ -5,7 +5,7 @@
 # %% [markdown]
 # # Setup check
 #
-# Run this once before Day 1. It imports every library the labs use, generates the Sufrah event stream and
+# Run this once before Day 1. It imports every library the labs use, generates the event stream of the food-delivery marketplace (the case organisation) and
 # runs one SQL query on it. No lab calls a model or downloads one; nothing needs a key.
 
 # %%
@@ -20,7 +20,7 @@ if IN_COLAB:
     os.chdir("/content/online-experiments/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("sufrah.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("marketplace.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -39,7 +39,7 @@ for name in ("numpy", "pandas", "scipy", "statsmodels", "duckdb", "matplotlib"):
 print("Python", platform.python_version(), "| missing:", missing or "nothing")
 
 # %%
-import sufrah as U
+import marketplace as U
 
 t = time.time()
 S = U.stream()

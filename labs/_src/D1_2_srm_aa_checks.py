@@ -7,9 +7,9 @@
 #
 # Day 1 · Session 2 (Sample ratio mismatch and A/A tests) · 25 min.
 #
-# Three Sufrah tests were planned as 50/50 splits by customer. One of them is not what was planned. You test
+# Three tests of the food-delivery marketplace (the case organisation) were planned as 50/50 splits by customer. One of them is not what was planned. You test
 # each split, find where the faulty one loses users, and measure with A/A reshuffles the false-win rate that the
-# standard analysis really has on Sufrah's data.
+# standard analysis really has on the marketplace's data.
 #
 # **AI policy: AI-tutor.** Run the checks yourself; an assistant may explain a test statistic.
 #
@@ -36,14 +36,14 @@ if IN_COLAB:
     os.chdir("/content/online-experiments/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("sufrah.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("marketplace.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
 from scipy import stats
-import sufrah as U
+import marketplace as U
 
 logs = U.csv("srm_tests")
 print(logs.head())
@@ -122,7 +122,7 @@ U.check(by_build.p.min() < 1e-6 and (by_build.drop(index=bad_build).p > 0.001).a
 #
 # ## 4 · A/A: the false-win rate the analysis really has (7')
 #
-# An A/A test splits customers into two groups that get the same thing. On Sufrah's own data, a correct analysis
+# An A/A test splits customers into two groups that get the same thing. On the marketplace's own data, a correct analysis
 # should call about 5% of A/A splits "significant" at the 5% level. Reshuffling real pre-period data gives many
 # A/A tests at no cost.
 #

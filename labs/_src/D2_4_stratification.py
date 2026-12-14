@@ -7,7 +7,7 @@
 #
 # Day 2 · Session 4 (Stratification) · 25 min.
 #
-# Customers in Riyadh order more often than customers in Abha. If the arms happen to differ in their city mix,
+# Customers in City C1 order more often than customers in City C6. If the arms happen to differ in their city mix,
 # the difference in means carries that noise. Post-stratification estimates the effect city by city and weights
 # the cities by their size. You measure what it buys on the full test, then on a 3,000-customer pilot repeated
 # 1,000 times.
@@ -36,13 +36,13 @@ if IN_COLAB:
     os.chdir("/content/online-experiments/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("sufrah.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("marketplace.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import sufrah as U
+import marketplace as U
 
 pc = U.per_customer()
 df = pc.loc[pc.triggered, ["customer_id", "city", "treat", "orders", "revenue", "orders_pre"]].reset_index(drop=True)
@@ -144,14 +144,14 @@ U.check(abs(sims[:, 1].mean() - 0.25) < 4 * sd_post / np.sqrt(len(sims)), "post-
 # %% [markdown]
 # ## 5 · When strata help (4')
 #
-# ✏️ **Exercise** · Fill `verdict()` with two sentences: when stratifying by city helps Sufrah, and what to use
+# ✏️ **Exercise** · Fill `verdict()` with two sentences: when stratifying by city helps the food-delivery marketplace (the case organisation), and what to use
 # instead when it does not.
 
 # %%
 def verdict() -> str:
     # BEGIN SOLUTION
     return ("City strata help only as much as city explains the metric, here about one percent of the variance, so "
-            "they buy almost nothing for Sufrah, on the full test or on a 3,000-customer pilot. Pre-period behaviour explains far more, so regression adjustment on the pre-period (Lab 2.2) is "
+            "they buy almost nothing for the marketplace, on the full test or on a 3,000-customer pilot. Pre-period behaviour explains far more, so regression adjustment on the pre-period (Lab 2.2) is "
             "the tool to reach for; strata remain useful for a test that must report per city.")
     # END SOLUTION
 

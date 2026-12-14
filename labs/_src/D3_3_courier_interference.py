@@ -7,7 +7,7 @@
 #
 # Day 3 · Session 3 (Interference in marketplaces) · 25 min.
 #
-# The head of courier operations at Sufrah tested a new dispatch rule (T-301) on half the customers: their
+# The head of courier operations at the food-delivery marketplace (the case organisation) tested a new dispatch rule (T-301) on half the customers: their
 # orders go to the next free courier first, and when a whole city-hour runs the rule, batching nearby orders adds
 # capacity. The test showed treated customers getting their food much faster. In the marketplace simulator you
 # measure that naive effect, then the effect of running the rule everywhere, and the bias between them.
@@ -37,13 +37,13 @@ if IN_COLAB:
     os.chdir("/content/online-experiments/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("sufrah.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("marketplace.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import sufrah as U
+import marketplace as U
 
 # %% [markdown]
 # ## 1 · The customer-randomised test (4')
@@ -187,7 +187,7 @@ U.check(len(MEMO1) > 150, "the first half of the memo is written")
 #    control customer's outcome depends on which other customers are treated.</details>
 # 2. Why does the bias point toward a bigger gain? <details><summary>Answer</summary>The treated arm gains what the
 #    control arm loses; their difference counts the transfer twice and the real gain once.</details>
-# 3. Name two other Sufrah tests that share a resource. <details><summary>Answer</summary>Restaurant ranking
+# 3. Name two other tests of the marketplace that share a resource. <details><summary>Answer</summary>Restaurant ranking
 #    (kitchen capacity), courier incentives (courier time), promotions with a limited budget.</details>
 #
 # **Carry forward.** Lab 3.4 designs the test that can measure this change.

@@ -22,7 +22,7 @@
 # - [ ] 3 · The four guardrails against their thresholds (6')
 # - [ ] 4 · Apply the decision rule (4')
 # - [ ] 5 · Write and save the one page (6')
-# - [ ] ✱ Stretch · Add the effect in Riyadh only and say why it does not change the decision
+# - [ ] ✱ Stretch · Add the effect in City C1 only and say why it does not change the decision
 
 # %%
 import os, sys, subprocess
@@ -36,14 +36,14 @@ if IN_COLAB:
     os.chdir("/content/online-experiments/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("sufrah.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("marketplace.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import json
 import numpy as np
 import pandas as pd
-import sufrah as U
+import marketplace as U
 
 S = U.stream(U.N_FULL)        # always the full stream, in quick mode too: the decision depends on it
 pc = U.per_customer(S)
@@ -224,9 +224,9 @@ U.check(PAGE.lower().count("decision") >= 1 and "interval" in PAGE and len(PAGE.
         "decision, interval, guardrails, on one page")
 
 # %% [markdown]
-# ## ✱ Stretch · Riyadh only
+# ## ✱ Stretch · City C1 only
 #
-# Compute the adjusted effect for Riyadh's triggered customers. It may look bigger or smaller: why does a city
+# Compute the adjusted effect for the triggered customers of City C1. It may look bigger or smaller: why does a city
 # result, not pre-registered, not change the decision? (Lab 4.2.)
 
 # %% [markdown]

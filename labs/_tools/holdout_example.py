@@ -3,7 +3,7 @@ its practice question (holdout-report).
 
 Run from labs/:  uv run python _tools/holdout_example.py
 
-Sufrah keeps 10% of its customers on the experience of the start of a quarter for six months.
+The marketplace (the case organisation) keeps 10% of its customers on the experience of the start of a quarter for six months.
 Every feature that won its 14-day test ships to the other 90%. Each feature has a settled effect
 and a novelty effect that fades; the script runs each feature's 14-day test, then reads the
 holdout month by month with the 28 days before the quarter as the pre-period (CUPED, Lab 2.2).
@@ -18,7 +18,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import sufrah as U  # noqa: E402
+import marketplace as U  # noqa: E402
 
 Z = 1.959964
 
@@ -100,11 +100,11 @@ if __name__ == "__main__":
         ("Saved baskets", 45, 0.005, 0.018, 12.0),
         ("Cuisine filters", 70, 0.004, 0.016, 10.0),
     ]
-    run(MAIN, 0.10, seed=901, label="Sufrah customer app, launches of one quarter")
+    run(MAIN, 0.10, seed=901, label="Customer app, launches of one quarter")
 
     PARALLEL = [
         ("Loyalty stamps", 0, 0.007, 0.022, 9.0),
         ("Weekly offers screen", 30, 0.002, 0.018, 9.0),
         ("Birthday voucher", 60, 0.004, 0.015, 9.0),
     ]
-    run(PARALLEL, 0.10, seed=902, label="Sufrah loyalty team, launches of a half-year")
+    run(PARALLEL, 0.10, seed=902, label="Loyalty team, launches of a half-year")

@@ -2,11 +2,11 @@
 # requires-python = ">=3.11"
 # dependencies = ["numpy>=2.0", "pandas>=2.2"]
 # ///
-"""Write the small, committed files of the Sufrah case study into labs/data/ (fixed seeds).
+"""Write the small, committed files of the case study into labs/data/ (fixed seeds).
 
     uv run python prepare_data.py
 
-The large tables (the T-101 event stream, the Luqma test, the simulators) are not files: sufrah.py
+The large tables (the T-101 event stream, the chat-assistant test, the simulators) are not files: marketplace.py
 generates them on the fly with fixed seeds. This script writes what the labs read as files:
 the three tests of Lab 1.2, the data inventory of Lab 1.3, the pre-registration of T-101 (Lab 4.3),
 the 20 segment results of Lab 4.2, the five write-ups of Lab 4.4 and the capstone changes.
@@ -48,7 +48,7 @@ def registry() -> None:
          "days": 21, "labs": ["4.2"]},
         {"id": "T-301", "name": "Priority dispatch", "owner": "Head of courier operations", "unit": "customer, then city-hour",
          "split": "50/50", "days": 14, "labs": ["3.3", "3.4"]},
-        {"id": "T-401", "name": "Luqma chat assistant", "owner": "Head of experimentation", "unit": "customer",
+        {"id": "T-401", "name": "In-app chat assistant", "owner": "Head of experimentation", "unit": "customer",
          "split": "50/50", "days": 28, "labs": ["4.1"]},
     ]})
 
@@ -75,7 +75,7 @@ def srm_tests() -> None:
 
 
 def inventory() -> None:
-    """Fields the T-101 analysis could use, with Sufrah's classification and the purpose of collection."""
+    """Fields the T-101 analysis could use, with the marketplace's classification and the purpose of collection."""
     rows = [
         ("customer_id", "Pseudonymous customer key", "Restricted", "service delivery; product improvement", "yes"),
         ("city", "City of the delivery address", "Restricted", "service delivery; product improvement", "yes"),
@@ -224,8 +224,8 @@ def capstone_changes() -> None:
         {"id": "C1", "name": "AI-written dish descriptions", "owner": "Search product manager",
          "goal": "more orders from menus that had no description", "customers": 160000,
          "harm": "a description that names an ingredient the dish does not have"},
-        {"id": "C2", "name": "Luqma with an allergen checker", "owner": "Head of experimentation",
-         "goal": "keep Luqma's lift without the wrong-information complaints of T-401", "customers": 120000,
+        {"id": "C2", "name": "Chat assistant with an allergen checker", "owner": "Head of experimentation",
+         "goal": "keep the chat assistant's lift without the wrong-information complaints of T-401", "customers": 120000,
          "harm": "a wrong ingredient or allergen answer"},
         {"id": "C3", "name": "AI-ranked restaurant list on the home page", "owner": "Search product manager",
          "goal": "more first orders in a session", "customers": 200000,

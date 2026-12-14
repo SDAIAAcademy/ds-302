@@ -37,7 +37,7 @@ if IN_COLAB:
     os.chdir("/content/online-experiments/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("sufrah.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("marketplace.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -45,7 +45,7 @@ import json
 import numpy as np
 import pandas as pd
 import statsmodels.formula.api as smf
-import sufrah as U
+import marketplace as U
 
 GLOBAL = U._unjson(json.loads((U.REF / f"d3_3_bias.{U.MODE}.json").read_text(encoding="utf-8")))
 true_min = float(GLOBAL.loc["delivery_min", "global"])
@@ -60,8 +60,8 @@ print(f"global effect of the rule on delivery time (Lab 3.3 reference): {true_mi
 run = U.dispatch_sim("switchback", seed=301)
 run["treat"] = (run.arm == "treatment").astype(int)
 print(len(run), "blocks;", int(run.treat.sum()), "treated")
-print("Riyadh, first three days (1 = new rule):")
-print(run[run.city == "Riyadh"].pivot(index="day", columns="hour", values="treat").iloc[:3].to_string())
+print("City C1, first three days (1 = new rule):")
+print(run[run.city == "City C1"].pivot(index="day", columns="hour", values="treat").iloc[:3].to_string())
 
 # %% [markdown]
 # ## 2 · The estimate (6')

@@ -3,7 +3,7 @@
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda">
-  <aside class="notes"><p>Two halves: monitoring (sessions 1 and 2, the daily-peeking simulator) and interference (sessions 3 and 4, the marketplace simulator). Both simulators are in sufrah.py and run in seconds.</p></aside>
+  <aside class="notes"><p>Two halves: monitoring (sessions 1 and 2, the daily-peeking simulator) and interference (sessions 3 and 4, the marketplace simulator). Both simulators are in marketplace.py and run in seconds.</p></aside>
 </section>
 
 <section class="slide" id="review-day2" data-lo="LO1" data-label="Review">
@@ -180,14 +180,14 @@ stop = lam &gt;= 1 / alpha                     # 20 for alpha = 0.05</code></pre
     <tr><td>One look at the end is enough</td><td>The fixed test: the most power of all</td></tr>
   </table>
   <div class="callout tip mt"><b>For the capstone.</b> The sequential plan names its family and gives the reason in one line.</div>
-  <aside class="notes"><p>Sufrah's culture of daily dashboard checks is a real input: if the board cannot stop people acting on day-5 numbers, an always-valid display may be the honest choice despite the power cost.</p></aside>
+  <aside class="notes"><p>The culture of daily dashboard checks at the food-delivery marketplace (the case organisation) is a real input: if the board cannot stop people acting on day-5 numbers, an always-valid display may be the honest choice despite the power cost.</p></aside>
 </section>
 
 <section class="slide" id="check-avi" data-lo="LO3">
   <div class="kicker">Checkpoint</div>
   <h2>Which design for a test nobody can stop people watching?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">The Luqma team will check results on a public dashboard several times a day and may stop at any moment. The test has no fixed end date. Which design keeps the false-win rate at 5%?</p>
+    <p class="lead">The team of the in-app chat assistant will check results on a public dashboard several times a day and may stop at any moment. The test has no fixed end date. Which design keeps the false-win rate at 5%?</p>
     <div class="opts">
       <div class="opt" data-why="Assumes a stricter fixed threshold solves repeated looks, without knowing how many there will be">A fixed test at alpha = 0.01</div>
       <div class="opt" data-why="Needs looks and a maximum fixed in advance, which this team cannot promise">A group sequential test with daily looks</div>
@@ -255,7 +255,7 @@ stop = lam &gt;= 1 / alpha                     # 20 for alpha = 0.05</code></pre
 
 <section class="slide" id="check-interference" data-lo="LO5">
   <div class="kicker">Checkpoint</div>
-  <h2>Which Sufrah test is most at risk of interference?</h2>
+  <h2>Which marketplace test is most at risk of interference?</h2>
   <div class="quiz" data-type="single" data-lo="LO5">
     <p class="lead">Four tests are planned, each randomised by customer. Which result is most likely biased by interference between customers?</p>
     <div class="opts">
@@ -290,7 +290,7 @@ stop = lam &gt;= 1 / alpha                     # 20 for alpha = 0.05</code></pre
 
 <section class="slide" id="switchback-schedule" data-lo="LO5" data-label="A schedule">
   <div class="kicker">Lab 3.4, step 1</div>
-  <h2>One random schedule: Riyadh, day 1</h2>
+  <h2>One random schedule: City C1, day 1</h2>
   <div class="flow">
     <div class="step c-teal"><b>Hours 1 to 3</b>new rule</div>
     <div class="step c-navy"><b>Hours 4 to 6</b>old rule</div>
@@ -379,7 +379,7 @@ fit.params["treat"], fit.bse["treat"]      # one run: -1.19, se 0.30</code></pre
   <div class="kicker">Day 4</div>
   <h2>Next: deciding, and defending the decision</h2>
   <ul class="bullets">
-    <li>The Luqma chat-assistant test and its harm guardrail</li>
+    <li>The chat-assistant test and its harm guardrail</li>
     <li>Many metrics, twenty segments and the false wins hiding in them</li>
     <li>A one-page recommendation and the review board</li>
   </ul>

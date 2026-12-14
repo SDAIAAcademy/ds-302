@@ -933,7 +933,7 @@
     {
       "id": "holdout-report",
       "type": "single",
-      "prompt": "Sufrah's loyalty team launched three features in a half-year, each after a 14-day test: +1.6%, +1.1% and +1.1% in orders per customer. A 10% holdout kept on the old app reads, launched over holdout: +0.9%, +0.9%, +1.1%, +0.4% (interval -0.5% to +1.2%), +1.0%, and +1.1% (interval 0.2% to 2.0%) in month six. What should the team report as the long-run effect of the three launches?",
+      "prompt": "The marketplace's loyalty team launched three features in a half-year, each after a 14-day test: +1.6%, +1.1% and +1.1% in orders per customer. A 10% holdout kept on the old app reads, launched over holdout: +0.9%, +0.9%, +1.1%, +0.4% (interval -0.5% to +1.2%), +1.0%, and +1.1% (interval 0.2% to 2.0%) in month six. What should the team report as the long-run effect of the three launches?",
       "options": [
         "+3.8%, the sum of the three 14-day test wins, each of them significant",
         "No lasting effect: the month-four interval includes zero",

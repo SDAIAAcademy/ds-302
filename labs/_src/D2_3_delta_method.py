@@ -36,13 +36,13 @@ if IN_COLAB:
     os.chdir("/content/online-experiments/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("sufrah.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("marketplace.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import sufrah as U
+import marketplace as U
 
 pc = U.per_customer()
 df = pc.loc[pc.triggered & (pc.sessions_test > 0), ["customer_id", "variant", "treat", "orders", "sessions_test"]]
@@ -192,4 +192,4 @@ U.check(NOTE["ratio"] > 1.1, "the note gives the size of the error")
 # 3. Why bootstrap customers, not sessions? <details><summary>Answer</summary>The bootstrap must copy how the data
 #    was produced: customers were drawn and randomised, and each brings all their sessions.</details>
 #
-# **Carry forward.** The Luqma analysis in Lab 4.1 reports per-customer metrics for the same reason.
+# **Carry forward.** The analysis of the in-app chat assistant in Lab 4.1 reports per-customer metrics for the same reason.

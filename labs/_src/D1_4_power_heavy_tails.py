@@ -9,7 +9,7 @@
 #
 # How many triggered customers does T-101 need to detect a 2% lift in revenue per customer? DS-205 gave you the
 # two-sample formula; here you write it for a relative lift, where the coefficient of variation decides, and check
-# it by simulating the test on Sufrah's own revenue history, heavy tail included. Then you measure how far a size
+# it by simulating the test on the revenue history of the food-delivery marketplace (the case organisation), heavy tail included. Then you measure how far a size
 # computed from a small sample can mislead, and turn customers into weeks of traffic for two candidate metrics.
 #
 # **AI policy: AI-off for the first attempt.** Compute the sample size yourself first; an assistant may review
@@ -38,14 +38,14 @@ if IN_COLAB:
     os.chdir("/content/online-experiments/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("sufrah.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("marketplace.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
 from scipy import stats
-import sufrah as U
+import marketplace as U
 
 plt = U.style()
 pc = U.per_customer()

@@ -10,7 +10,7 @@
     "ar": "التجارب عبر الإنترنت واختبارات أ/ب"
   },
   "tagline": "Run trustworthy online experiments, including tests of AI features, and defend a launch, iterate or stop decision with the right interval",
-  "description": "Participants run the statistics behind an experimentation programme that includes tests of AI features. On a synthetic event stream from Sufrah, a fictional food-delivery marketplace, they check tests for trust problems, analyse triggered exposure, reduce variance with pre-experiment data, compute intervals for ratio metrics, design sequential tests for daily monitoring, set guardrails for latency, cost and harm, and measure interference through shared couriers, ending on a mock review board that decides launch, iterate or stop.",
+  "description": "Participants run the statistics behind an experimentation programme that includes tests of AI features. On a synthetic event stream from a fictional food-delivery marketplace (the case organisation), they check tests for trust problems, analyse triggered exposure, reduce variance with pre-experiment data, compute intervals for ratio metrics, design sequential tests for daily monitoring, set guardrails for latency, cost and harm, and measure interference through shared couriers, ending on a mock review board that decides launch, iterate or stop.",
   "track": "data-science",
   "level": 300,
   "badge": {
@@ -68,8 +68,8 @@
     }
   ],
   "case_study": {
-    "name": "Sufrah",
-    "summary": "Sufrah is a fictional food-delivery marketplace in six Saudi cities whose experimentation programme now tests AI features: AI-ranked search and Luqma, an in-app chat assistant. Participants check its tests for trust problems, size and analyse the AI-ranked search test with variance reduction and ratio intervals, monitor tests daily without inflating false wins, measure how a dispatch test is biased by shared couriers, and sit on its review board. All data is synthetic and generated with fixed seeds: 200,000 customers, about two million orders, a daily-peeking simulator and a marketplace simulator."
+    "name": "A food-delivery marketplace",
+    "summary": "The case organisation is a fictional food-delivery marketplace in six Saudi cities whose experimentation programme now tests AI features: AI-ranked search and an in-app chat assistant. Participants check its tests for trust problems, size and analyse the AI-ranked search test with variance reduction and ratio intervals, monitor tests daily without inflating false wins, measure how a dispatch test is biased by shared couriers, and sit on its review board. All data is synthetic and generated with fixed seeds: 200,000 customers, about two million orders, a daily-peeking simulator and a marketplace simulator."
   },
   "format": "intensive",
   "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",
@@ -632,7 +632,7 @@
           ],
           "lab": {
             "id": "4.1",
-            "title": "The Luqma chat-assistant test",
+            "title": "The chat-assistant test",
             "summary": "Analyse a chat-assistant test with latency, cost and complaint guardrails, check the lift week by week and apply the harm rule.",
             "minutes": 25,
             "href": "D4_1_chat_assistant_test.ipynb",
@@ -658,7 +658,7 @@
                 "minutes": 4
               }
             ],
-            "stretch": "Find the city where the harm is largest and say what you would ask the Luqma team"
+            "stretch": "Find the city where the harm is largest and say what you would ask the chat assistant's team"
           },
           "summary": "An AI feature adds latency, cost and new harms; the review board stops a test whose harm guardrail worsens"
         },
@@ -742,7 +742,7 @@
                 "minutes": 6
               }
             ],
-            "stretch": "Add the effect in Riyadh only and say why it does not change the decision"
+            "stretch": "Add the effect in City C1 only and say why it does not change the decision"
           },
           "summary": "One page: the decision, the effect with its interval, the guardrails, the risks, the rule that decided"
         },

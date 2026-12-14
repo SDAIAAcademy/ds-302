@@ -37,12 +37,12 @@
   <aside class="notes"><p>The guidelines (Government and Public editions, course sources) name misinformation and inaccurate output among the risks and expect monitoring. A harm guardrail turns that into a number with a limit.</p></aside>
 </section>
 
-<section class="slide" id="luqma-test" data-lo="LO4" data-label="T-401">
+<section class="slide" id="chat-assistant-test" data-lo="LO4" data-label="T-401">
   <div class="kicker">Lab 4.1 · the case</div>
-  <h2>T-401: Luqma replaces the help menu for half of Sufrah's customers</h2>
+  <h2>T-401: an in-app chat assistant replaces the help menu for half the customers</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li>60,203 customers with Luqma, 59,797 with the old help menu, four weeks.</li>
+      <li>60,203 customers with the chat assistant, 59,797 with the old help menu, four weeks.</li>
       <li>Primary: orders per customer over the four weeks.</li>
       <li>Guardrails: p95 response time at most 5 s, cost per conversation at most 0.12 SAR, complaints at most +1.0 per 1,000 orders.</li>
       <li><b>Harm guardrail:</b> wrong ingredient or allergen complaints at most +0.3 per 1,000 orders, judged on the upper bound.</li>
@@ -52,11 +52,11 @@
   <aside class="notes"><p>The rule was written before the test, which is the point: nobody can argue the harm away after seeing a lift. Numbers on the next slides are from the solution run of Lab 4.1, full mode (120,000 customers).</p></aside>
 </section>
 
-<section class="slide" id="luqma-results" data-lo="LO4" data-label="The results">
+<section class="slide" id="chat-assistant-results" data-lo="LO4" data-label="The results">
   <div class="kicker">Lab 4.1, steps 1 to 3</div>
   <h2>Customers order more, and wrong answers about food rise</h2>
   <table class="t small">
-    <tr><th>Metric</th><th class="num">Old help menu</th><th class="num">Luqma</th><th>Against the plan</th></tr>
+    <tr><th>Metric</th><th class="num">Old help menu</th><th class="num">Chat assistant</th><th>Against the plan</th></tr>
     <tr><td>Orders per customer, 4 weeks</td><td class="num">5.08</td><td class="num">5.19 (+2.1%)</td><td>difference +0.105, interval 0.034 to 0.176: above zero</td></tr>
     <tr><td>p95 response time</td><td class="num">0.98 s</td><td class="num">3.94 s</td><td>holds (limit 5 s)</td></tr>
     <tr><td>Cost per conversation</td><td class="num">0.00 SAR</td><td class="num">0.07 SAR</td><td>holds (limit 0.12)</td></tr>
@@ -90,7 +90,7 @@
     </ul>
     <div class="card c-navy"><h4>What it answers</h4><p class="small mb0">The combined, settled effect of everything launched: after novelty fades, with the features competing for the same orders.</p></div>
   </div>
-  <div class="callout warn mt"><b>Sufrah's rules.</b> Share, length and metric fixed before the quarter. Nobody moves in or out. Harm fixes, such as an allergen checker, reach the holdout too.</div>
+  <div class="callout warn mt"><b>The food-delivery marketplace's rules.</b> Share, length and metric fixed before the quarter. Nobody moves in or out. Harm fixes, such as an allergen checker, reach the holdout too.</div>
   <aside class="notes"><p>Why short tests overstate: novelty has not faded at day 14; a test launched because it won tends to overstate its own effect; and features compete for the same orders, so their wins do not add. The price: the holdout misses six months of improvements, and its interval is wider than a 50/50 test's. In this simulation a 10% holdout detects a combined effect of 1.3% at month six (80% power), a 5% holdout only 1.7%. Size it like any test (Lab 1.4).</p></aside>
 </section>
 
@@ -227,9 +227,9 @@
   <div class="kicker">Checkpoint</div>
   <h2>A segment with p = 0.01</h2>
   <div class="quiz" data-type="single" data-lo="LO6">
-    <p class="lead">The analyst cut a test into 20 city-and-platform segments. One, Abha on Android, has p = 0.01; the other nineteen are above 0.2. With Benjamini-Hochberg at 5%, what does she report?</p>
+    <p class="lead">The analyst cut a test into 20 city-and-platform segments. One, City C6 on Android, has p = 0.01; the other nineteen are above 0.2. With Benjamini-Hochberg at 5%, what does she report?</p>
     <div class="opts">
-      <div class="opt" data-why="Applies the single-test threshold to one test chosen from twenty">A win in Abha on Android, because 0.01 is below 0.05</div>
+      <div class="opt" data-why="Applies the single-test threshold to one test chosen from twenty">A win in City C6 on Android, because 0.01 is below 0.05</div>
       <div class="opt" data-why="Thinks the false discovery rate is the same as the p-value of the best segment">A win with a 1% chance of being false</div>
       <div class="opt" data-why="Confuses the smallest-p threshold with a ban on segments">That segment analysis is never allowed</div>
       <div class="opt" data-ok>No segment survives: 0.01 is above its threshold, 0.05 × 1 / 20 = 0.0025</div>
@@ -346,7 +346,7 @@ return "launch" if all_hold else "iterate"</code></pre>
   <table class="t small">
     <tr><th>Change</th><th class="num">Customers</th><th class="num">Detectable lift, raw</th><th class="num">With pre-period</th></tr>
     <tr><td>C1 · AI-written dish descriptions</td><td class="num">160,000</td><td class="num">1.7%</td><td class="num">0.85%</td></tr>
-    <tr><td>C2 · Luqma with an allergen checker</td><td class="num">120,000</td><td class="num">2.0%</td><td class="num">0.98%</td></tr>
+    <tr><td>C2 · The chat assistant with an allergen checker</td><td class="num">120,000</td><td class="num">2.0%</td><td class="num">0.98%</td></tr>
     <tr><td>C3 · AI-ranked restaurant list</td><td class="num">200,000</td><td class="num">1.5%</td><td class="num">0.76%</td></tr>
   </table>
   <p class="small mt">5% two-sided, 80% power, orders per customer over 28 days; the pre-period correlation is about 0.87.</p>
@@ -377,7 +377,7 @@ return "launch" if all_hold else "iterate"</code></pre>
   <div class="kicker">Day 4</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-coral"><h4>Harm decides first</h4><p class="small mb0">Luqma's lift was real; the wrong-information guardrail stopped it.</p></div>
+    <div class="card c-coral"><h4>Harm decides first</h4><p class="small mb0">The chat assistant's lift was real; the wrong-information guardrail stopped it.</p></div>
     <div class="card c-purple"><h4>Correct the cuts</h4><p class="small mb0">Of four "significant" segments, two survived.</p></div>
     <div class="card c-teal"><h4>Faults before results</h4><p class="small mb0">Sample ratio, timing, novelty, guardrails: then the effect.</p></div>
   </div>

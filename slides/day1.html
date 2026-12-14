@@ -17,24 +17,24 @@ uv run jupyter lab
       <p class="small">In Colab, open the notebook from the course page: its first cell clones the repository and installs the libraries.</p>
     </div>
     <ul class="bullets small">
-      <li><b>Nothing to download</b>: no model, no dataset. The Sufrah data is generated on your machine with fixed seeds.</li>
+      <li><b>Nothing to download</b>: no model, no dataset. The data of the case organisation, a food-delivery marketplace, is generated on your machine with fixed seeds.</li>
       <li><b>No key</b>: no lab calls a hosted model; the chat-assistant test of Day 4 is analysed from its logs.</li>
-      <li><b>Quick mode</b>: <code>SUFRAH_QUICK=1</code> uses 30,000 customers in place of 200,000. The slides quote full mode.</li>
+      <li><b>Quick mode</b>: <code>DS302_QUICK=1</code> uses 30,000 customers in place of 200,000. The slides quote full mode.</li>
     </ul>
   </div>
   <aside class="notes"><p>Ask everyone to run the setup check now, while you introduce the case. It prints the library versions and generates the stream (about 15 seconds on a laptop in full mode). On Windows, if an import fails with a long path error, set UV_PROJECT_ENVIRONMENT to a short folder before uv sync; labs/README.md says how. Ask who did the pre-work quiz on power and the two-sample test: Session 4 assumes it.</p></aside>
 </section>
 
-<section class="slide" id="meet-sufrah" data-label="The case">
+<section class="slide" id="meet-the-marketplace" data-label="The case">
   <div class="kicker">The case study</div>
-  <h2>Sufrah tests everything, and now it tests AI features</h2>
+  <h2>The marketplace tests everything, and now it tests AI features</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>The marketplace</h4><p class="small mb0">A fictional food-delivery app in six Saudi cities: 200,000 active customers, restaurants, and couriers shared by everyone.</p></div>
-    <div class="card c-cyan"><h4>Two AI features</h4><p class="small mb0">AI-ranked search (test T-101) and Luqma, an in-app chat assistant (T-401). Each adds latency, cost and new ways to harm.</p></div>
+    <div class="card c-cyan"><h4>Two AI features</h4><p class="small mb0">AI-ranked search (test T-101) and an in-app chat assistant (T-401). Each adds latency, cost and new ways to harm.</p></div>
     <div class="card c-coral"><h4>The people</h4><p class="small mb0">The head of experimentation chairs the review board. The search product manager owns search. The head of courier operations runs couriers. The data protection officer protects data. You are the analyst.</p></div>
   </div>
   <p class="small mt">All data is synthetic, generated with fixed seeds: about two million orders over 28 pre-period and 28 test days.</p>
-  <aside class="notes"><p>The case runs through every lab and the capstone. Sufrah is fictional; no real company, person or customer data is involved. Point out that the generator also knows things no real test knows, such as each customer's outcome under both arms: Day 2 uses that to measure bias exactly.</p></aside>
+  <aside class="notes"><p>The case runs through every lab and the capstone. The marketplace is fictional; no real company, person or customer data is involved. Point out that the generator also knows things no real test knows, such as each customer's outcome under both arms: Day 2 uses that to measure bias exactly.</p></aside>
 </section>
 
 <!-- ======================= SESSION 1 ======================= -->
@@ -182,7 +182,7 @@ left join (select customer_id, min(day) as exposed_day
     </ol>
     <div class="stack">
       <div class="stat"><div class="big">5.8%</div><div class="lbl">false wins over 500 reshuffles (expected 5% ± 1.9)</div></div>
-      <div class="card c-teal flat"><p class="small mb0">The customer-level Welch test is calibrated on Sufrah's heavy-tailed revenue.</p></div>
+      <div class="card c-teal flat"><p class="small mb0">The customer-level Welch test is calibrated on the marketplace's heavy-tailed revenue.</p></div>
     </div>
   </div>
   <aside class="notes"><p>From Lab 1.2 step 4, full mode. An A/A rate well above 5% means the analysis is wrong for the data, most often because the unit of analysis is smaller than the unit of randomisation. The stretch shows it: split by customer, test at the order level, and the rate rises. Day 2 session 3 repairs it with the delta method.</p></aside>
@@ -197,9 +197,9 @@ left join (select customer_id, min(day) as exposed_day
       <li><b>Primacy</b>: customers used to the old version resist; the lift grows.</li>
       <li>Check the effect by week since first exposure, not only in total.</li>
     </ul>
-    <div class="card c-purple"><h4>Day 4</h4><p class="small mb0">Luqma, the chat assistant, lifts orders by 5.8% in week one and by nothing measurable in week four. Lab 4.1 measures it.</p></div>
+    <div class="card c-purple"><h4>Day 4</h4><p class="small mb0">The chat assistant lifts orders by 5.8% in week one and by nothing measurable in week four. Lab 4.1 measures it.</p></div>
   </div>
-  <aside class="notes"><p>The Luqma numbers are previewed here and computed in Lab 4.1. Run long enough to see the settled effect; two full weeks is a common minimum because weekday patterns also matter. A test stopped early on a novelty lift ships a feature whose value disappears.</p></aside>
+  <aside class="notes"><p>The chat-assistant numbers are previewed here and computed in Lab 4.1. Run long enough to see the settled effect; two full weeks is a common minimum because weekday patterns also matter. A test stopped early on a novelty lift ships a feature whose value disappears.</p></aside>
 </section>
 
 <section class="slide" id="check-srm" data-lo="LO6">
@@ -291,7 +291,7 @@ left join (select customer_id, min(day) as exposed_day
       <tr><td>allergy profile</td><td>no: health data</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>The decision in the lab follows Sufrah's privacy notice, which lists product improvement as a purpose. The data protection officer's answer allows seven fields of twelve. Sources: Personal Data Protection Law (articles on purpose and minimum necessary content) and the NDMO Data Classification Policy, read in the official SDAIA files; see the course sources. The classification policy is written for public entities; Sufrah uses its levels as a house scheme.</p></aside>
+  <aside class="notes"><p>The decision in the lab follows the marketplace's privacy notice, which lists product improvement as a purpose. The data protection officer's answer allows seven fields of twelve. Sources: Personal Data Protection Law (articles on purpose and minimum necessary content) and the NDMO Data Classification Policy, read in the official SDAIA files; see the course sources. The classification policy is written for public entities; the marketplace uses its levels as a house scheme.</p></aside>
 </section>
 
 <section class="slide" id="check-metrics" data-lo="LO4">

@@ -7,7 +7,7 @@ Data Science Track · SDAIA Academy · DS-302 · Level 300
 
 Run trustworthy online experiments, including tests of AI features, and defend a launch, iterate or stop decision with the right interval
 
-Participants run the statistics behind an experimentation programme that includes tests of AI features. On a synthetic event stream from Sufrah, a fictional food-delivery marketplace, they check tests for trust problems, analyse triggered exposure, reduce variance with pre-experiment data, compute intervals for ratio metrics, design sequential tests for daily monitoring, set guardrails for latency, cost and harm, and measure interference through shared couriers, ending on a mock review board that decides launch, iterate or stop.
+Participants run the statistics behind an experimentation programme that includes tests of AI features. On a synthetic event stream from a fictional food-delivery marketplace (the case organisation), they check tests for trust problems, analyse triggered exposure, reduce variance with pre-experiment data, compute intervals for ratio metrics, design sequential tests for daily monitoring, set guardrails for latency, cost and harm, and measure interference through shared couriers, ending on a mock review board that decides launch, iterate or stop.
 
 **Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -39,9 +39,9 @@ Participants run the statistics behind an experimentation programme that include
 
 ## Case study
 
-**Sufrah** (سفرة) is a fictional food-delivery marketplace in six Saudi cities whose experimentation programme now tests AI features: AI-ranked search (test T-101) and Luqma (لُقمة), an in-app chat assistant (test T-401). The head of experimentation chairs the review board, the search product manager owns search, the head of courier operations runs the couriers, a data protection officer guards personal data, and the participant works as the analyst.
+**The case organisation** is a fictional food-delivery marketplace (سوق إلكترونية لتوصيل الطعام) in six Saudi cities whose experimentation programme now tests AI features: AI-ranked search (test T-101) and an in-app chat assistant (مساعد محادثة داخل التطبيق, test T-401). The head of experimentation chairs the review board, the search product manager owns search, the head of courier operations runs the couriers, a data protection officer guards personal data, and the participant works as the analyst.
 
-All data is synthetic and deterministic. `labs/sufrah.py` generates, with fixed seeds, 200,000 customers with 28 pre-period and 28 test days (about two million orders, searches and sessions), the Luqma test, a daily-peeking simulator and a marketplace simulator in which couriers are shared by treated and control customers. `labs/prepare_data.py` writes the small files the labs read: three tests with assignment logs, a data inventory, the pre-registration of T-101, twenty segment results and five experiment write-ups with seeded faults. No real person, customer or company is represented.
+All data is synthetic and deterministic. `labs/marketplace.py` generates, with fixed seeds, 200,000 customers with 28 pre-period and 28 test days (about two million orders, searches and sessions), the chat-assistant test, a daily-peeking simulator and a marketplace simulator in which couriers are shared by treated and control customers. `labs/prepare_data.py` writes the small files the labs read: three tests with assignment logs, a data inventory, the pre-registration of T-101, twenty segment results and five experiment write-ups with seeded faults. No real person, customer or company is represented.
 
 ## How the course runs
 
@@ -72,7 +72,7 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 | 3.2 | Day 3 · Session 2 | An always-valid test on the same simulator | [`D3_2_always_valid.ipynb`](labs/D3_2_always_valid.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D3_2_always_valid.ipynb) |
 | 3.3 | Day 3 · Session 3 | The bias of a customer-randomised dispatch test | [`D3_3_courier_interference.ipynb`](labs/D3_3_courier_interference.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D3_3_courier_interference.ipynb) |
 | 3.4 | Day 3 · Session 4 | A city-by-hour switchback and its power | [`D3_4_switchback_power.ipynb`](labs/D3_4_switchback_power.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D3_4_switchback_power.ipynb) |
-| 4.1 | Day 4 · Session 1 | The Luqma chat-assistant test | [`D4_1_chat_assistant_test.ipynb`](labs/D4_1_chat_assistant_test.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D4_1_chat_assistant_test.ipynb) |
+| 4.1 | Day 4 · Session 1 | The chat-assistant test | [`D4_1_chat_assistant_test.ipynb`](labs/D4_1_chat_assistant_test.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D4_1_chat_assistant_test.ipynb) |
 | 4.2 | Day 4 · Session 2 | Twenty segment results, corrected | [`D4_2_segment_fdr.ipynb`](labs/D4_2_segment_fdr.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D4_2_segment_fdr.ipynb) |
 | 4.3 | Day 4 · Session 3 | A one-page recommendation for T-101 | [`D4_3_launch_recommendation.ipynb`](labs/D4_3_launch_recommendation.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D4_3_launch_recommendation.ipynb) |
 | 4.4 | Day 4 · Session 4 | Two write-ups, and the capstone change | [`D4_4_review_board.ipynb`](labs/D4_4_review_board.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D4_4_review_board.ipynb) |
@@ -82,7 +82,7 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 A design and analysis pack for an AI-feature change (pre-registration, sequential plan, guardrails, variance-reduced analysis, launch recommendation) in a public repository, defended in a ten-minute review-board session
 
-**Submission:** a link to a public GitHub repository with the pack: pre-registration, sequential plan, guardrails, the variance-reduced analysis that reruns from the generator, and the one-page recommendation. Each participant chooses one of three AI-feature changes in Lab 4.4; `labs/capstone/README.md` describes the pack, `sufrah.capstone_data()` generates its data and `labs/capstone/starter.py` writes it to CSV with a first look. In the defence the assessor changes the traffic or the pre-period and the participant reruns the power calculation live. The defence takes ten minutes: seven to present, three for the board's questions.
+**Submission:** a link to a public GitHub repository with the pack: pre-registration, sequential plan, guardrails, the variance-reduced analysis that reruns from the generator, and the one-page recommendation. Each participant chooses one of three AI-feature changes in Lab 4.4; `labs/capstone/README.md` describes the pack, `marketplace.capstone_data()` generates its data and `labs/capstone/starter.py` writes it to CSV with a first look. In the defence the assessor changes the traffic or the pre-period and the participant reruns the power calculation live. The defence takes ten minutes: seven to present, three for the board's questions.
 
 | Criterion | Weight |
 |---|---|

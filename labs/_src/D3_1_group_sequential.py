@@ -7,7 +7,7 @@
 #
 # Day 3 · Session 1 (Group sequential designs) · 25 min.
 #
-# Sufrah's dashboard shows every test's p-value every morning, and people stop tests when it dips below 0.05.
+# The dashboard of the food-delivery marketplace (the case organisation) shows every test's p-value every morning, and people stop tests when it dips below 0.05.
 # On the daily-peeking simulator you measure how many false wins that produces, then replace the fixed 1.96 with
 # O'Brien-Fleming boundaries from an alpha-spending function, computed by simulation, and measure the
 # false-positive rate, the power and the day the test stops.
@@ -37,14 +37,14 @@ if IN_COLAB:
     os.chdir("/content/online-experiments/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("sufrah.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("marketplace.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
 from scipy import stats
-import sufrah as U
+import marketplace as U
 
 plt = U.style()
 LIFT = 0.016
