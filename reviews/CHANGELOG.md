@@ -10,6 +10,7 @@ Source: the alignment of the Data Science learning path (one owner per concept, 
 - Recalls: `srm-what` (day 1) and `peeking-cost` (day 3) now say what DS-205 already did and what this course adds.
 - Pace: on-slide explanation added on days 2 and 3 (acronyms spelled out, terms defined, what each number means), drawn from the speaker notes.
 - Questions: 20 exam-style practice questions added (`x-*`); the earlier short questions moved to the checkpoint pool; `power-quadruple` removed (DS-205 owns that arithmetic).
+- Case names: the case organisation, its chat assistant and its six cities are described instead of named (a food-delivery marketplace, the in-app chat assistant, City C1 to City C6). The helper module is now `labs/marketplace.py` (`chat_assistant()` generates T-401), the environment variables are `DS302_QUICK`, `DS302_STRICT` and `DS302_WRITE_REF`, and the slides `meet-the-marketplace`, `chat-assistant-test` and `chat-assistant-results` replace the old ids. Lab 4.3's stretch is now on City C1.
 
 ## 2027.2.0 (2026-11-24)
 
