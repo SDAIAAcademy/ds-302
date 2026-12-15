@@ -3,937 +3,411 @@
   "version": 1,
   "questions": [
     {
-      "id": "trigger-population",
-      "type": "single",
-      "prompt": "A test of a new filter on the restaurant list assigns 120,000 customers; 30,000 open the filter panel, which is logged in both arms. Which population gives the most precise unbiased estimate of the filter's effect?",
-      "options": [
-        "Everyone assigned, because the sample is four times larger",
-        "Customers who opened the panel, in both arms",
-        "Treatment customers who opened the panel against all control customers",
-        "Customers who used the filter at least once, in treatment only"
-      ],
-      "correct": [
-        1
-      ],
-      "explanation": "The same trigger rule in both arms keeps the randomised comparison and leaves out customers the change could not reach.",
-      "misconceptions": [
-        "Thinks more rows always mean more precision; the 90,000 who never open the panel add noise and no effect",
-        "",
-        "Cuts only one arm, so the comparison is between different kinds of customers",
-        "Conditions on a behaviour the treatment causes and drops the control group"
-      ],
-      "lo": [
-        "LO4"
-      ],
-      "day": "day1",
-      "session": 1,
-      "level": "apply",
-      "pool": "checkpoint",
-      "weight": 1
-    },
-    {
       "id": "dilution-arithmetic",
       "type": "single",
-      "prompt": "A test triggers 25% of assigned customers and shows a 6% lift among them, with similar baselines in both groups. Roughly what lift should the analysis over everyone assigned show?",
+      "prompt": "A test of a new restaurant filter assigns 160,000 customers, 50/50. The filter can matter only to customers who open the filter panel, and opening the panel is logged in both arms. 40,000 customers open it. Among them, orders per customer are 6.36 in treatment and 6.00 in control, a 6% lift. Customers who never open the panel order at about the same rate as those who do. Roughly what relative lift should the analysis over all 160,000 assigned customers show?",
       "options": [
-        "1.5%",
-        "Nothing can be said without rerunning the test",
-        "6%, because the effect is a property of the change",
-        "24%, the triggered lift divided by the trigger rate"
-      ],
-      "correct": [
-        0
-      ],
-      "explanation": "The overall effect is the triggered effect times the share triggered: 6% x 0.25 = 1.5%.",
-      "misconceptions": [
-        "",
-        "Does not see that dilution is arithmetic when baselines are similar",
-        "Forgets that untriggered customers contribute zero effect to the average",
-        "Applies the dilution in the wrong direction"
-      ],
-      "lo": [
-        "LO4"
-      ],
-      "day": "day1",
-      "session": 1,
-      "level": "apply",
-      "pool": "checkpoint",
-      "weight": 1
-    },
-    {
-      "id": "srm-response",
-      "type": "single",
-      "prompt": "A 50/50 test shows a 2.5% lift with p = 0.01. Its sample ratio check gives p = 0.0002; the treatment arm is short of users on one browser. What should the analyst report?",
-      "options": [
-        "The lift, after reweighting the arms to 50/50",
-        "The lift, with a note on the mismatch",
-        "The lift computed on the other browsers only",
-        "No result until the cause is fixed and the test rerun"
-      ],
-      "correct": [
-        3
-      ],
-      "explanation": "A sample ratio mismatch means assignment did not work as planned, so the outcome comparison cannot be trusted.",
-      "misconceptions": [
-        "Believes weights can restore what randomisation lost",
-        "Treats a broken split as a minor caveat, when the missing users can create the lift",
-        "Assumes the loss is confined to one browser and that the rest stays randomised, which nobody has shown",
-        ""
-      ],
-      "lo": [
-        "LO6"
-      ],
-      "day": "day1",
-      "session": 2,
-      "level": "apply",
-      "pool": "checkpoint",
-      "weight": 1
-    },
-    {
-      "id": "aa-rate-meaning",
-      "type": "single",
-      "prompt": "Five hundred A/A reshuffles of last month's data, analysed with the team's standard test, give 11% of p-values below 0.05. What is the most likely explanation?",
-      "options": [
-        "A/A tests always show more false wins than 5%",
-        "Last month had unusual traffic",
-        "The analysis is miscalibrated, for example tested at a smaller unit than the one randomised",
-        "Five hundred reshuffles are too few to say anything"
+        "About 6%, because the lift is a property of the change, whoever is counted",
+        "About 24%, the triggered lift of 6% divided by the trigger rate of 25%",
+        "About 1.5%, the triggered lift of 6% times the trigger rate of 25%",
+        "No lift can be read, because untriggered customers bias the comparison over everyone"
       ],
       "correct": [
         2
       ],
-      "explanation": "A correct analysis gives about 5% false wins on A/A splits; a much higher rate means its variance is underestimated, often because the unit of analysis is wrong.",
       "misconceptions": [
-        "Thinks false-win inflation is a property of A/A tests rather than of the analysis",
-        "Confuses the data with the procedure: reshuffles of any month should give about 5%",
+        "Forgets that the 120,000 customers who never open the panel add no effect and dilute the lift",
+        "Divides by the trigger rate instead of multiplying, so the dilution runs the wrong way",
         "",
-        "Overlooks that 11% is far outside the 5% band for 500 reshuffles (about plus or minus 2 points)"
+        "Thinks untriggered customers bias the comparison; they are randomised too, so they only add noise"
       ],
-      "lo": [
-        "LO6"
-      ],
-      "day": "day1",
-      "session": 2,
-      "level": "understand",
-      "pool": "checkpoint",
-      "weight": 1
-    },
-    {
-      "id": "guardrail-role",
-      "type": "single",
-      "prompt": "A pre-registered test of an AI search ranking has orders per customer as primary and a latency guardrail of at most +300 ms at p95. Results: orders +3% (interval above zero), p95 latency +410 ms. What follows?",
-      "options": [
-        "Launch, and raise the latency limit for the next test",
-        "Not a launch as is: apply the written decision rule for a failed guardrail",
-        "Rerun the test with latency as the primary metric",
-        "Launch, since the primary metric won"
-      ],
-      "correct": [
-        1
-      ],
-      "explanation": "A guardrail is a limit written before the test; when it fails, the pre-registered rule decides, whatever the primary shows.",
-      "misconceptions": [
-        "Moves a threshold after seeing the data",
-        "",
-        "Confuses a guardrail with a goal",
-        "Treats guardrails as advisory, which defeats writing them in advance"
-      ],
+      "explanation": "Customers who never open the panel cannot be affected, so their difference is zero on average. Trigger rate: 40,000 / 160,000 = 0.25. With similar baselines, the lift over everyone is about 6% x 0.25 = 1.5%. 6% ignores the 75% of customers who add nothing. 24% divides instead of multiplying. The comparison over everyone is still randomised and unbiased; it is only diluted and noisier, which is why the triggered analysis is preferred.",
       "lo": [
         "LO4"
       ],
       "day": "day1",
-      "session": 3,
+      "session": 1,
+      "slide": "diluted-vs-triggered",
       "level": "apply",
-      "pool": "checkpoint",
-      "weight": 1
-    },
-    {
-      "id": "harm-guardrail-interval",
-      "type": "single",
-      "prompt": "A harm guardrail says complaints per 1,000 orders must not rise by more than 1.0. The estimate is +0.3 with a 95% interval from -0.5 to +1.4. Does the guardrail hold?",
-      "options": [
-        "No, because the upper bound exceeds 1.0",
-        "No, because any rise in complaints fails a harm guardrail",
-        "Yes, because the estimate is below 1.0",
-        "Yes, because the difference is not statistically significant"
-      ],
-      "correct": [
-        0
-      ],
-      "explanation": "A harm guardrail holds only when the interval rules out a rise beyond the margin; an upper bound of 1.4 does not.",
-      "misconceptions": [
-        "",
-        "Ignores the margin the guardrail states",
-        "Reads the point estimate where a non-inferiority guardrail needs the interval",
-        "Treats \"no evidence of harm\" as evidence of no harm"
-      ],
-      "lo": [
-        "LO4"
-      ],
-      "day": "day1",
-      "session": 3,
-      "level": "understand",
-      "pool": "checkpoint",
-      "weight": 1
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
     },
     {
       "id": "purpose-limitation-field",
       "type": "single",
-      "prompt": "A test analysis needs the number of complaints per order. The data team offers the complaint category and the full complaint text, both collected for customer support and product improvement. Which should the analysis use?",
+      "prompt": "The marketplace plans a test of AI-ranked search with a guardrail on complaints per 1,000 orders. The data protection officer lists what the support system holds. All of it was collected for customer support and product improvement, which the privacy notice names as purposes.\nComplaint category: one of 12 fixed codes, such as late delivery.\nComplaint text: free text typed by the customer; it often holds names and phone numbers.\nAllergy profile: allergies the customer entered in the app.\nWhich support fields should the analysis read to compute the guardrail?",
       "options": [
-        "Neither, because complaints are personal data",
-        "Both, because more detail gives a better metric",
-        "The text only, because categories can be wrong",
-        "The category only"
+        "The category and the complaint text, because the text gives more detail for the metric",
+        "No support field, because complaint records hold personal data and no test may use them",
+        "The category and the allergy profile, because allergen harm is the main risk of the feature",
+        "The complaint category only, because a count by category is all the guardrail needs"
       ],
       "correct": [
         3
       ],
-      "explanation": "The category carries what the metric needs; reading the free text would exceed the minimum necessary for the purpose.",
       "misconceptions": [
-        "Thinks personal data can never be used, when the law allows use for the purpose collected and within the minimum necessary",
-        "Ignores that the content must be limited to what the purpose needs",
-        "Picks the more identifying field for a count the category already gives",
+        "Reads more personal data than the purpose needs; the count does not use the text, which holds names and phone numbers",
+        "Forgets that product improvement is a stated purpose, so complaint counts may be used within it",
+        "Adds health data, a sensitive category, that the complaint guardrail does not need",
         ""
       ],
+      "explanation": "The Personal Data Protection Law limits processing to the stated purposes and to the minimum the purpose needs. The guardrail counts complaints per 1,000 orders, so the 12 category codes are enough. The free text adds names and phone numbers and nothing the count uses. Refusing every field ignores that product improvement is a stated purpose. The allergy profile is health data, which the complaint count does not need.",
       "lo": [
         "LO4"
       ],
       "day": "day1",
       "session": 3,
+      "slide": "purpose-limitation",
       "level": "apply",
-      "pool": "checkpoint",
-      "weight": 1
-    },
-    {
-      "id": "power-simulation-why",
-      "type": "single",
-      "prompt": "Why size a test by simulation on historical data when a formula exists?",
-      "options": [
-        "The formula is only valid for proportions",
-        "Simulation uses the metric's real distribution and the exact analysis that will be run",
-        "Simulation always gives a smaller sample size",
-        "The formula needs the effect size, which simulation does not"
-      ],
-      "correct": [
-        1
-      ],
-      "explanation": "Simulation keeps the real tail and any analysis choice (triggering, capping, sequential looks) that a closed formula may not describe.",
-      "misconceptions": [
-        "Thinks the two-sample formula does not cover means",
-        "",
-        "Expects simulation to be more optimistic, when it can go either way",
-        "Overlooks that a simulation also needs the effect it injects"
-      ],
-      "lo": [
-        "LO4"
-      ],
-      "day": "day1",
-      "session": 4,
-      "level": "understand",
-      "pool": "checkpoint",
-      "weight": 1
-    },
-    {
-      "id": "cap-pooled",
-      "type": "single",
-      "prompt": "An analyst caps basket value for a promotion test at each arm's own 99th percentile. The treatment arm has more large baskets. What is the problem?",
-      "options": [
-        "The cap now depends on the treatment, so it can create or hide a difference",
-        "A 99th percentile cap is too loose to matter",
-        "None: each arm is treated by the same rule",
-        "The treatment arm is capped lower in relative terms than control"
-      ],
-      "correct": [
-        0
-      ],
-      "explanation": "A cap must be one value for both arms, fixed from pooled or historical data; per-arm caps make the metric depend on the treatment.",
-      "misconceptions": [
-        "",
-        "Ignores that the issue is where the cap comes from, not how tight it is",
-        "Thinks \"the same percentile\" means the same rule, when the cap values then differ by arm",
-        "Gets the direction of the distortion wrong"
-      ],
-      "lo": [
-        "LO1"
-      ],
-      "day": "day2",
-      "session": 1,
-      "level": "apply",
-      "pool": "checkpoint",
-      "weight": 1
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
     },
     {
       "id": "cap-tradeoff",
       "type": "single",
-      "prompt": "Capping order value at a lower percentile always reduces the standard error of revenue per customer. Why not cap at the median?",
+      "prompt": "An analyst compares caps for revenue per customer in a 28-day test. A simulation on synthetic data knows the true uncapped effect: SAR 18.0 per customer. Each cap changes the effect being estimated and its standard error.\nNo cap: true effect SAR 18.0; standard error 5.2.\nCap at the 99th percentile: true effect SAR 16.7; standard error 4.0.\nCap at the 90th percentile: true effect SAR 13.9; standard error 3.4.\nCap at the median: true effect SAR 6.1; standard error 2.1.\nA colleague proposes the median cap because its standard error is the smallest. The decision is about revenue. Why should the pre-registration not name the median cap?",
       "options": [
-        "A median cap would make the sample ratio check fail",
-        "Regulators forbid capping below the 90th percentile",
-        "The standard error would rise again below some cap",
-        "The estimand moves away from revenue and the bias grows until it dominates the error"
+        "Its standard error is understated, because a cap computed on pooled data makes customers dependent",
+        "It changes the values of half of the customers, so the sample ratio check would fail",
+        "Its estimand drifts so far from revenue that a bias of -11.9 gives a total error near 12.1",
+        "It removes the whole effect of the change, because the change acts only on customers above the median"
       ],
       "correct": [
-        3
+        2
       ],
-      "explanation": "Each tighter cap removes noise but shifts what is estimated; past some point the bias costs more than the noise saved.",
       "misconceptions": [
-        "Confuses a metric transformation with assignment",
-        "Invents a rule; the limit is statistical, not regulatory",
-        "Thinks the variance curve turns back up, when it keeps falling",
-        ""
+        "Overstates a tiny effect; one cap estimated from pooled data barely changes the usual standard error",
+        "Confuses capping values with losing customers; the sample ratio check counts customers, not values",
+        "",
+        "Misreads the table: the median cap still measures SAR 6.1 of effect, not zero"
       ],
+      "explanation": "Total error is the root mean square error: the square root of bias squared plus standard error squared, with bias = true capped effect - 18.0. No cap: 5.2. 99th: bias -1.3, total about 4.2. 90th: bias -4.1, total about 5.3. Median: bias -11.9, total about 12.1, the largest. A tighter cap always removes noise, but it moves the estimand away from revenue until the bias dominates. Capping changes values, not the number of customers, so the sample ratio check is unaffected, and the median cap still measures SAR 6.1.",
       "lo": [
         "LO1"
       ],
       "day": "day2",
       "session": 1,
-      "level": "understand",
-      "pool": "checkpoint",
-      "weight": 1
+      "slide": "cap-tradeoff",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
     },
     {
       "id": "cuped-gain",
       "type": "single",
-      "prompt": "The correlation between a metric in the pre-period and in the test period is 0.6. Regression adjustment on the pre-period gives roughly what effective sample-size gain?",
+      "prompt": "An analyst plans regression adjustment (CUPED) for orders per customer in a 28-day test. Without adjustment the test needs 60,000 customers per arm. Two pre-period windows are available.\n14 days before the test: correlation with test-period orders 0.60.\n28 days before the test: correlation with test-period orders 0.80.\nBoth windows end before assignment. Which window should the plan use, and about how many customers per arm does it need for the same precision?",
       "options": [
-        "1.6 times",
-        "2.5 times",
-        "1.56 times",
-        "No gain, because the pre-period has no treatment effect"
-      ],
-      "correct": [
-        2
-      ],
-      "explanation": "The variance falls by a factor 1 - 0.36 = 0.64, so the gain is 1 / 0.64, about 1.56 times the customers.",
-      "misconceptions": [
-        "Adds the correlation to one instead of using its square",
-        "Uses one over (1 - rho) instead of one over (1 - rho squared)",
-        "",
-        "Confuses carrying no effect with carrying no information about the noise"
-      ],
-      "lo": [
-        "LO1"
-      ],
-      "day": "day2",
-      "session": 2,
-      "level": "apply",
-      "pool": "checkpoint",
-      "weight": 1
-    },
-    {
-      "id": "cuped-covariate",
-      "type": "single",
-      "prompt": "Which covariate can safely be used for regression adjustment in a test of a new checkout page?",
-      "options": [
-        "Number of checkout page views during the test",
-        "Orders in the 28 days before assignment",
-        "Whether the customer saw the new page",
-        "Orders in the test period"
+        "The 28-day window, about 12,000 per arm, since the sample shrinks by a factor of 1 - 0.80",
+        "The 28-day window, about 21,600 per arm, since the sample shrinks by a factor of 1 - 0.80²",
+        "The 14-day window, about 38,400 per arm, since the most recent days predict the test best",
+        "Either window, about 60,000 per arm, since adjustment narrows intervals but cannot save customers"
       ],
       "correct": [
         1
       ],
-      "explanation": "A covariate measured before assignment cannot be affected by the treatment, so it removes noise without removing effect.",
       "misconceptions": [
-        "Uses a variable the treatment can change, which absorbs part of the effect",
+        "Uses 1 - rho instead of 1 - rho squared",
         "",
-        "Conditions on exposure, which differs by arm by design",
-        "Adjusts the outcome for itself and removes the effect"
+        "Prefers recent data although its correlation is lower, so it removes less noise",
+        "Misses that a narrower interval at the same size is the same as a smaller size for the same interval"
       ],
+      "explanation": "Regression adjustment multiplies the variance by 1 - rho², and the sample size for a given precision follows the variance. 28 days: 1 - 0.80² = 1 - 0.64 = 0.36, so 60,000 x 0.36 = 21,600 per arm: an effective gain of 1 / 0.36, about 2.8 times. 14 days: 1 - 0.60² = 0.64, so 38,400 per arm, which is worse. 1 - 0.80 = 0.20 would give 12,000, which is too optimistic. A narrower interval at the same size is the same as a smaller size for the same interval.",
       "lo": [
         "LO1"
       ],
       "day": "day2",
       "session": 2,
+      "slide": "effective-n",
       "level": "apply",
-      "pool": "checkpoint",
-      "weight": 1
-    },
-    {
-      "id": "cuped-theta-pooled",
-      "type": "single",
-      "prompt": "Why is the CUPED coefficient theta estimated on both arms pooled rather than separately in each arm?",
-      "options": [
-        "Separate slopes can absorb part of the treatment effect into the adjustment",
-        "Pooling makes the pre-period means equal",
-        "The control arm's slope would always be zero",
-        "It is faster to compute once"
-      ],
-      "correct": [
-        0
-      ],
-      "explanation": "With one pooled theta the adjustment depends only on habits; arm-specific slopes let the adjustment differ by arm and bias the difference.",
-      "misconceptions": [
-        "",
-        "Randomisation, not pooling, makes the pre-period means equal in expectation",
-        "Misunderstands the slope as an effect of the treatment",
-        "Gives a convenience reason for a validity question"
-      ],
-      "lo": [
-        "LO1"
-      ],
-      "day": "day2",
-      "session": 2,
-      "level": "understand",
-      "pool": "checkpoint",
-      "weight": 1
-    },
-    {
-      "id": "ratio-unit",
-      "type": "single",
-      "prompt": "A test randomises customers and reports revenue per order. The analyst computes the standard error as the standard deviation of order values over the square root of the number of orders. What happens?",
-      "options": [
-        "The estimate is biased but the interval is right",
-        "The interval is about right, because orders are many",
-        "The interval is too wide",
-        "The interval is too narrow, because one customer's orders are correlated"
-      ],
-      "correct": [
-        3
-      ],
-      "explanation": "Orders of one customer move together; treating them as independent understates the variance. The delta method over customers fixes it.",
-      "misconceptions": [
-        "Locates the error in the point estimate instead of its variance",
-        "Thinks a large count makes rows independent",
-        "Gets the direction wrong: ignoring positive within-customer correlation makes intervals too narrow",
-        ""
-      ],
-      "lo": [
-        "LO2"
-      ],
-      "day": "day2",
-      "session": 3,
-      "level": "apply",
-      "pool": "checkpoint",
-      "weight": 1
-    },
-    {
-      "id": "ratio-bootstrap-unit",
-      "type": "single",
-      "prompt": "To check a delta-method interval for orders per session in a customer-randomised test, what should a bootstrap resample?",
-      "options": [
-        "Days, because traffic varies by day",
-        "Orders, because they are the numerator",
-        "Customers, each with all their sessions and orders",
-        "Sessions, because the metric is per session"
-      ],
-      "correct": [
-        2
-      ],
-      "explanation": "The bootstrap must copy how the data was produced: customers were drawn and randomised, so customers are resampled.",
-      "misconceptions": [
-        "Picks a unit that was neither sampled nor randomised",
-        "Breaks the link between numerator and denominator",
-        "",
-        "Resamples the unit of analysis, reproducing the naive error"
-      ],
-      "lo": [
-        "LO2"
-      ],
-      "day": "day2",
-      "session": 3,
-      "level": "apply",
-      "pool": "checkpoint",
-      "weight": 1
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
     },
     {
       "id": "ratio-naive-when-right",
       "type": "single",
       "prompt": "In which design is a session-level binomial interval for orders per session correct?",
       "options": [
-        "When every customer has at least ten sessions",
+        "When every customer has at least ten sessions, so that each customer's rate is stable",
         "When each session is randomised on its own and sessions are independent",
-        "When the test is large",
-        "Never: ratio metrics always need a bootstrap"
+        "When the test is large enough for the central limit theorem to apply",
+        "Never, because a ratio metric always needs a bootstrap over customers"
       ],
       "correct": [
         1
       ],
-      "explanation": "The binomial interval assumes independent trials; that holds when sessions are the randomised, independent unit.",
       "misconceptions": [
-        "Thinks more sessions per customer make them independent",
+        "Thinks many sessions per customer make them independent; they make the clustering stronger",
         "",
-        "Confuses sample size with the independence assumption",
-        "Overlooks that the naive interval is right when the unit of analysis is the randomisation unit"
+        "Confuses a large sample with independent observations; size does not remove clustering",
+        "Forgets that when the session is the randomised unit, the session-level interval is right"
       ],
+      "explanation": "The binomial interval treats each session as an independent trial. That holds when the session is the unit that was randomised and sessions do not depend on each other. Ten sessions per customer, or a large test, leave the sessions of one customer alike. A bootstrap is one check, not a requirement.",
       "lo": [
         "LO2"
       ],
       "day": "day2",
       "session": 3,
       "level": "understand",
-      "pool": "checkpoint",
-      "weight": 1
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
     },
     {
       "id": "strata-when",
       "type": "single",
-      "prompt": "Post-stratifying a 90,000-customer test by city barely changes its standard error. What is the most likely reason?",
+      "prompt": "A 90,000-customer test of a new checkout page was randomised simply, without strata. The analyst post-stratifies the difference in orders per customer in two ways.\nSimple difference: +0.21; standard error 0.046.\nPost-stratified by 6 cities: +0.22; standard error 0.046.\nPost-stratified by 10 groups of pre-period orders: +0.20; standard error 0.027.\nShare of the variance of orders explained: cities 1%; pre-period groups 66%.\nWhat best explains why the city strata change nothing?",
       "options": [
-        "The cities explain little of the variance of the metric",
-        "Post-stratification only works with stratified assignment",
-        "The weights should be the treatment arm's city shares",
-        "The test is too small for strata to help"
+        "The cities explain about 1% of the variance, so removing their part leaves the error unchanged",
+        "Post-stratification needs stratified assignment, so a simply randomised test cannot benefit from it",
+        "The city weights should be each city's share of the treatment arm, not of all customers",
+        "The test is too large: strata reduce the error only in tests of a few thousand customers"
       ],
       "correct": [
         0
       ],
-      "explanation": "Strata remove only the variance between strata; when cities explain about 1% of it, little is gained.",
       "misconceptions": [
         "",
-        "Thinks post-stratification needs design-stage strata",
-        "Changes the estimand without touching the variance",
-        "Has the size effect backwards: imbalance, and so the gain, is larger in small tests"
+        "Thinks post-stratification needs stratified assignment; the pre-period groups helped the same test",
+        "Weights by one arm's mix, which changes the population the estimate describes",
+        "Blames the size; the pre-period groups cut the error in the same large test"
       ],
+      "explanation": "Strata remove the part of the variance they explain, so the standard error shrinks by about √(1 - share explained). Cities: √(1 - 0.01) = 0.995, so 0.046 stays 0.046. Pre-period groups: √(1 - 0.66) = 0.58, so 0.046 becomes about 0.027. The same test gained from the pre-period strata, so neither the lack of stratified assignment nor the test's size is the reason. Weights come from each stratum's share of all customers.",
       "lo": [
         "LO1"
       ],
       "day": "day2",
       "session": 4,
-      "level": "understand",
-      "pool": "checkpoint",
-      "weight": 1
-    },
-    {
-      "id": "strata-weights",
-      "type": "single",
-      "prompt": "In a post-stratified estimate, each city's difference in means is weighted by what?",
-      "options": [
-        "The city's share of the treatment arm",
-        "The inverse of the city's variance, to favour precise cities",
-        "Equal weights, one per city",
-        "The city's share of all customers in the test"
-      ],
-      "correct": [
-        3
-      ],
-      "explanation": "Weighting by each city's share of all customers keeps the estimand the average effect over the test population.",
-      "misconceptions": [
-        "Uses one arm's mix, which chance imbalance can distort",
-        "Describes a precision-weighted estimate, which targets a different average",
-        "Gives a small city the same say as a large one, changing the estimand",
-        ""
-      ],
-      "lo": [
-        "LO1"
-      ],
-      "day": "day2",
-      "session": 4,
-      "level": "apply",
-      "pool": "checkpoint",
-      "weight": 1
+      "slide": "strata-result",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
     },
     {
       "id": "peeking-rate",
       "type": "single",
-      "prompt": "A team checks a test with no true effect every day for four weeks and stops the first time p < 0.05. Roughly what false-win rate should they expect?",
+      "prompt": "A team checks a test with no true effect every day for 28 days and stops the first time p falls below 0.05. Each day adds 3,000 new customers per arm, so the daily z values share most of their data. One member says the false-win rate stays at 5%; another says it is 1 - 0.95²⁸ = 76%. Roughly what false-win rate should the team expect?",
       "options": [
-        "Under 5%, because later looks have more data",
-        "5%, because each look uses alpha = 0.05",
-        "Between 20% and 30%",
-        "76%, which is 1 - 0.95 to the power 28"
+        "Under 5%, because the later looks have more data and so make fewer false wins",
+        "About 5%, because each look on its own is a test at alpha = 0.05",
+        "Between 20% and 35%: many looks add chances, but correlated looks add far fewer than 28",
+        "About 76%, because 28 looks give 28 independent chances: 1 - 0.95²⁸"
       ],
       "correct": [
         2
       ],
-      "explanation": "Daily looks at accumulating data are correlated, so the rate is far below the independent-tests figure but far above 5%; the course simulator gives 28%.",
       "misconceptions": [
-        "Thinks more data per look lowers the chance of crossing at some look",
-        "Treats each look as if it were the only one",
+        "Thinks more data per look cancels the extra chances of many looks",
+        "Treats each look alone and ignores that any of 28 can end the test",
         "",
-        "Treats correlated daily looks as independent tests"
+        "Treats the 28 looks as independent, though each day's z reuses the data of the days before"
       ],
+      "explanation": "Each look is another chance for noise to cross 1.96, so the rate rises above 5%. The looks are correlated, because day 20's data contain days 1 to 19, so the rate is far below the 76% of 28 independent tests. The course's simulator, 4,000 tests with no effect and 28 daily looks, gives 28.1%.",
       "lo": [
         "LO3"
       ],
       "day": "day3",
       "session": 1,
+      "slide": "peeking-cost",
       "level": "understand",
-      "pool": "checkpoint",
-      "weight": 1
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
     },
     {
       "id": "obf-shape",
       "type": "single",
-      "prompt": "Why does an O'Brien-Fleming boundary start very high and end near 2?",
+      "prompt": "In a 28-day plan with an O'Brien-Fleming spending function, the boundary for |z| is 3.80 on day 7 and 2.14 on day 28. Why does it start so high and end near 2?",
       "options": [
-        "Because early data is more likely to contain errors",
-        "Because it spends almost no alpha early and nearly all of it at the planned end",
-        "Because the effect grows over time",
-        "Because the variance grows with each look"
+        "Because early data are more likely to hold logging errors that need time to fix",
+        "Because it spends almost no alpha early and nearly all at the planned end",
+        "Because the true effect grows over time, so later looks need a lower bar",
+        "Because the variance of the estimate grows with each look as more data arrive"
       ],
       "correct": [
         1
       ],
-      "explanation": "The spending function allots tiny alpha to early looks, so early boundaries are strict and the last look keeps close to the full 5%.",
       "misconceptions": [
-        "Confuses data quality with the statistical design",
+        "Gives a data-quality reason; the boundary comes from how the 5% is spent",
         "",
-        "Thinks the boundary tracks the effect rather than the error rate",
-        "Gets the direction wrong: the standard error shrinks as data accrues"
+        "Thinks the boundary depends on the effect; it is set under no effect",
+        "Has the variance backwards: it shrinks as data arrive"
       ],
+      "explanation": "The O'Brien-Fleming function spends 0.0001 of alpha by day 7 of 28 and nearly all of the 5% at the end, so an early stop needs very strong evidence. The last boundary, 2.14, is a little above 1.96 because a little alpha was spent earlier.",
       "lo": [
         "LO3"
       ],
       "day": "day3",
       "session": 1,
+      "slide": "alpha-spending",
       "level": "understand",
-      "pool": "checkpoint",
-      "weight": 1
-    },
-    {
-      "id": "gst-acting",
-      "type": "single",
-      "prompt": "A test with a group sequential plan shows z = 2.3 on day 6; the day-6 boundary is 3.6. The product owner asks to launch now. What is the right answer?",
-      "options": [
-        "Keep running: the evidence has not crossed the planned boundary",
-        "Stop for futility: the effect is too small",
-        "Restart the test with a lower boundary",
-        "Launch: 2.3 is above 1.96"
-      ],
-      "correct": [
-        0
-      ],
-      "explanation": "Acting below the planned boundary would bring back the false-win inflation the plan prevents.",
-      "misconceptions": [
-        "",
-        "Confuses not crossing the efficacy boundary with evidence of no effect",
-        "Changes the plan after seeing data",
-        "Applies the fixed-horizon threshold to a sequential plan"
-      ],
-      "lo": [
-        "LO3"
-      ],
-      "day": "day3",
-      "session": 1,
-      "level": "apply",
-      "pool": "checkpoint",
-      "weight": 1
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
     },
     {
       "id": "msprt-guarantee",
       "type": "single",
-      "prompt": "What property lets an mSPRT keep its false-positive rate at or below alpha however often it is checked?",
+      "prompt": "What property lets a mixture sequential probability ratio test (mSPRT) keep its false-positive rate at or below alpha however often it is checked?",
       "options": [
-        "It only allows looks once a day",
-        "It uses a smaller alpha than a fixed test",
-        "Its threshold rises with every look",
-        "Under no effect its likelihood ratio is a martingale with mean 1, so it rarely reaches 1 / alpha"
+        "It allows only one look a day, so the number of looks over a test always stays small",
+        "It tests each look at a smaller alpha, like Bonferroni over the looks",
+        "Its threshold rises with every look, so later crossings need more evidence",
+        "Under no effect its likelihood ratio stays at mean 1, so it rarely reaches 1 / alpha"
       ],
       "correct": [
         3
       ],
-      "explanation": "By Ville's inequality, the chance that a mean-one nonnegative martingale ever reaches 1 / alpha is at most alpha.",
       "misconceptions": [
-        "Thinks the guarantee depends on a fixed look schedule",
-        "Confuses the mechanism with a stricter threshold",
-        "Describes a correction schedule the mSPRT does not need",
+        "Thinks the guarantee depends on how often people look; it holds for any number of looks",
+        "Confuses the mixture likelihood ratio with splitting alpha across looks",
+        "Describes a group sequential boundary; the mSPRT threshold, 1 / alpha, stays fixed",
         ""
       ],
+      "explanation": "Under no effect the mixture likelihood ratio is a martingale with mean 1: it does not drift up on average. By Ville's inequality the chance that it ever reaches 1 / alpha (20 for alpha = 0.05) is at most alpha, however many looks there are.",
       "lo": [
         "LO3"
       ],
       "day": "day3",
       "session": 2,
+      "slide": "always-valid-idea",
       "level": "understand",
-      "pool": "checkpoint",
-      "weight": 1
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
     },
     {
       "id": "gst-vs-avi",
       "type": "single",
-      "prompt": "A test has a fixed 28-day maximum, daily batches of data and a team that will act only at planned looks. Which sequential design gives the most power while controlling false wins?",
+      "prompt": "The search team plans a 28-day test with data every day. It wants to stop early when the effect is real, and it agrees to act only at the looks written in the plan. The course's simulator gives these results for a true lift of 1.6%.\nFixed test, one look on day 28: false wins 5.3%; power 0.78; mean stop day 28.\nGroup sequential, O'Brien-Fleming: false wins 5.2%; power 0.76; mean stop day 21.\nAlways-valid mSPRT: false wins 1.4%; power 0.46; mean stop day 23.\nDaily look at p below 0.05: false wins 28%.\nWhich design should the plan name?",
       "options": [
-        "Daily checks at alpha = 0.05 with a two-day confirmation rule",
-        "An always-valid test, because it is valid at any time",
-        "A group sequential design with alpha spending",
-        "A fixed test with a Bonferroni correction for 28 looks"
+        "The fixed test, because its power of 0.78 is the highest of the designs that are valid",
+        "The always-valid test, because its false-win rate of 1.4% is the lowest of the four",
+        "The daily look, because it finds real effects soonest and the team acts on every look",
+        "The group sequential plan, because it keeps 5% false wins and stops a week early on average"
       ],
       "correct": [
-        2
+        3
       ],
-      "explanation": "When the maximum and the looks are known in advance, a group sequential design spends alpha for exactly that plan and has the most power.",
       "misconceptions": [
-        "Invents an informal rule with an unknown error rate",
-        "Pays for flexibility that is not needed here",
-        "",
-        "Overcorrects by ignoring the correlation between looks"
+        "Ignores the wish to stop early; the fixed test never stops before day 28",
+        "Pays for a guarantee the team does not need; it gives up 30 points of power for looks outside the plan",
+        "Ignores the false-win rate; stopping at the first p below 0.05 gives 28% false wins",
+        ""
       ],
+      "explanation": "The team can fix its looks and its maximum in advance and wants to stop early. The group sequential plan keeps false wins at 5.2%, within simulation error of 5%, loses 2 points of power against the fixed test (0.76 against 0.78) and stops 7 days earlier on average. The always-valid test stays valid for looks the team has promised not to make, at a cost of 0.76 - 0.46 = 0.30 in power. The daily look is not valid.",
       "lo": [
         "LO3"
       ],
       "day": "day3",
       "session": 2,
-      "level": "apply",
-      "pool": "checkpoint",
-      "weight": 1
+      "slide": "choose-family",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
     },
     {
       "id": "msprt-tau",
       "type": "single",
-      "prompt": "In an mSPRT, what does a much larger mixture width tau do?",
+      "prompt": "An always-valid test (mSPRT, the mixture sequential probability ratio test) has a width, tau, that tunes it to an effect size. On a 28-day simulator with a true effect of 0.08 orders per customer, three widths give these results over 4,000 simulated tests each.\ntau = 0.04: false wins 0.4%; power 0.33; mean stop day 25.5.\ntau = 0.08: false wins 1.4%; power 0.46; mean stop day 23.1.\ntau = 0.32: false wins 1.8%; power 0.38; mean stop day 23.3.\nWhat best explains the pattern?",
       "options": [
-        "It raises the false-positive rate above alpha",
-        "It tunes the test to larger effects: quicker on big ones, weaker on small ones",
-        "It makes the test equivalent to a fixed test",
-        "It has no effect once the sample is large"
+        "A larger tau always raises power, so the drop at 0.32 is only noise from the simulation",
+        "A larger tau raises the false-win rate above 5%, which is the price paid for its power",
+        "Power is highest when tau is near the true effect; other widths tune the test to other effects",
+        "The width changes only the stopping day; power and false wins depend on the sample size alone"
       ],
       "correct": [
-        1
+        2
       ],
-      "explanation": "tau sets which effects the mixture weights most; the error guarantee holds for any tau.",
       "misconceptions": [
-        "Thinks tau trades away validity; it only trades power between effect sizes",
+        "Reads a drop of 8 points as noise; with 4,000 tests the standard error of a power is under 1 point",
+        "Misreads the table: every false-win rate is below 2%, far under 5%",
         "",
-        "Confuses tuning with the design family",
-        "Overlooks that tau shapes the statistic at every sample size"
+        "Ignores the table: power changes from 0.33 to 0.46 with the width alone"
       ],
+      "explanation": "tau says which effects the test expects. At 0.08, the true effect, power is 0.46. A narrow width (0.04) tunes the test to small effects and stops late; a wide one (0.32) tunes it to large effects, so it loses power on 0.08. The standard error of a power near 0.4 over 4,000 tests is √(0.4 x 0.6 / 4,000) = 0.008, so the 0.08 drop is real. Every false-win rate stays under 2%.",
       "lo": [
         "LO3"
       ],
       "day": "day3",
       "session": 2,
-      "level": "understand",
-      "pool": "checkpoint",
-      "weight": 1
+      "slide": "msprt-result",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
     },
     {
       "id": "sutva-break",
       "type": "single",
-      "prompt": "A food-delivery test gives treated customers priority for the next free courier, randomised by customer. The treated arm shows 10 minutes faster delivery. What is the best reading?",
+      "prompt": "The head of courier operations tested a rule that gives some customers' orders priority for the next free courier. Customers were randomised 50/50 in three cities for 14 days. Treated orders arrived 9.8 minutes sooner than control orders. At peak hours couriers were busy 92% of the time. The rule adds no couriers and does not batch orders. The head wants to give the rule to every customer. What is the best reading of the 9.8 minutes?",
       "options": [
-        "The difference mostly measures waiting moved from control to treated orders",
-        "The test is invalid because of a sample ratio mismatch",
-        "The rule saves about 10 minutes and should launch",
-        "The rule saves about 5 minutes, half of the difference"
+        "Mostly waiting moved from control orders to treated orders; for everyone the gain is near zero",
+        "A real gain of 9.8 minutes per order, because the customers were randomised 50/50",
+        "A real gain of about 4.9 minutes per order, half the difference, once control harm is removed",
+        "A gain hidden by a sample ratio mismatch, because busy couriers make some orders drop out"
       ],
       "correct": [
         0
       ],
-      "explanation": "Shared couriers break no-interference: the difference counts the transfer of waiting twice, and says little about the effect of running the rule for everyone.",
       "misconceptions": [
         "",
-        "Names a different fault; nothing here suggests the split broke",
-        "Ignores that control customers lost the minutes the treated gained",
-        "Guesses a fixed share instead of measuring the global effect"
+        "Trusts randomisation when units share couriers; it is unbiased only when no unit affects another",
+        "Halves the difference by feel; with no new couriers and no batching, the rule for everyone gains about nothing",
+        "Names a fault the stem gives no sign of; the problem is interference, not lost users"
       ],
+      "explanation": "Priority reorders one queue of busy couriers. A treated order moves ahead only by putting a control order behind, so the treated arm's gain is largely the control arm's loss and the difference counts the transfer twice. With no extra couriers and no batching, giving everyone priority changes nothing: the global effect is near zero. Randomisation protects against bias only when one customer's treatment does not change another's outcome.",
       "lo": [
         "LO5"
       ],
       "day": "day3",
       "session": 3,
-      "level": "apply",
-      "pool": "checkpoint",
-      "weight": 1
-    },
-    {
-      "id": "interference-resources",
-      "type": "single",
-      "prompt": "Which test is most exposed to interference between customers?",
-      "options": [
-        "A larger font on the menu page",
-        "A new order-tracking animation",
-        "A new icon for the favourites list",
-        "A courier bonus that changes which orders couriers accept"
-      ],
-      "correct": [
-        3
-      ],
-      "explanation": "Couriers serve both arms; changing their behaviour for treated orders changes service for control orders.",
-      "misconceptions": [
-        "A personal display change affects nobody else",
-        "Changes what one customer sees, not a shared resource",
-        "A purely visual change affects only the viewer",
-        ""
-      ],
-      "lo": [
-        "LO5"
-      ],
-      "day": "day3",
-      "session": 3,
-      "level": "understand",
-      "pool": "checkpoint",
-      "weight": 1
-    },
-    {
-      "id": "switchback-unit",
-      "type": "single",
-      "prompt": "A switchback randomised 1,200 city-hour blocks. How should the standard error of the effect be computed?",
-      "options": [
-        "It cannot be computed; switchbacks need a Bayesian analysis",
-        "Over the orders in all blocks, as independent rows",
-        "Over the blocks, the unit that was randomised",
-        "Over the six cities only"
-      ],
-      "correct": [
-        2
-      ],
-      "explanation": "The unit of analysis matches the unit of randomisation: the block.",
-      "misconceptions": [
-        "Thinks the design rules out a frequentist interval",
-        "Treats orders as the randomised unit, which understates the variance",
-        "",
-        "Uses a coarser unit than the one randomised and wastes the design"
-      ],
-      "lo": [
-        "LO5"
-      ],
-      "day": "day3",
-      "session": 4,
-      "level": "apply",
-      "pool": "checkpoint",
-      "weight": 1
-    },
-    {
-      "id": "switchback-cost",
-      "type": "single",
-      "prompt": "What does a city-by-hour switchback give up in exchange for removing interference between customers?",
-      "options": [
-        "Nothing: it is better in every way",
-        "Power, because there are far fewer randomised units and they vary a lot",
-        "Validity, because cities differ",
-        "The ability to measure delivery time"
-      ],
-      "correct": [
-        1
-      ],
-      "explanation": "A switchback has hundreds or thousands of blocks in place of hundreds of thousands of customers, so it needs more time for the same power.",
-      "misconceptions": [
-        "Overlooks the loss of power from far fewer, noisier units",
-        "",
-        "Fixed effects and randomisation within city handle city differences",
-        "Confuses the design with what can be measured"
-      ],
-      "lo": [
-        "LO5"
-      ],
-      "day": "day3",
-      "session": 4,
-      "level": "understand",
-      "pool": "checkpoint",
-      "weight": 1
+      "slide": "shared-couriers",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
     },
     {
       "id": "carryover-check",
       "type": "single",
-      "prompt": "How can an analyst check whether carryover between hours biases a switchback before running it?",
+      "prompt": "The analyst designs a city-by-hour switchback for a new dispatch rule. Couriers who are busy when the rule switches keep their orders for about 15 minutes into the next hour. Before the test starts, the head of courier operations asks whether this spill will bias the estimate. The marketplace simulator can run the design with the spill on or off, and one run takes 2 seconds. What should the analyst do first?",
       "options": [
-        "Simulate the design with and without carryover and compare the estimates",
-        "Use one-hour blocks, which have no carryover",
-        "Weight blocks by orders",
-        "Run an A/A switchback in production for a month"
+        "Use one-hour blocks as planned, because 15 minutes is too short to move an hourly estimate",
+        "Weight each block by its orders, because weighting removes the spill from one hour into the next",
+        "Run an A/A switchback in production for a month, then decide the block length from its result",
+        "Simulate the switchback 200 times with the spill on and off, and compare the mean estimates"
       ],
       "correct": [
-        0
+        3
       ],
-      "explanation": "Simulating the design with the nuisance switched on and off measures its bias directly.",
       "misconceptions": [
-        "",
-        "Gets it backwards: short blocks are where carryover matters most",
-        "Confuses the weighting question with the carryover question",
-        "Uses an expensive check that cannot see carryover of a real effect"
+        "Assumes the answer; a quarter of each hour under the previous rule can pull the estimate toward zero",
+        "Confuses weighting, which sets whose effect is averaged, with removing carryover",
+        "Spends a month on a test that cannot show the bias: with one rule in both arms nothing carries over",
+        ""
       ],
+      "explanation": "Simulate the design with and without the nuisance and compare: if the mean estimates match, the spill does not bias this design; if not, lengthen the blocks or drop the first minutes after each switch. 200 runs with the spill on and 200 off take about 400 x 2 = 800 seconds, under 15 minutes. Assuming is not checking, weighting does not touch carryover, and an A/A switchback has no rule change to carry over.",
       "lo": [
         "LO5"
       ],
       "day": "day3",
       "session": 4,
+      "slide": "carryover",
       "level": "apply",
-      "pool": "checkpoint",
-      "weight": 1
-    },
-    {
-      "id": "harm-upper-bound",
-      "type": "single",
-      "prompt": "An AI assistant test shows allergen complaints up by 0.1 per 1,000 orders, 95% interval -0.2 to +0.5. The pre-registered harm limit is +0.3 on the upper bound. What does the rule say?",
-      "options": [
-        "The harm guardrail holds, because the estimate is below the limit",
-        "The guardrail cannot be judged until the test ends",
-        "The harm guardrail holds, because the difference is not significant",
-        "The harm guardrail fails, because the upper bound is above the limit"
-      ],
-      "correct": [
-        3
-      ],
-      "explanation": "The test must show the harm is below the limit; an upper bound of +0.5 has not shown that.",
-      "misconceptions": [
-        "Judges harm on the estimate, which lets a noisy test pass",
-        "Thinks the rule needs more than the interval it was written for",
-        "Reads absence of evidence of harm as evidence of safety",
-        ""
-      ],
-      "lo": [
-        "LO4"
-      ],
-      "day": "day4",
-      "session": 1,
-      "level": "apply",
-      "pool": "checkpoint",
-      "weight": 1
-    },
-    {
-      "id": "ai-guardrails",
-      "type": "single",
-      "prompt": "Which pair of guardrails does an AI chat feature need that a new button usually does not?",
-      "options": [
-        "Revenue per order and basket size",
-        "Click-through rate and page views",
-        "Response time in the tail and cost per conversation",
-        "Sample ratio and trigger rate"
-      ],
-      "correct": [
-        2
-      ],
-      "explanation": "A model call is slow and paid for, so its tail latency and its cost each need a pre-registered limit.",
-      "misconceptions": [
-        "Names business metrics, not the costs a model adds",
-        "Names engagement metrics that apply to any feature",
-        "",
-        "Names trustworthiness checks every test needs"
-      ],
-      "lo": [
-        "LO4"
-      ],
-      "day": "day4",
-      "session": 1,
-      "level": "understand",
-      "pool": "checkpoint",
-      "weight": 1
-    },
-    {
-      "id": "novelty-report",
-      "type": "single",
-      "prompt": "A test's weekly lifts are 5.8%, 2.5%, 0.5% and -0.5%; the four-week average is +2.1%. What should the write-up report as the long-run effect?",
-      "options": [
-        "+5.8%, the first week, because that is when customers noticed",
-        "The weekly pattern, with the last weeks as the settled effect, which is not shown to be above zero",
-        "Nothing: novelty makes the test invalid",
-        "+2.1%, the four-week average, because it uses all the data"
-      ],
-      "correct": [
-        1
-      ],
-      "explanation": "When the lift fades, the last weeks estimate the settled effect; the average overstates it.",
-      "misconceptions": [
-        "Reports the novelty peak as the effect",
-        "",
-        "Thinks a fading effect breaks the test rather than changing what it shows",
-        "Averages a novelty spike into the long-run estimate"
-      ],
-      "lo": [
-        "LO4"
-      ],
-      "day": "day4",
-      "session": 1,
-      "level": "apply",
-      "pool": "checkpoint",
-      "weight": 1
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
     },
     {
       "id": "holdout-report",
       "type": "single",
-      "prompt": "The marketplace's loyalty team launched three features in a half-year, each after a 14-day test: +1.6%, +1.1% and +1.1% in orders per customer. A 10% holdout kept on the old app reads, launched over holdout: +0.9%, +0.9%, +1.1%, +0.4% (interval -0.5% to +1.2%), +1.0%, and +1.1% (interval 0.2% to 2.0%) in month six. What should the team report as the long-run effect of the three launches?",
+      "prompt": "The marketplace's loyalty team launched three features in a half-year, each after a 14-day test: +1.6%, +1.1% and +1.1% in orders per customer. A 10% holdout kept on the old app gives one reading a month, launched over holdout. Months 1 to 6: +0.9%, +0.9%, +1.1%, +0.4% (interval -0.5% to +1.2%), +1.0% and +1.1% (interval 0.2% to 2.0%). What should the team report as the long-run effect of the three launches?",
       "options": [
         "+3.8%, the sum of the three 14-day test wins, each of them significant",
         "No lasting effect: the month-four interval includes zero",
@@ -943,253 +417,85 @@
       "correct": [
         2
       ],
-      "explanation": "Short tests include novelty and do not add up; the holdout measures the combined, settled effect, and its later months agree with each other.",
       "misconceptions": [
         "Adds short-test wins as if each lasts and none overlaps",
         "Judges a steady series by its one noisy month",
         "",
         "Averages per-feature test lifts instead of measuring the combined launch"
       ],
+      "explanation": "Short tests include novelty and do not add up; the holdout measures the combined, settled effect, and its later months agree with each other.",
       "lo": [
         "LO4"
       ],
       "day": "day4",
       "session": 1,
+      "slide": "holdout-read",
       "level": "analyze",
-      "pool": "checkpoint",
-      "weight": 1
-    },
-    {
-      "id": "twenty-tests",
-      "type": "single",
-      "prompt": "A test is cut into 20 independent segments with no true effect in any. About how often does at least one segment show p below 0.05?",
-      "options": [
-        "About 64% of the time",
-        "Every time",
-        "About 25% of the time",
-        "5% of the time"
-      ],
-      "correct": [
-        0
-      ],
-      "explanation": "The chance of no false win is 0.95 to the power 20, about 0.36, so at least one appears about 64% of the time.",
-      "misconceptions": [
-        "",
-        "Confuses the expected one false win with a certain one",
-        "Guesses without the 1 - 0.95^20 calculation",
-        "Treats twenty tests as one"
-      ],
-      "lo": [
-        "LO6"
-      ],
-      "day": "day4",
-      "session": 2,
-      "level": "understand",
-      "pool": "checkpoint",
-      "weight": 1
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
     },
     {
       "id": "bh-vs-holm",
       "type": "single",
-      "prompt": "An analyst explores 20 segments to find leads for follow-up tests and can accept that a few of the leads are false. Which correction fits?",
+      "prompt": "After a flat test of menu photos, the analyst cuts the result into 20 cuisine segments to find leads for follow-up tests. The head of experimentation accepts that up to 1 lead in 10 may be false. Each lead costs a 14-day test, so the list should not hold chance results beyond that. The five smallest p-values are 0.0004, 0.003, 0.006, 0.018 and 0.04; the other 15 are above 0.3. Which correction fits, and how many leads does it give?",
       "options": [
-        "Holm, because it controls the false discovery rate",
-        "Bonferroni, because it is the strictest",
-        "None, because the segments are only exploratory",
-        "Benjamini-Hochberg, which controls the share of false leads among those reported"
-      ],
-      "correct": [
-        3
-      ],
-      "explanation": "The false discovery rate is the right target for a list of leads; the family-wise rate suits a single costly claim.",
-      "misconceptions": [
-        "Confuses the family-wise error rate with the false discovery rate",
-        "Picks the strictest control when a share of false leads is acceptable",
-        "Forgets that uncorrected exploration produces false leads at a known high rate",
-        ""
-      ],
-      "lo": [
-        "LO6"
-      ],
-      "day": "day4",
-      "session": 2,
-      "level": "apply",
-      "pool": "checkpoint",
-      "weight": 1
-    },
-    {
-      "id": "segment-survivor",
-      "type": "single",
-      "prompt": "A segment survives Benjamini-Hochberg in a test whose overall result was flat. What should happen next?",
-      "options": [
-        "Discard it, because segment analysis is never valid",
-        "Launch the change for that segment only",
-        "Run a new test pre-registered on that segment",
-        "Report the overall result as a win"
-      ],
-      "correct": [
-        2
-      ],
-      "explanation": "A corrected survivor is a lead worth confirming; a new pre-registered test confirms it.",
-      "misconceptions": [
-        "Treats a corrected finding as worthless instead of as a lead",
-        "Acts on a post-hoc finding without confirming it",
-        "",
-        "Lets a segment change the reading of the overall result"
-      ],
-      "lo": [
-        "LO6"
-      ],
-      "day": "day4",
-      "session": 2,
-      "level": "apply",
-      "pool": "checkpoint",
-      "weight": 1
-    },
-    {
-      "id": "rule-literal",
-      "type": "single",
-      "prompt": "T-101's primary interval is well above zero; the latency guardrail fails; the harm guardrail holds. The pre-registered rule says stop on harm, launch if all guardrails hold, otherwise iterate. What is the decision?",
-      "options": [
-        "Stop, because a guardrail failed",
-        "Iterate, because a non-harm guardrail failed",
-        "Extend the test until latency improves",
-        "Launch, because the lift is large"
+        "Holm at 5%, which keeps 1 lead, since it controls the chance of even one false lead",
+        "Benjamini-Hochberg at 10%, which keeps 4 leads, since 0.018 is below its line of 0.020",
+        "Bonferroni at 10%, which keeps 2 leads, since 0.003 is below 0.10 / 20 = 0.005",
+        "No correction, which keeps 5 leads, since segments for follow-up are only exploratory"
       ],
       "correct": [
         1
       ],
-      "explanation": "Applied literally, the rule gives iterate: fix latency, then confirm.",
       "misconceptions": [
-        "Treats a non-harm guardrail as harm",
+        "Controls the chance of any false lead, a stricter goal than the stated share of 1 in 10",
         "",
-        "Changes the test instead of applying the rule",
-        "Overrides the written rule after seeing the result"
+        "Uses a family-wise correction, which drops real leads the stated goal would keep",
+        "Ignores the 20 tests; with no effect anywhere they give about one false lead on average"
       ],
+      "explanation": "Accepting a share of false leads is a false discovery rate, so Benjamini-Hochberg at 10% fits. Compare the k-th smallest p with 0.10 x k / 20: 0.0004 <= 0.005; 0.003 <= 0.010; 0.006 <= 0.015; 0.018 <= 0.020; 0.04 > 0.025. The largest k that passes is 4. Holm at 5% keeps only 0.0004 (0.003 > 0.05 / 19 = 0.0026). Bonferroni at 10% keeps 2. No correction keeps 5, and 20 tests give about 1 false lead at 0.05 even with no effect.",
       "lo": [
         "LO6"
       ],
       "day": "day4",
-      "session": 3,
+      "session": 2,
+      "slide": "fwer-vs-fdr",
       "level": "apply",
-      "pool": "checkpoint",
-      "weight": 1
-    },
-    {
-      "id": "page-order",
-      "type": "single",
-      "prompt": "What comes first on a one-page recommendation to a review board?",
-      "options": [
-        "The decision and its reason",
-        "The full table of all metrics",
-        "The risks",
-        "The method and the data sources"
-      ],
-      "correct": [
-        0
-      ],
-      "explanation": "The reader decides; the page opens with the decision so each number after it can be checked against it.",
-      "misconceptions": [
-        "",
-        "Leads with detail instead of the conclusion",
-        "Puts the caveats before the claim they qualify",
-        "Puts what the reader checks later before what the reader decides"
-      ],
-      "lo": [
-        "LO6"
-      ],
-      "day": "day4",
-      "session": 3,
-      "level": "understand",
-      "pool": "checkpoint",
-      "weight": 1
-    },
-    {
-      "id": "srm-first",
-      "type": "single",
-      "prompt": "A write-up reports a clean 2.1% lift. Its users are 50,912 treatment and 49,088 control on a planned 50/50 split. What does the board decide?",
-      "options": [
-        "Stop: the feature caused customers to leave",
-        "Launch at half traffic",
-        "Launch: the interval is above zero",
-        "Iterate: the sample ratio mismatch makes the result untrustworthy until its cause is fixed"
-      ],
-      "correct": [
-        3
-      ],
-      "explanation": "A chi-square p-value of about 10^-8 says the arms differ in who is in them; every later number is suspect.",
-      "misconceptions": [
-        "Assumes a cause for the mismatch without evidence",
-        "Picks a compromise the rule does not contain",
-        "Reads the result before checking the split",
-        ""
-      ],
-      "lo": [
-        "LO6"
-      ],
-      "day": "day4",
-      "session": 4,
-      "level": "apply",
-      "pool": "checkpoint",
-      "weight": 1
-    },
-    {
-      "id": "peek-review",
-      "type": "single",
-      "prompt": "A write-up stopped on day 9 when the daily p-value first fell below 0.05. The pre-registered plan had a day-9 boundary of z = 3.47, and the planned day-28 analysis gives z = 0.27. What does the board decide?",
-      "options": [
-        "Launch, because p was below 0.05",
-        "Iterate, to run the test again",
-        "Stop: the planned analysis shows no effect",
-        "Launch, because day 9 was early evidence"
-      ],
-      "correct": [
-        2
-      ],
-      "explanation": "No day crossed the planned boundary, and the day-28 analysis the plan called for found nothing.",
-      "misconceptions": [
-        "Applies the fixed-test threshold to a peek",
-        "Iterates on an idea the planned analysis found no effect for",
-        "",
-        "Treats an early crossing of 1.96 as stronger evidence, when it is weaker"
-      ],
-      "lo": [
-        "LO6"
-      ],
-      "day": "day4",
-      "session": 4,
-      "level": "apply",
-      "pool": "checkpoint",
-      "weight": 1
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
     },
     {
       "id": "harm-board",
       "type": "single",
-      "prompt": "A courier batching change cut delivery cost by 6%; courier earnings per online hour fell by 4.2% (interval -5.9% to -2.5%) against a pre-registered limit of -2%. The team recommends launch for the saving. What does the board decide?",
+      "prompt": "The review board reads a write-up for a courier batching change, tested by a city-by-hour switchback for 21 days. The pre-registered rule: stop if a harm guardrail fails; otherwise launch if the primary interval is above zero and every guardrail holds; iterate if a non-harm guardrail fails.\nPrimary, saving in delivery cost per order: +6.0%, interval +3.9% to +8.1%.\nHarm guardrail, courier earnings per online hour: -4.2%, interval -5.9% to -2.5%; limit: lower bound at least -2.0%.\nDelivery time: +0.4 minutes; limit +1.0.\nThe team recommends launch for a saving of SAR 1.3 million a year. What does the board decide?",
       "options": [
-        "Iterate: lower the earnings limit to -5%",
-        "Stop: the harm guardrail fails",
-        "Launch in one city first",
-        "Launch: the saving is large"
+        "Launch: a saving of SAR 1.3 million a year outweighs a fall of 4.2% in courier earnings",
+        "Iterate: the earnings guardrail failed, so the change needs one more round of testing",
+        "Launch in one city first, to measure the fall in courier earnings on a smaller scale",
+        "Stop: the earnings lower bound of -5.9% breaks the -2.0% limit, whatever the saving"
       ],
       "correct": [
-        1
+        3
       ],
-      "explanation": "The whole interval is below the limit; the board stops a test whose harm guardrail worsens.",
       "misconceptions": [
-        "Moves a pre-registered limit after seeing the data",
-        "",
-        "Picks a compromise that still ships a change whose harm guardrail failed",
-        "Lets the primary metric override a harm guardrail"
+        "Lets the size of the gain buy off a harm guardrail, which the rule was written to prevent",
+        "Uses iterate for a harm guardrail; the rule keeps iterate for non-harm guardrails",
+        "Launches part of a change whose harm the test has already shown",
+        ""
       ],
+      "explanation": "The harm guardrail is judged on its bound: the whole interval, -5.9% to -2.5%, lies below the -2.0% limit, so the harm is shown, not only possible. The rule checks harm first, so the decision is stop, whatever the saving. Iterate is for a non-harm guardrail such as delivery time, which held here (+0.4 against +1.0). A partial launch still ships the harm.",
       "lo": [
         "LO6"
       ],
       "day": "day4",
       "session": 4,
+      "slide": "board-checklist",
       "level": "apply",
-      "pool": "checkpoint",
-      "weight": 1
+      "pool": "practice",
+      "weight": 1,
+      "timer": 90
     },
     {
       "id": "x-trigger-agreement",
@@ -1304,7 +610,7 @@
         "Treats a diagnostic metric, which explains why the primary moved, as a guardrail the business will not trade",
         ""
       ],
-      "explanation": "A model call adds delay in the tail and a cost on every call, so both need written limits. The 95th percentile rose by 1,180 - 640 = 540 ms, while the median rose by only 360 - 310 = 50 ms, so a guardrail on the mean would hide most of the delay. Cost rose by 3.4 - 0.1 = SAR 3.3 per 1,000 views. Clicks on the first dish explain why the primary moved; they are a diagnostic, not a line the business refuses to cross.",
+      "explanation": "A model call adds delay in the tail and a cost on every call, so both need written limits. The 95th percentile rose by 1,180 - 640 = 540 ms, while the median rose by only 360 - 310 = 50 ms, so a guardrail on the mean would mix the slow pages with the many unchanged ones and react far less than the 95th percentile. Cost rose by 3.4 - 0.1 = SAR 3.3 per 1,000 views. Clicks on the first dish explain why the primary moved; they are a diagnostic, not a line the business refuses to cross.",
       "lo": [
         "LO4"
       ],
