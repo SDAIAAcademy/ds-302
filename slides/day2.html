@@ -87,6 +87,20 @@ revenue = v.groupby(orders.customer_id).sum()</code></pre>
   <aside class="notes"><p>Read the columns in order: the standard error falls as the cap tightens, the bias grows, and the root mean square error (bias and noise together) bottoms out at the 99th percentile. The 95th is close behind; with a smaller test the noise would dominate and a tighter cap would win. Note the uncapped estimate, 20.13, against the truth, 17.91: one test's noise is larger than any cap's bias.</p></aside>
 </section>
 
+<section class="slide" id="cap-interval-worked" data-lo="LO1" data-label="Worked: the interval">
+  <div class="kicker">Lab 2.1, worked</div>
+  <h2>The 99th-percentile cap makes the revenue interval 22% narrower</h2>
+  <ol class="bullets small">
+    <li>Uncapped: 20.13 ± 1.96 × 5.16 = 20.13 ± 10.1, so SAR 10.0 to 30.2.</li>
+    <li>Capped at the 99th percentile: 19.11 ± 1.96 × 4.02 = 19.11 ± 7.9, so SAR 11.2 to 27.0.</li>
+    <li>The width falls from SAR 20.2 to SAR 15.8: 22% narrower.</li>
+    <li>Without a cap, this precision needs (5.16 / 4.02)² = 1.65 times the customers.</li>
+    <li>The price: the capped interval is about a smaller effect, 16.70 instead of 17.91.</li>
+  </ol>
+  <div class="callout tip mt-s"><b>In plain words.</b> The cap buys the precision of 65% more customers. It costs a small bias, which the report must name.</div>
+  <aside class="notes"><p>Every input is in the trade-off table, from the solution run of Lab 2.1 in full mode (the reference file d2_1_table holds the estimates and standard errors, d2_1_true the true effects). Unrounded: 20.125 ± 10.123 gives 10.00 to 30.25; 19.111 ± 7.888 gives 11.22 to 27.00; the widths are 20.25 and 15.78, a ratio of 0.78. The sample-size factor is the squared ratio of standard errors, 1.647. Ask the room which number goes into the pre-registration: the cap, not the interval.</p></aside>
+</section>
+
 <section class="slide" id="cap-reporting" data-lo="LO1" data-label="Reporting">
   <div class="kicker">Writing it down</div>
   <h2>Pre-register the cap, report the uncapped result beside it</h2>
@@ -172,6 +186,21 @@ diff_ci(y_cuped, t)</code></pre>
   <aside class="notes"><p>This is LO1's evidence: unadjusted and adjusted intervals with the effective sample-size gain. The estimate moved from 0.253 to 0.226 because the treatment arm happened to have slightly heavier orderers before the test (6.449 against 6.418 orders); the adjustment corrects that chance imbalance. Both are estimates of the same effect.</p></aside>
 </section>
 
+<section class="slide" id="cuped-worked" data-lo="LO1" data-label="Worked: CUPED">
+  <div class="kicker">Lab 2.2, worked</div>
+  <h2>Theta removes a head start of 0.031 orders and halves the interval</h2>
+  <ol class="bullets small">
+    <li>Before the test, treatment customers averaged 6.449 orders and control 6.418.</li>
+    <li>So the treatment arm started with a head start of 0.031 orders.</li>
+    <li>Theta, from both arms pooled, is 0.864: the head start explains 0.864 × 0.031 = 0.027.</li>
+    <li>Adjusted difference: 0.253 - 0.027 = 0.226 orders per triggered customer.</li>
+    <li>Standard error: 0.046 × √(1 - 0.726) = 0.046 × 0.52 = 0.024.</li>
+    <li>Interval: 0.226 ± 1.96 × 0.024, so 0.179 to 0.273.</li>
+  </ol>
+  <div class="callout note mt-s"><b>Where 0.726 comes from.</b> The correlation of pre-period and test orders is 0.852, and 0.852² = 0.726. It is the share of variance removed.</div>
+  <aside class="notes"><p>All inputs are printed by the solution run of Lab 2.2 in full mode: the arm means of orders_pre in its first cell, theta 0.864, rho 0.852, the raw difference 0.253 (se 0.046) and the variance reduction 0.726 (reference files d2_2_raw, d2_2_theta, d2_2_saving, d2_2_adj). Unrounded, the head start is 0.0312 and 0.864 × 0.0312 = 0.0270. The lab's standard error, 0.0241, comes from the adjusted values; the shortcut through rho² gives 0.0241 too. Ask: what would the adjustment do if control had the head start? It would raise the estimate instead.</p></aside>
+</section>
+
 <section class="slide" id="cuped-regression" data-lo="LO1" data-label="As a regression">
   <div class="kicker">The same thing, as a regression</div>
   <h2>Regression adjustment gives the same number to four decimals</h2>
@@ -247,6 +276,20 @@ fit.params["treat"], fit.bse["treat"]    # 0.2261, 0.0241</code></pre>
   <p class="small mt-s">The naive formula treats 2.8 million sessions as independent trials. But one customer's sessions are alike, so only the 85,080 customers are independent.</p>
   <div class="callout warn mt-s"><b>Why it matters.</b> An interval 2.6 times too narrow turns noise into wins. The A/A test of Day 1, with two identical arms, would show far more than 5% false wins.</div>
   <aside class="notes"><p>Standard errors from Lab 2.3: naive 0.00048, delta method 0.00124. Sessions of one customer are alike: same habits, same appetite. The binomial formula assumes 2.8 million independent trials when there are 85,080 independent customers. DS-205's lesson on the wrong unit of analysis showed this trap with A/A tests on page views; recall it in one sentence and build on it: the new step is the interval that fixes it.</p></aside>
+</section>
+
+<section class="slide" id="naive-aa-worked" data-lo="LO2" data-label="Worked: false wins">
+  <div class="kicker">Lab 2.3, worked</div>
+  <h2>An interval 2.6 times too narrow makes 45% of A/A tests look like wins</h2>
+  <ol class="bullets small">
+    <li>Lab 2.3's standard errors: naive 0.00048, delta method 0.00124. The ratio is 2.6.</li>
+    <li>With no effect, the naive z is always 2.6 times the honest z.</li>
+    <li>The naive |z| passes 1.96 when the honest |z| passes 1.96 / 2.6 = 0.75.</li>
+    <li>An honest |z| above 0.75 happens in 45% of A/A tests.</li>
+    <li>In variance, 2.6² ≈ 6.8: the 2.8 million sessions count like about 414,000 independent ones.</li>
+  </ol>
+  <div class="callout warn mt-s"><b>So.</b> Analysed by sessions, almost one A/A test in two would report a win.</div>
+  <aside class="notes"><p>The two standard errors and their ratio, 2.60, are from the solution run of Lab 2.3 in full mode (reference files d2_3_naive, d2_3_delta, d2_3_note); the sessions, 2,807,935, are printed in its first cell. The rest is arithmetic: two times the normal tail beyond 0.753 is 0.451; 2,807,935 / 2.603² = 414,000. The 45% assumes the honest z is close to normal, which holds at 85,080 customers. Day 1's A/A check, analysed by customer, gave 5.8% false wins: the right unit keeps the rate near 5%.</p></aside>
 </section>
 
 <section class="slide" id="delta-method" data-lo="LO2" data-label="Delta method">
@@ -358,6 +401,20 @@ se = sqrt((w**2 * (g["var"][1]/g["size"][1] + g["var"][0]/g["size"][0])).sum())<
   <p class="small mt-s">On a 3,000-customer pilot repeated 1,000 times, city post-stratification cut the variance by 1.3%. Deciles: ten equal groups of customers, ranked by pre-period orders.</p>
   <div class="callout note mt-s"><b>In plain words.</b> Strata help only as much as they predict the outcome.</div>
   <aside class="notes"><p>The decile row is the lab's stretch, computed on the same data. The honest finding: for the food-delivery marketplace (the case organisation), city strata matter for reporting per city, not for precision. Strata on a strong predictor behave like a coarse regression adjustment.</p></aside>
+</section>
+
+<section class="slide" id="strata-worked" data-lo="LO1" data-label="Worked: the gain">
+  <div class="kicker">Lab 2.4, worked</div>
+  <h2>Strata gain the variance they explain: about 1% for cities, 64% for deciles</h2>
+  <ol class="bullets small">
+    <li>Divide each standard error by the simple one, 0.04600, then square the ratio.</li>
+    <li>City strata: 0.04572 / 0.04600 = 0.994, and 0.994² = 0.988. They remove 1.2% of the variance.</li>
+    <li>Pre-period deciles: 0.02752 / 0.04600 = 0.598, and 0.598² = 0.36. They remove 64%.</li>
+    <li>In customers: 1 / 0.988 = 1.01 times for cities, 1 / 0.36 = 2.8 times for deciles.</li>
+    <li>CUPED on the same pre-period orders gave 3.7 times (Lab 2.2).</li>
+  </ol>
+  <div class="callout tip mt-s"><b>In plain words.</b> Ten coarse groups use most of what the pre-period knows. A straight line through it uses a little more.</div>
+  <aside class="notes"><p>The city figures are printed by the solution run of Lab 2.4 in full mode: simple 0.2531 (se 0.0460), post-stratified 0.2582 (se 0.0457), "se ratio to simple: 0.994", and city explains 1.2% of the variance (reference d2_4_post). The decile figures are the stretch on the same data with the lab's own estimator: 0.2270, se 0.0275 (the strata-result table rounds it to 0.028). The 1.2% removed matches the share of variance between cities, as it should. CUPED gains more than deciles because it uses each customer's exact count, not the decile it falls in.</p></aside>
 </section>
 
 <section class="slide" id="check-strata" data-lo="LO1">

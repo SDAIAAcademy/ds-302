@@ -1,5 +1,11 @@
 # Changes
 
+## 2027.4.0 (2026-12-15)
+
+Source: the follow-up on pace after the review of the Data Science experiments courses.
+
+- Pace: thirteen worked-example slides, each built from a lab's own output, in the sessions that had five or fewer content slides on days 2 to 4. Day 2: `cap-interval-worked` (the 99th-percentile cap makes the revenue interval 22% narrower, worth 1.65 times the customers), `cuped-worked` (theta removes the treatment arm's head start of 0.031 orders; the interval from 0.179 to 0.273 by hand), `naive-aa-worked` (an interval 2.6 times too narrow makes 45% of A/A tests look like wins) and `strata-worked` (strata gain the variance they explain: 1.2% for cities, 64% for pre-period deciles). Day 3: `spending-by-hand` (day 14 may spend 0.0016 of the 5%, so its boundary is 2.91), `msprt-day28-worked` (on day 28 the hoped-for effect stops the group sequential test, not the mSPRT), `naive-decomposed` (the 10.4 minutes are 1.78 real minutes and 8.6 minutes of moved waiting) and `switchback-one-run` (one 14-day run, its interval and its honest standard error). Day 4: `segment-alarms` (twenty segments watched for harm raise a false drop alarm in every second test; DS-302's angle on many guardrails, with the corrections left to DS-201), `t101-in-orders` (+0.226 orders per triggered customer is about 19,000 orders every 28 days), `t101-page-opening` (the page's first three sentences carry the decision, the reason and the rule), `w1-by-hand` (W1's sample ratio check by hand) and `w5-harm-interval` (W5's whole earnings interval lies beyond the limit). Words on the slides, tables and code not counted: day 2 from 1,760 to 2,188, day 3 from 1,797 to 2,226, day 4 from 1,676 to 2,194.
+
 ## 2027.3.1 (2026-12-15)
 
 Source: the independent review of the Data Science experiments courses.

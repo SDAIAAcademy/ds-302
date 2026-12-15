@@ -228,6 +228,20 @@
   <aside class="notes"><p>The simulator planted real effects in Mandi and Coffee only, so the corrections found the truth here; in real data you never know. Ask the room what they would say to a product manager who wants to launch photos for Desserts only.</p></aside>
 </section>
 
+<section class="slide" id="segment-alarms" data-lo="LO6" data-label="Worked: alarms">
+  <div class="kicker">Lab 4.2, worked</div>
+  <h2>Twenty segments watched for harm raise a false alarm in every second test</h2>
+  <ol class="bullets small">
+    <li>The team adds an alarm: any segment that drops with p below 0.05.</li>
+    <li>With no effect anywhere, Lab 4.2's simulation finds 1.0 false win per twenty tests.</li>
+    <li>Half of those point down: 0.5 false drop alarms per test, one every two tests on average.</li>
+    <li>T-205 raised one: Indian, -0.145 orders, p = 0.040. It survives no correction.</li>
+    <li>Kabsa fell more, -0.189, with p = 0.062: no alarm. Here both drops are noise.</li>
+  </ol>
+  <div class="callout tip mt-s"><b>Write the alarm before the test.</b> One harm guardrail on all customers stops the test. A segment drop is a lead to check, not a stop.</div>
+  <aside class="notes"><p>The 1.0 false wins per set of twenty is the simulation of Lab 4.2, step 2 (reference d4_2_chance: 1.004 on average, 64% of sets with at least one). With no effect, false wins are equally likely in each direction, so drops are half of them. The Indian and Kabsa rows are from the twenty z-tests of step 1 (d4_2_tests). The same arithmetic applies to a scorecard with many guardrails, each read at 5%: every extra guardrail with a stop rule adds false stops, which is why the stop rule belongs to the few guardrails named in advance. The corrections themselves are DS-201's; this slide is about which alarms deserve a stop.</p></aside>
+</section>
+
 <section class="slide" id="check-segments" data-lo="LO6">
   <div class="kicker">Checkpoint</div>
   <h2>Two diagnostics below 0.05</h2>
@@ -280,6 +294,20 @@
   <aside class="notes"><p>Sample ratio: 100,417 against 99,583, p = 0.062, so the split holds. The estimators are given in the lab (CUPED from Lab 2.2, the delta method from Lab 2.3); the work is applying the pre-registration. Lab 4.3 always uses the full stream, in quick mode too, because the decision depends on it.</p></aside>
 </section>
 
+<section class="slide" id="t101-in-orders" data-lo="LO6" data-label="Worked: in orders">
+  <div class="kicker">Lab 4.3, worked</div>
+  <h2>+0.226 orders per customer means about 19,000 more orders every 28 days</h2>
+  <ol class="bullets small">
+    <li>85,080 of the 200,000 assigned customers searched: they are the triggered customers.</li>
+    <li>Each of them placed 0.226 more orders over 28 days, interval 0.179 to 0.273.</li>
+    <li>For all of them: 0.226 × 85,080 = 19,228, about 19,000 orders.</li>
+    <li>The interval in orders: 0.179 × 85,080 to 0.273 × 85,080, about 15,000 to 23,000.</li>
+    <li>As a share: 0.226 over the control mean of 6.47 orders is +3.5%.</li>
+  </ol>
+  <div class="callout note mt-s"><b>For the page.</b> A manager plans in orders and in percent. Give both, each with its interval.</div>
+  <aside class="notes"><p>Inputs from the solution run of Lab 4.3: the adjusted effect 0.2261 (interval 0.1789 to 0.2733) and +3.49% (reference d4_3_primary), and the 85,080 triggered customers named on its page (d4_3_page). The control mean of test-period orders, 6.475, is printed in the first cell of Lab 2.2 on the same stream. Exact products: 15,224 and 23,252. The conversion assumes the next 28 days bring as many searchers as the test did; say so on the page.</p></aside>
+</section>
+
 <section class="slide" id="t101-decision" data-lo="LO6" data-label="The decision">
   <div class="kicker">Lab 4.3, step 4</div>
   <h2>The rule says iterate: a non-harm guardrail failed</h2>
@@ -296,6 +324,18 @@ return "launch" if all_hold else "iterate"</code></pre>
   </div>
   <div class="callout warn mt"><b>What goes wrong.</b> "The lift is so large that 405 ms is fine." That argument belonged in the pre-registration; after the test it is a moved goalpost.</div>
   <aside class="notes"><p>The search product manager owns the next step. Ask the room: if the faster version loses half the lift, what decides? The same rule, in a new pre-registration.</p></aside>
+</section>
+
+<section class="slide" id="t101-page-opening" data-lo="LO6" data-label="Worked: the opening">
+  <div class="kicker">Lab 4.3, worked</div>
+  <h2>The page's first three sentences carry the decision, the reason and the rule</h2>
+  <div class="card c-navy flat"><p class="small mb0">"<b>Decision: iterate.</b> The AI ranking raises orders among customers who search, but it slows the search screen beyond the limit we set before the test: p95 latency is 405 ms worse against a limit of 300 ms. The pre-registered rule says iterate: fix the latency, then confirm with a short test."</p></div>
+  <ol class="bullets small mt">
+    <li>Sentence 1 is the decision, in one word the board can act on.</li>
+    <li>Sentence 2 gives the reason, with the number and the limit side by side.</li>
+    <li>Sentence 3 names the rule that decided, and the next step.</li>
+  </ol>
+  <aside class="notes"><p>Quoted from the page the solution of Lab 4.3 writes (reference d4_3_page; artifacts/T101_recommendation.md in a run). The page goes on with the effect, the guardrail table, the risks and the owner of the next step, in that order. Ask what a board member learns if they stop reading after these three sentences: everything they must decide.</p></aside>
 </section>
 
 <section class="slide" id="check-page" data-lo="LO6">
@@ -343,6 +383,34 @@ return "launch" if all_hold else "iterate"</code></pre>
     <div class="card c-coral"><h4>W2 · Dish of the day carousel</h4><p class="small mb0">Stopped on day 9 at z = 2.19; the planned boundary there was 3.47. The planned day-28 analysis: z = 0.27. <b>Stop:</b> no effect.</p></div>
   </div>
   <aside class="notes"><p>W1's interval looks clean, which is the trap: a sample ratio mismatch means the arms differ in who is in them. W2 is the peeking of Day 3; the plan's boundaries are given in the lab. Iterate for W1 because the idea may still work; stop for W2 because the planned test found nothing.</p></aside>
+</section>
+
+<section class="slide" id="w1-by-hand" data-lo="LO6" data-label="Worked: W1">
+  <div class="kicker">Lab 4.4, worked</div>
+  <h2>W1's sample ratio check by hand gives p = 8 × 10⁻⁹</h2>
+  <ol class="bullets small">
+    <li>W1 planned a 50/50 split of 100,000 users: 50,000 expected in each arm.</li>
+    <li>It observed 50,912 and 49,088. Each arm is 912 away from its expected count.</li>
+    <li>Chi-square: 912² / 50,000 + 912² / 50,000 = 16.6 + 16.6 = 33.3.</li>
+    <li>With one degree of freedom, 33.3 gives p = 8 × 10⁻⁹.</li>
+    <li>A gap of under 1% of users is still far beyond chance at this size.</li>
+  </ol>
+  <div class="callout warn mt-s"><b>So.</b> W1's clean interval cannot repair a broken split. Iterate: find the cause, then run again.</div>
+  <aside class="notes"><p>Counts from write-up W1 in labs/data/writeups; the p-value, 8.0 × 10⁻⁹, is the solution run of Lab 4.4, step 2 (reference d4_4_w1). By hand: 912² = 831,744; divided by 50,000 is 16.63; twice that is 33.27. The square root, 5.77, is the same test as a z-statistic. The causes to look for are those of Day 1: a platform, a build or a day where the split broke.</p></aside>
+</section>
+
+<section class="slide" id="w5-harm-interval" data-lo="LO6" data-label="Worked: W5">
+  <div class="kicker">Lab 4.4 stretch, worked</div>
+  <h2>W5's whole earnings interval lies beyond the limit, so the board stops it</h2>
+  <ol class="bullets small">
+    <li>The harm guardrail: courier earnings per online hour may fall by at most 2%.</li>
+    <li>W5 reports -4.2%, with a 95% interval from -5.9% to -2.5%.</li>
+    <li>Judge harm on its worse end, as in T-401: -5.9% is beyond -2%.</li>
+    <li>Even the better end, -2.5%, is beyond the limit. The harm is shown, not only possible.</li>
+    <li>The 6% cost saving never enters: a failed harm guardrail stops the test first.</li>
+  </ol>
+  <div class="callout tip mt-s"><b>The board's answer.</b> Stop. A new batching design must protect earnings before it is tested again.</div>
+  <aside class="notes"><p>Figures from write-up W5 in labs/data/writeups (W5.json: earnings change -0.042, interval -0.059 to -0.025, threshold -0.02); the board's decision, stop for the harm guardrail, is in its log (reference review_decisions). W5 is the third stretch write-up of Lab 4.4. The rule is the one of T-401 and of the checkpoint on the AI menu search: the bound on the harmful side must stay inside the limit. In that checkpoint only the bound failed; here every value in the interval fails, so no larger test could rescue it.</p></aside>
 </section>
 
 <section class="slide" id="choose-capstone" data-lo="LO4" data-label="Your capstone">

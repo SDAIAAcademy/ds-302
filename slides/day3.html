@@ -79,6 +79,20 @@
   <aside class="notes"><p>Days 1 to 6 have an infinite boundary: the alpha spent there is less than one test in 40,000. Exact boundaries come from numerical integration (R's ldbounds, or gsDesign); the simulation gives the same idea in ten lines and works for any spending function. The last boundary, 2.14, is above 1.96 because a little alpha was spent on earlier looks. With 40,000 runs the simulated boundaries carry Monte Carlo error: a run of 1.5 million paths gives about 3.9, 2.9, 2.4 and 2.18 on days 7, 14, 21 and 28; the shape and the lesson are the same.</p></aside>
 </section>
 
+<section class="slide" id="spending-by-hand" data-lo="LO3" data-label="Worked: one look">
+  <div class="kicker">Lab 3.1, worked</div>
+  <h2>Day 14 may spend only 0.0016 of the 5%, so its boundary is 2.91</h2>
+  <ol class="bullets small">
+    <li>Day 14 of 28 gives t = 0.5. Divide 1.96 by √0.5: 2.77.</li>
+    <li>Both tails beyond 2.77 hold 0.0056. That is all the alpha spent by day 14.</li>
+    <li>Day 13 gives t = 0.46. The same steps give 0.0040 spent by day 13.</li>
+    <li>So the look on day 14 alone may spend 0.0056 - 0.0040 = 0.0016.</li>
+    <li>The simulation finds the |z| that stops 0.0016 of all tests on that day: 2.91.</li>
+  </ol>
+  <div class="callout note mt-s"><b>In plain words.</b> Each look gets a small, fixed share of the 5%. A small share means a high boundary.</div>
+  <aside class="notes"><p>The spent alpha by day is in the solution run of Lab 3.1 (reference d3_1_spent: 0.00402 on day 13, 0.00557 on day 14) and the boundary on day 14, 2.912, is in d3_1_bounds. By hand: 1.96 / 0.7071 = 2.772, and twice the normal tail beyond it is 0.00557; day 13: t = 13/28 = 0.464, 1.96 / 0.681 = 2.877, twice the tail is 0.00402. The boundary is above 2.77 because 0.0016 is a share of all tests, most of which are still running. Let participants do day 21 themselves: t = 0.75, 2.26, 0.0236 spent.</p></aside>
+</section>
+
 <section class="slide" id="gst-result" data-lo="LO3" data-label="The result">
   <div class="kicker">Lab 3.1, full mode, fresh simulations</div>
   <h2>Five percent false wins, nearly the same power, a week saved</h2>
@@ -170,6 +184,20 @@ stop = lam &gt;= 1 / alpha                     # 20 for alpha = 0.05</code></pre
   <aside class="notes"><p>Numbers from the solution of Lab 3.2. The always-valid test's false-positive rate over 28 days is well below 5% because its guarantee covers an unlimited horizon; that unused alpha is the power it gives up. Spotify's comparison reached the same conclusion: when the maximum sample size can be estimated, the group sequential test has the highest power.</p></aside>
 </section>
 
+<section class="slide" id="msprt-day28-worked" data-lo="LO3" data-label="Worked: day 28">
+  <div class="kicker">Lab 3.2, worked</div>
+  <h2>On day 28 the hoped-for effect stops the group sequential test, not the mSPRT</h2>
+  <ol class="bullets small">
+    <li>Day 28: 84,000 customers per arm, standard deviation 6.0, so se = 0.029.</li>
+    <li>Suppose the estimate is exactly the hoped-for effect, 0.08 orders: z = 2.73.</li>
+    <li>Group sequential: the day-28 boundary is 2.14. The test stops with a win.</li>
+    <li>mSPRT with tau = 0.08: its ratio Λ (lam in the code) = 0.34 × e<sup>3.29</sup> = 9.2. Below 20, it keeps running.</li>
+    <li>Λ reaches 20 only from an estimate of 0.089, that is z = 3.04.</li>
+  </ol>
+  <div class="callout note mt-s"><b>In plain words.</b> The always-valid test asks for stronger evidence on every day. That is the power it gives up.</div>
+  <aside class="notes"><p>The simulator of Labs 3.1 and 3.2: 3,000 new customers per arm a day, standard deviation 6.0, so after 28 days se = 6.0 × √(2 / 84,000) = 0.0293. The hoped-for effect is the 1.6% lift on a mean of 5.0 orders, 0.08, the tau of Lab 3.2. The boundary 2.14 is d3_1_bounds on day 28. Λ uses the formula of the msprt slide: √(v / (v + tau²)) = 0.344 and the exponent tau² est² / (2 v (v + tau²)) = 3.29, so Λ = 9.25. Solving Λ = 20 gives an estimate of 0.0889, z = 3.04. Under no effect Λ stays near the first factor, 0.34: the lab's first cell prints 0.35 to 0.48 for five null tests on day 28. Computed with the lab's formula; the lab itself reports the resulting power, 0.459 against 0.759.</p></aside>
+</section>
+
 <section class="slide" id="choose-family" data-lo="LO3" data-label="Choosing">
   <div class="kicker">Choosing</div>
   <h2>Choose by what you can promise in advance</h2>
@@ -243,6 +271,20 @@ stop = lam &gt;= 1 / alpha                     # 20 for alpha = 0.05</code></pre
   <p class="small mt">Conversion: +4.4 points naive, +0.7 global. The naive test overstates the delivery gain 5.8 times.</p>
   <div class="callout note mt-s"><b>In plain words.</b> The <b>global effect</b> compares everyone on the rule with no one on it. Priority creates no couriers: it moves waiting from control orders to treated ones.</div>
   <aside class="notes"><p>Priority does not create couriers: it moves waiting from control to treated orders, so the difference counts the transfer twice. Only the batching gain, which exists when a whole city-hour runs the rule, is real. The stretch shows that the naive effect also changes with the share treated.</p></aside>
+</section>
+
+<section class="slide" id="naive-decomposed" data-lo="LO5" data-label="Worked: the 10.4">
+  <div class="kicker">Lab 3.3, worked</div>
+  <h2>The 10.4 minutes are 1.8 real minutes and 8.6 minutes of moved waiting</h2>
+  <ol class="bullets small">
+    <li>No order on the rule: 33.65 minutes from order to door. Every order: 31.87.</li>
+    <li>The real gain, from batching, is 33.65 - 31.87 = 1.78 minutes.</li>
+    <li>In the 50/50 test, treated orders took 26.91 minutes: 4.96 faster than all on the rule.</li>
+    <li>Control orders took 37.30 minutes: 3.65 slower than none on the rule.</li>
+    <li>The naive difference adds all three: 1.78 + 4.96 + 3.65 = 10.39, about 10.4.</li>
+  </ol>
+  <div class="callout warn mt-s"><b>So.</b> The test counts the moved waiting twice: once as a gain for treated orders, once as a loss for control.</div>
+  <aside class="notes"><p>Means over the 30 runs of Lab 3.3, step 4, full mode, with the lab's seeds: all on the rule 31.87, none 33.65, treated arm 26.91, control arm 37.30 minutes, weighted by orders as in the lab's summary(). The lab prints only the differences (naive -10.38, global -1.78, bias -8.61; reference d3_3_bias); the four arm means are its intermediate values. Unrounded: 4.96 + 3.65 = 8.61, the bias. Ask the room which of the three parts a city would see after launch: only the first.</p></aside>
 </section>
 
 <section class="slide" id="memo-part1" data-lo="LO5" data-label="The memo">
@@ -328,6 +370,20 @@ fit.params["treat"], fit.bse["treat"]      # one run: -1.19, se 0.30</code></pre
   </table>
   <p class="small mt">Power is the share of runs that found the real gain. Spread is how much the estimate varies between runs.</p>
   <aside class="notes"><p>LO5's evidence, second half: the power of the new design. The false-win rate is measured with the batching gain set to zero, where the rule has no global effect. With 200 runs the band around 5% is about plus or minus 3 points, so 3.5% is consistent with 5%.</p></aside>
+</section>
+
+<section class="slide" id="switchback-one-run" data-lo="LO5" data-label="Worked: one run">
+  <div class="kicker">Lab 3.4, worked</div>
+  <h2>One 14-day switchback: a gain of 1.19 minutes, and an honest standard error</h2>
+  <ol class="bullets small">
+    <li>1,176 city-hour blocks; a coin gave 579 of them the new rule.</li>
+    <li>The regression with city and hour effects gives -1.188 minutes, standard error 0.297.</li>
+    <li>z = -1.188 / 0.297 = -4.0, so p = 0.00006.</li>
+    <li>95% interval: -1.188 ± 1.96 × 0.297 = -1.188 ± 0.582, so -1.77 to -0.61 minutes.</li>
+    <li>Check the error: 200 reruns of 14 days spread by 0.30 too.</li>
+  </ol>
+  <div class="callout tip mt-s"><b>So.</b> With blocks as the unit, the standard error matches the real spread. The interval covers the design's mean, -1.51.</div>
+  <aside class="notes"><p>The single run is step 2 of the solution of Lab 3.4 (seed 301; reference d3_4_one: -1.188, se 0.297, p = 0.000064); the 579 treated blocks are from the schedule cell. The spread of 0.30 and the mean of -1.51 are the 14-day row of the power grid (d3_4_grid, 200 runs, sd 0.3005). Unrounded, z = -4.00 and the interval is -1.77 to -0.61. Contrast with Day 2's ratio metric: there the per-session standard error was 2.6 times too small; here the per-block one agrees with the reruns.</p></aside>
 </section>
 
 <section class="slide" id="carryover" data-lo="LO5" data-label="Carryover">
