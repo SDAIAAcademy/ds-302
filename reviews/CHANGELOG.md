@@ -1,5 +1,15 @@
 # Changes
 
+## 2027.3.1 (2026-12-15)
+
+Source: the independent review of the Data Science experiments courses.
+
+- Questions: the 41 earlier short questions are back in the practice pool, then 25 retired: 11 repeated a deck checkpoint, 5 asked for an answer printed on a slide, 6 repeated a new exam-style question, 2 were trivial recall of a lab checkpoint and 1 (`cuped-theta-pooled`) had a doubtful key. 12 were rewritten as exam-style scenario or artifact questions with figures, four parallel options and a reason for each wrong option (same id, outcome, day and session, same key meaning); 3 short direct questions (`ratio-naive-when-right`, `obf-shape`, `msprt-guarantee`) got parallel options so that the key is no longer the longest; `holdout-report` got a clearer prompt. `cuped-gain` no longer has two near-identical options. The practice pool is 36 questions.
+- Accuracy: `dilution-formula` says the effect shrinks to 0.425 of its size (it said "dividing"); the `heavy-tail` notes say the mean is 1.7 times the median (511 against 295); the `variance-sources` notes say the interval would be about 1.4 times narrower without the top 1% (it said half the width); the notes of `lab-2-2` correct the two common CUPED errors (centring each arm on its own mean; an uncentred covariate changes the baseline of a relative lift, not the difference) and say that separate slopes centred on the pooled mean are valid; the `alpha-spending` notes give the Monte Carlo error of the simulated boundaries.
+- Labs 2.1 and 2.2: the first checkpoint answers are corrected (a control-only cap does not depend on the treatment but rests on half the data; a per-arm theta is valid with pooled centring). `check-capping`'s reason for the control-only option is corrected the same way.
+- Recalls: the `power-recap` notes cite DS-205 by topic, not by day and lab; the `naive-too-narrow` notes recall DS-205's lesson on the wrong unit of analysis.
+- Wording: checkpoint and review questions name roles without a gendered pronoun.
+
 ## 2027.3.0 (2026-12-14)
 
 Source: the alignment of the Data Science learning path (one owner per concept, exam-style practice, a common pace).
