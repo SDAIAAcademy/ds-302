@@ -1,7 +1,7 @@
 ---
 course: "Online Experiments and A/B Testing"
 code: "DS-302"
-version: "2027.2.0"
+version: "2027.3.1"
 deck: "day4"
 day: 4
 language: "en"
@@ -28,7 +28,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 *Today*
 
 - **Session 1 · Testing AI features**: An AI feature adds latency, cost and new harms; the review board stops a test whose harm guardrail worsens
-- **Session 2 · Many segments**: Twenty segments at 5% each will show false wins; control the family or the false discovery rate
+- **Session 2 · Many metrics and segments**: Many metrics or twenty segments at 5% each will show false wins; control the family or the false discovery rate
 - **Session 3 · Writing the recommendation**: One page: the decision, the effect with its interval, the guardrails, the risks, the rule that decided
 - **Session 4 · The review board**: A board reads write-ups for faults before it reads their results, and decides launch, iterate or stop
 
@@ -36,7 +36,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Review of Day 3*
 
-**Question:** The head of courier operations wants the effect of giving priority to orders under a new dispatch rule, as it would be if every order in a city used it. Customer randomisation showed a 10.4-minute gain. Which design answers her question?
+**Question:** The head of courier operations wants the effect of giving priority to orders under a new dispatch rule, as it would be if every order in a city used it. Customer randomisation showed a 10.4-minute gain. Which design answers that question?
 
 - A. Customer randomisation with twice the traffic
 - B. Order randomisation within each customer
@@ -52,6 +52,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Analyse an AI-feature test with latency, cost and harm guardrails
 - Detect novelty decay in a weekly effect
 - Apply a decision rule in which harm overrides the primary metric
+- Choose between a proxy metric and a long-term holdout to judge a lasting effect
 
 #### [day4#ai-features-differ] An AI feature brings three guardrails a button never needed
 
@@ -63,22 +64,22 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 > **National reference.** The SDAIA Generative AI Guidelines list misinformation among the risks and ask for monitoring and human supervision of a deployed system.
 
-#### [day4#luqma-test] T-401: Luqma replaces the help menu for half of Sufrah's customers
+#### [day4#chat-assistant-test] T-401: an in-app chat assistant replaces the help menu for half the customers
 
 *Lab 4.1 · the case*
 
-- 60,203 customers with Luqma, 59,797 with the old help menu, four weeks.
+- 60,203 customers with the chat assistant, 59,797 with the old help menu, four weeks.
 - Primary: orders per customer over the four weeks.
 - Guardrails: p95 response time at most 5 s, cost per conversation at most 0.12 SAR, complaints at most +1.0 per 1,000 orders.
 - **Harm guardrail:** wrong ingredient or allergen complaints at most +0.3 per 1,000 orders, judged on the upper bound.
 
 - **The written rule.** Stop if the harm guardrail fails. Otherwise launch if the primary interval is above zero and every guardrail holds; iterate if a non-harm guardrail fails.
 
-#### [day4#luqma-results] Customers order more, and wrong answers about food rise
+#### [day4#chat-assistant-results] Customers order more, and wrong answers about food rise
 
 *Lab 4.1, steps 1 to 3*
 
-| Metric | Old help menu | Luqma | Against the plan |
+| Metric | Old help menu | Chat assistant | Against the plan |
 | --- | --- | --- | --- |
 | Orders per customer, 4 weeks | 5.08 | 5.19 (+2.1%) | difference +0.105, interval 0.034 to 0.176: above zero |
 | p95 response time | 0.98 s | 3.94 s | holds (limit 5 s) |
@@ -109,7 +110,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 - **What it answers.** The combined, settled effect of everything launched: after novelty fades, with the features competing for the same orders.
 
-> **Sufrah's rules.** Share, length and metric fixed before the quarter. Nobody moves in or out. Harm fixes, such as an allergen checker, reach the holdout too.
+> **The food-delivery marketplace's rules.** Share, length and metric fixed before the quarter. Nobody moves in or out. Harm fixes, such as an allergen checker, reach the holdout too.
 
 #### [day4#holdout-read] Four test wins add up to +5.0%; the holdout settles below +2%
 
@@ -134,6 +135,18 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 > **Decision.** Report +1.5% (0.6% to 2.4%) as what the quarter delivers, and plan on it, not on +5.0%. Each test answered its own 14-day question; none was wrong.
 
+#### [day4#proxy-or-holdout] A proxy metric answers early; a long-term holdout answers late
+
+*Seeing past the test*
+
+|  | Proxy metric | Long-term holdout |
+| --- | --- | --- |
+| **What it is** | A short-term metric chosen because it predicts the goal | Customers kept off every launch for months |
+| **When it answers** | Inside the test, in weeks | Months later, for all launches together |
+| **How it fails** | The feature moves the proxy, not the goal | A wide interval; the held-out customers miss improvements |
+
+> **Use both.** Trust a proxy only where past tests show it moved with the goal. The holdout is how you check.
+
 #### [day4#harm-overrides] The rule says stop, and it would say so with any lift
 
 *Lab 4.1, step 5*
@@ -155,7 +168,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - C. It holds: the estimate, +0.10, is below the limit
 - D. It cannot be judged without a longer test
 
-#### [day4#lab-4-1] The Luqma chat-assistant test
+#### [day4#lab-4-1] The chat-assistant test
 
 Lab 4.1 · 25 min
 
@@ -168,17 +181,31 @@ Analyse a chat-assistant test with latency, cost and complaint guardrails, check
 - [ ] Complaints and wrong-information complaints (6 min)
 - [ ] The lift by week: novelty (5 min)
 - [ ] The decision and its reason (4 min)
-- [ ] ✱ Stretch: Find the city where the harm is largest and say what you would ask the Luqma team
+- [ ] ✱ Stretch: Find the city where the harm is largest and say what you would ask the chat assistant's team
 
-### Session 2: Many segments
+### Session 2: Many metrics and segments
 
-#### [day4#s2] Many segments
+#### [day4#s2] Many metrics and segments
 
 *Session 2*
 
-- Compute how many false wins 20 uncorrected tests produce
+- Compute how many false wins many uncorrected metrics or segments produce
 - Apply Holm and Benjamini-Hochberg corrections
-- Report the segments that survive and what that means for the decision
+- Report the metrics and segments that survive and what that means for the decision
+
+#### [day4#many-metrics] A scorecard of many metrics is many chances of a false win
+
+*Many metrics*
+
+**46%** chance that at least one of 12 independent diagnostic metrics shows p below 0.05 when nothing changed: 1 - 0.95¹²
+
+| Role | How to read it |
+| --- | --- |
+| **Primary** | One, named in advance: no correction |
+| **Guardrails** | Against their written limits |
+| **Diagnostics** | Explain only; correct them if you report them as findings |
+
+> **What goes wrong.** "The primary did not move, but four other metrics did." Those four are where false wins hide.
 
 #### [day4#twenty-segments] Twenty cuisine segments, four of them "significant"
 
@@ -190,14 +217,18 @@ Analyse a chat-assistant test with latency, cost and complaint guardrails, check
 
 **64%** of 20-test analyses with no effect anywhere show at least one p below 0.05; 1.0 false win on average
 
-#### [day4#fwer-vs-fdr] Control the chance of any false win, or the share of false wins you report
+#### [day4#fwer-vs-fdr] DS-201's two error rates, placed on an experiment's scorecard
 
-*Two error rates to control*
+*Recall · DS-201, Thirty districts, many false alarms*
 
-- **Family-wise error: Bonferroni, Holm.** The chance of even one false win stays at 5%. Bonferroni tests each p against 0.05 / 20 = 0.0025; Holm steps down from the smallest p and never rejects less.
-- **False discovery rate: Benjamini-Hochberg.** Among the segments you report, the expected share of false ones stays at 5%. Sort the p-values; keep the largest k with p(k) ≤ 0.05 k / 20.
+- **Family-wise error: Holm.** The chance of even one false win stays at 5%. For claims where one false win is costly.
+- **False discovery rate: Benjamini-Hochberg.** The expected share of false wins among those reported stays at 5%. For leads, each tested again.
 
-> **On the platforms.** GrowthBook's documentation offers Holm-Bonferroni and Benjamini-Hochberg corrections for many metrics or many variations.
+| On the scorecard | Correction |
+| --- | --- |
+| One primary metric, named in advance | None |
+| Guardrails, read against their written limits | None, or Holm if any breach stops the test |
+| Diagnostics reported as findings; segments | Holm for claims, Benjamini-Hochberg for leads |
 
 #### [day4#what-survives] Two segments survive every correction; two are chance
 
@@ -212,16 +243,16 @@ Analyse a chat-assistant test with latency, cost and complaint guardrails, check
 
 > **What a survivor earns.** A new test, pre-registered on that segment. Not a launch.
 
-#### [day4#check-segments] A segment with p = 0.01
+#### [day4#check-segments] Two diagnostics below 0.05
 
 *Checkpoint*
 
-**Question:** The analyst cut a test into 20 city-and-platform segments. One, Abha on Android, has p = 0.01; the other nineteen are above 0.2. With Benjamini-Hochberg at 5%, what does she report?
+**Question:** The primary metric did not move (p = 0.31); the guardrails held. Two of twelve diagnostics show p = 0.02 and 0.04, and the product manager wants them reported as wins. What should the analyst say?
 
-- A. A win in Abha on Android, because 0.01 is below 0.05
-- B. A win with a 1% chance of being false
-- C. That segment analysis is never allowed
-- D. No segment survives: 0.01 is above its threshold, 0.05 × 1 / 20 = 0.0025
+- A. Report both as wins: each is below 0.05
+- B. Make the stronger one the new primary metric
+- C. Report both as wins, since the guardrails held
+- D. Neither survives a correction for twelve diagnostics
 
 #### [day4#lab-4-2] Twenty segment results, corrected
 
@@ -294,7 +325,7 @@ return "launch" if all_hold else "iterate"
 
 *Checkpoint*
 
-**Question:** The review board reads one page per test. The analyst's draft for T-101 opens with the method, then the data, then the effect, and ends with the decision. What should she change?
+**Question:** The review board reads one page per test. The analyst's draft for T-101 opens with the method, then the data, then the effect, and ends with the decision. What should change?
 
 - A. Put the decision and its reason first; the evidence follows
 - B. Put the guardrail table first, because it decided
@@ -314,7 +345,7 @@ Draft a one-page launch recommendation for the AI-ranked search test with effect
 - [ ] The four guardrails against their thresholds (6 min)
 - [ ] Apply the decision rule (4 min)
 - [ ] Write and save the one page (6 min)
-- [ ] ✱ Stretch: Add the effect in Riyadh only and say why it does not change the decision
+- [ ] ✱ Stretch: Add the effect in City C1 only and say why it does not change the decision
 
 ### Session 4: The review board
 
@@ -352,7 +383,7 @@ Draft a one-page launch recommendation for the AI-ranked search test with effect
 | Change | Customers | Detectable lift, raw | With pre-period |
 | --- | --- | --- | --- |
 | C1 · AI-written dish descriptions | 160,000 | 1.7% | 0.85% |
-| C2 · Luqma with an allergen checker | 120,000 | 2.0% | 0.98% |
+| C2 · The chat assistant with an allergen checker | 120,000 | 2.0% | 0.98% |
 | C3 · AI-ranked restaurant list | 200,000 | 1.5% | 0.76% |
 
 5% two-sided, 80% power, orders per customer over 28 days; the pre-period correlation is about 0.87.
@@ -387,7 +418,7 @@ Decide two seeded write-ups, score the review log against the reference decision
 
 *Day 4*
 
-- **Harm decides first.** Luqma's lift was real; the wrong-information guardrail stopped it.
+- **Harm decides first.** The chat assistant's lift was real; the wrong-information guardrail stopped it.
 - **Correct the cuts.** Of four "significant" segments, two survived.
 - **Faults before results.** Sample ratio, timing, novelty, guardrails: then the effect.
 

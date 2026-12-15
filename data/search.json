@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.0.4",
   "build": {
-    "at": "2026-12-14T18:27:47Z",
-    "version": "2027.2.0",
-    "commit": "55ca036"
+    "at": "2026-12-15T10:31:14Z",
+    "version": "2027.3.1",
+    "commit": "63721aa"
   },
   "lang": "en",
   "dir": "ltr",
@@ -24,7 +24,7 @@
       "n": 2,
       "session": 0,
       "title": "Trustworthy experiments",
-      "text": "Today Trustworthy experiments Session 1 · Assignment, exposure and triggering Who was randomised, who saw the change, and why the triggered effect is the one to estimate Session 2 · Sample ratio mismatch and A/A tests A split that is not what was planned voids the result; A/A tests show the false-win rate the analysis really has Session 3 · Metrics for AI features A primary metric that measures the goal, and guardrails for what an AI feature adds: latency, cost and harm Session 4 · Power for heavy-tailed metrics Sample size from the formula and from simulation on the real distribution, for the population that is triggered",
+      "text": "Today Trustworthy experiments Session 1 · Assignment, exposure and triggering Who was randomised, who saw the change, and why the triggered effect is the one to estimate Session 2 · Sample ratio mismatch and A/A tests A split that is not what was planned voids the result; A/A tests show the false-win rate the analysis really has Session 3 · Metrics for AI features A primary metric that measures the goal, and guardrails for what an AI feature adds: latency, cost and harm Session 4 · Sizing tests on heavy-tailed metrics Sample size from the coefficient of variation and by simulation on the real distribution, for the triggered population",
       "href": "../slides/day1.html#agenda"
     },
     {
@@ -33,17 +33,17 @@
       "n": 3,
       "session": 0,
       "title": "One notebook proves your machine is ready",
-      "text": "Before the first lab One notebook proves your machine is ready uv sync uv run jupyter lab # then run 00_setup_check.ipynb In Colab, open the notebook from the course page: its first cell clones the repository and installs the libraries. Nothing to download : no model, no dataset. The Sufrah data is generated on your machine with fixed seeds. No key : no lab calls a hosted model; the chat-assistant test of Day 4 is analysed from its logs. Quick mode : SUFRAH_QUICK=1 uses 30,000 customers in place of 200,000. The slides quote full mode.",
+      "text": "Before the first lab One notebook proves your machine is ready uv sync uv run jupyter lab # then run 00_setup_check.ipynb In Colab, open the notebook from the course page: its first cell clones the repository and installs the libraries. Nothing to download : no model, no dataset. The data of the case organisation, a food-delivery marketplace, is generated on your machine with fixed seeds. No key : no lab calls a hosted model; the chat-assistant test of Day 4 is analysed from its logs. Quick mode : DS302_QUICK=1 uses 30,000 customers in place of 200,000. The slides quote full mode.",
       "href": "../slides/day1.html#setup-check"
     },
     {
       "deck": "day1",
-      "id": "meet-sufrah",
+      "id": "meet-the-marketplace",
       "n": 4,
       "session": 0,
-      "title": "Sufrah tests everything, and now it tests AI features",
-      "text": "The case study Sufrah tests everything, and now it tests AI features The marketplace A fictional food-delivery app in six Saudi cities: 200,000 active customers, restaurants, and couriers shared by everyone. Two AI features AI-ranked search (test T-101) and Luqma, an in-app chat assistant (T-401). Each adds latency, cost and new ways to harm. The people The head of experimentation chairs the review board. The search product manager owns search. The head of courier operations runs couriers. The data protection officer protects data. You are the analyst. All data is synthetic, generated with fixed seeds: about two million orders over 28 pre-period and 28 test days.",
-      "href": "../slides/day1.html#meet-sufrah"
+      "title": "The marketplace tests everything, and now it tests AI features",
+      "text": "The case study The marketplace tests everything, and now it tests AI features The marketplace A fictional food-delivery app in six Saudi cities: 200,000 active customers, restaurants, and couriers shared by everyone. Two AI features AI-ranked search (test T-101) and an in-app chat assistant (T-401). Each adds latency, cost and new ways to harm. The people The head of experimentation chairs the review board. The search product manager owns search. The head of courier operations runs couriers. The data protection officer protects data. You are the analyst. All data is synthetic, generated with fixed seeds: about two million orders over 28 pre-period and 28 test days.",
+      "href": "../slides/day1.html#meet-the-marketplace"
     },
     {
       "deck": "day1",
@@ -96,7 +96,7 @@
       "n": 10,
       "session": 1,
       "title": "Untriggered customers add variance and no signal",
-      "text": "Why dilution costs power Untriggered customers add variance and no signal The effect shrinks by the trigger rate, here 0.425. The noise does not shrink: 57% of the customers still vary. Dividing the effect by 0.425 multiplies the customers needed by 1 / 0.425² ≈ 5.5; the assigned population is only 1 / 0.425 ≈ 2.4 times the triggered one. 5.5 vs 3.7 standard errors from zero: triggered against diluted (Lab 1.1)",
+      "text": "Why dilution costs power Untriggered customers add variance and no signal The effect shrinks by the trigger rate, here 0.425. The noise does not shrink: 57% of the customers still vary. Shrinking the effect to 0.425 of its size multiplies the customers needed by 1 / 0.425² ≈ 5.5; the assigned population is only 1 / 0.425 ≈ 2.4 times the triggered one. 5.5 vs 3.7 standard errors from zero: triggered against diluted (Lab 1.1)",
       "href": "../slides/day1.html#dilution-formula"
     },
     {
@@ -132,7 +132,7 @@
       "n": 14,
       "session": 2,
       "title": "A split that differs from its plan voids the result",
-      "text": "The first check on every test A split that differs from its plan voids the result Planned 50/50; observed 50,221 control and 49,028 treatment in T-203. A chi-square test against the plan: p = 0.00015. The users who went missing were not missing at random, so the remaining arms are no longer comparable. 49.4% treatment share in T-203: small to the eye, decisive to the test Never read the metrics of a test that fails this check. Find the cause first.",
+      "text": "The first check on every test A split that differs from its plan voids the result Planned 50/50; observed 50,221 control and 49,028 treatment in T-203. A chi-square test against the plan: p = 0.00015. DS-205 checked the counts once. Here the check is a gate on every test. The missing users were not missing at random: the arms no longer compare. 49.4% treatment share in T-203: small to the eye, decisive to the test Never read the metrics of a test that fails this check. Find the cause first.",
       "href": "../slides/day1.html#srm-what"
     },
     {
@@ -159,7 +159,7 @@
       "n": 17,
       "session": 2,
       "title": "Reshuffle real data to measure the false-win rate you really have",
-      "text": "A/A tests Reshuffle real data to measure the false-win rate you really have Take 28 days of pre-period revenue per customer. Split the customers at random into two halves. Run the analysis you plan to use. Record p. Repeat 500 times. Count p below 0.05. 5.8% false wins over 500 reshuffles (expected 5% ± 1.9) The customer-level Welch test is calibrated on Sufrah's heavy-tailed revenue.",
+      "text": "A/A tests Reshuffle real data to measure the false-win rate you really have Take 28 days of pre-period revenue per customer. Split the customers at random into two halves. Run the analysis you plan to use. Record p. Repeat 500 times. Count p below 0.05. 5.8% false wins over 500 reshuffles (expected 5% ± 1.9) The customer-level Welch test is calibrated on the marketplace's heavy-tailed revenue.",
       "href": "../slides/day1.html#aa-tests"
     },
     {
@@ -168,7 +168,7 @@
       "n": 18,
       "session": 2,
       "title": "A new feature can win because it is new",
-      "text": "A trust problem in time A new feature can win because it is new Novelty : customers try the change because it is different; the lift fades. Primacy : customers used to the old version resist; the lift grows. Check the effect by week since first exposure, not only in total. Day 4 Luqma, the chat assistant, lifts orders by 5.8% in week one and by nothing measurable in week four. Lab 4.1 measures it.",
+      "text": "A trust problem in time A new feature can win because it is new Novelty : customers try the change because it is different; the lift fades. Primacy : customers used to the old version resist; the lift grows. Check the effect by week since first exposure, not only in total. Day 4 The chat assistant lifts orders by 5.8% in week one and by nothing measurable in week four. Lab 4.1 measures it.",
       "href": "../slides/day1.html#novelty"
     },
     {
@@ -266,8 +266,8 @@
       "id": "s4",
       "n": 29,
       "session": 4,
-      "title": "Power for heavy-tailed metrics",
-      "text": "Session 4 Power for heavy-tailed metrics Compute a sample size with the two-sample formula Estimate power by simulation from historical data Explain when the formula and the simulation disagree for a heavy-tailed metric 04",
+      "title": "Sizing tests on heavy-tailed metrics",
+      "text": "Session 4 Sizing tests on heavy-tailed metrics Size a test for a relative lift from the metric's coefficient of variation Estimate power by simulation from historical data Explain why a size computed from a small sample of a heavy-tailed metric is unstable 04",
       "href": "../slides/day1.html#s4"
     },
     {
@@ -276,7 +276,7 @@
       "n": 30,
       "session": 4,
       "title": "Sample size grows with the variance and with one over the effect squared",
-      "text": "From the pre-work Sample size grows with the variance and with one over the effect squared n_per_arm = 2 * (z_0.975 + z_0.80)**2 * sd**2 / delta**2 = 2 * 7.85 * sd**2 / delta**2 Halve the effect: four times the customers. Halve the standard deviation: a quarter of them. Day 2 is about the second line.",
+      "text": "Recall from DS-205 Sample size grows with the variance and with one over the effect squared n_per_arm = 2 * (z_0.975 + z_0.80)**2 * sd**2 / delta**2 = 2 * 7.85 * sd**2 / delta**2 DS-205 sized tests with this formula. It is not re-taught here. This session asks what a heavy tail does to sigma, the standard deviation. Day 2 is about making sigma smaller.",
       "href": "../slides/day1.html#power-recap"
     },
     {
@@ -290,8 +290,17 @@
     },
     {
       "deck": "day1",
-      "id": "power-by-simulation",
+      "id": "cv-decides",
       "n": 32,
+      "session": 4,
+      "title": "For a relative lift, the coefficient of variation sets the size",
+      "text": "Lab 1.4, step 2 For a relative lift, the coefficient of variation sets the size n_per_arm = 2 * 7.85 * cv**2 / lift**2 # cv = sd / mean Metric, 28 days Mean SD CV Per arm, 2% lift Revenue per customer 511 SAR 747 SAR 1.46 83,699 Orders per customer 6.43 6.61 1.03 41,480 The units drop out. (1.46 / 1.03)² is about 2, so revenue needs about twice the customers of orders.",
+      "href": "../slides/day1.html#cv-decides"
+    },
+    {
+      "deck": "day1",
+      "id": "power-by-simulation",
+      "n": 33,
       "session": 4,
       "title": "Simulate the test you will run on the data you have",
       "text": "Power by simulation Simulate the test you will run on the data you have for _ in range(sims): c = rng.choice(values, n) # control arm from history t = rng.choice(values, n) * (1 + lift) # treatment arm, lifted hits += ttest_ind(t, c, equal_var=False).pvalue < 0.05 power = hits / sims Keeps the real distribution, tail included. Works for any analysis: capping, triggering, a sequential plan, a ratio metric.",
@@ -300,16 +309,25 @@
     {
       "deck": "day1",
       "id": "formula-vs-sim",
-      "n": 33,
+      "n": 34,
       "session": 4,
       "title": "At 84,000 per arm the formula and the simulation agree",
-      "text": "Lab 1.4, full mode, 400 simulations At 84,000 per arm the formula and the simulation agree Customers per arm Simulated power Formula 20,924 0.31 0.29 41,849 0.57 0.51 83,699 0.77 0.80 104,623 0.85 0.88 What the formula hides. Its standard deviation came from one sample. A sample that missed a few giant orders gives a sigma, and a size, that are too small.",
+      "text": "Lab 1.4, full mode, 400 simulations At 84,000 per arm the formula and the simulation agree Customers per arm Simulated power Formula 20,924 0.31 0.29 41,849 0.57 0.51 83,699 0.77 0.80 104,623 0.85 0.88 What the formula hides. Its standard deviation came from one sample: the next slide shows how much that matters.",
       "href": "../slides/day1.html#formula-vs-sim"
     },
     {
       "deck": "day1",
+      "id": "small-sample-sd",
+      "n": 35,
+      "session": 4,
+      "title": "A size computed from 2,000 customers is usually too small",
+      "text": "Lab 1.4, step 4 A size computed from 2,000 customers is usually too small Sized from Customers per arm The full history, 85,080 customers 83,699 2,000 customers, median of 200 draws 73,987 2,000 customers, 10th percentile 62,859 2,000 customers, 90th percentile 128,639 Most small samples miss the few giant group orders. So their standard deviation, and the size, come out too small. One draw in four gives less than 80% of the full-history size. So: size a heavy-tailed metric on the longest history you have, and check it by simulation.",
+      "href": "../slides/day1.html#small-sample-sd"
+    },
+    {
+      "deck": "day1",
       "id": "traffic",
-      "n": 34,
+      "n": 36,
       "session": 4,
       "title": "Revenue needs twice the traffic of orders for the same 2% lift",
       "text": "Lab 1.4, step 5 Revenue needs twice the traffic of orders for the same 2% lift Revenue per customer 83,699 per arm, about 55 days Orders per customer 41,480 per arm, about 27 days So T-101 runs 28 days on orders per triggered customer. Revenue becomes a guardrail with a one-sided limit.",
@@ -317,26 +335,26 @@
     },
     {
       "deck": "day1",
-      "id": "check-power",
-      "n": 35,
+      "id": "check-cv",
+      "n": 37,
       "session": 4,
-      "title": "How many customers for a smaller effect?",
-      "text": "Checkpoint How many customers for a smaller effect? A test needs 41,000 customers per arm to detect a 2% lift in orders with 80% power. The product manager now wants to detect 1%. Roughly how many per arm? 82,000 58,000 20,500 164,000",
-      "href": "../slides/day1.html#check-power"
+      "title": "Which primary metric is cheaper to test?",
+      "text": "Checkpoint Which primary metric is cheaper to test? A test must detect a 3% lift. Basket value: mean 80 SAR, standard deviation 120 SAR. Orders per customer: mean 2.0, standard deviation 1.6. Which needs fewer customers per arm, and about how many fewer? Basket value: 3% of 80 SAR is a larger difference Orders, about 1.9 times fewer, since 1.5 / 0.8 is about 1.9 Neither: the same 3% lift needs the same size on any metric Orders, about 3.5 times fewer, since (1.5 / 0.8)² is about 3.5",
+      "href": "../slides/day1.html#check-cv"
     },
     {
       "deck": "day1",
       "id": "lab-1-4",
-      "n": 36,
+      "n": 38,
       "session": 4,
       "title": "Power by simulation for the search test",
-      "text": "Lab 1.4 · 25 min Power by simulation for the search test Size the search test by simulation on revenue per user and compare with the textbook formula, for triggered customers. D1_4_power_heavy_tails.ipynb Revenue per triggered customer: mean, spread, tail 4 min The formula: customers per arm for a 2% lift 5 min Power by simulation at that size 7 min A power curve and the size for 80% power 5 min Weeks of traffic needed, and the same for orders per customer 4 min ✱ Stretch: Repeat with a 1% lift and say whether the test is worth running",
+      "text": "Lab 1.4 · 25 min Power by simulation for the search test Size the search test from the coefficient of variation, check it by simulation on revenue per customer, and measure how far a small sample can mislead. D1_4_power_heavy_tails.ipynb Revenue per triggered customer: mean, spread, tail 4 min The size from the coefficient of variation, for a 2% lift 5 min Power by simulation at that size 7 min A power curve, and the size a small sample would give 5 min Weeks of traffic needed, and the same for orders per customer 4 min ✱ Stretch: Size on all customers instead of the triggered ones, and compare",
       "href": "../slides/day1.html#lab-1-4"
     },
     {
       "deck": "day1",
       "id": "wrap-up",
-      "n": 37,
+      "n": 39,
       "session": 4,
       "title": "Three things to keep",
       "text": "Day 1 Three things to keep Trigger, in both arms Analyse who could be affected, with the same rule in control. Check the split first A sample ratio mismatch voids the test; find the cause before any metric. Write the limits first A primary, guardrails with numbers, and a size from simulation, all before the test.",
@@ -345,7 +363,7 @@
     {
       "deck": "day1",
       "id": "next",
-      "n": 38,
+      "n": 40,
       "session": 4,
       "title": "Next: the same test, a narrower interval",
       "text": "Day 2 Next: the same test, a narrower interval Capping the tail, and what it changes in the estimate Pre-period data that removes most of the noise Intervals for ratio metrics that respect the customer",
@@ -375,7 +393,7 @@
       "n": 3,
       "session": 0,
       "title": "Which check comes first?",
-      "text": "Review of Day 1 Which check comes first? The analyst receives the results of a 28-day test with a 4% lift on the primary metric, all guardrails green. Which check does she run before reading any of it? Regression adjustment, to narrow the interval A false discovery correction over the segments The sample ratio check on the assignment counts A power calculation for the observed effect",
+      "text": "Review of Day 1 Which check comes first? The analyst receives the results of a 28-day test with a 4% lift on the primary metric, all guardrails green. Which check comes first, before reading any of it? Regression adjustment, to narrow the interval A false discovery correction over the segments The sample ratio check on the assignment counts A power calculation for the observed effect",
       "href": "../slides/day2.html#review-day1"
     },
     {
@@ -393,7 +411,7 @@
       "n": 5,
       "session": 1,
       "title": "One customer in a hundred carries half the variance of revenue",
-      "text": "Lab 2.1, step 1 One customer in a hundred carries half the variance of revenue 753 SAR, standard deviation of revenue per triggered customer 536 SAR, the same without the top 1% of customers 49% of the variance from that top 1% 85,080 triggered customers, 561,609 test-period orders. About one order in a hundred is a group order worth many baskets.",
+      "text": "Lab 2.1, step 1 One customer in a hundred carries half the variance of revenue 753 SAR (Saudi riyals), standard deviation of revenue per triggered customer 536 SAR, the same without the top 1% of customers 49% of the variance from that top 1% 85,080 triggered customers, 561,609 test-period orders. About one order in a hundred is a group order worth many baskets. Why it matters. The width of the interval grows with this variance. So a few large orders decide how precise the revenue test is.",
       "href": "../slides/day2.html#variance-sources"
     },
     {
@@ -402,7 +420,7 @@
       "n": 6,
       "session": 1,
       "title": "Count each order up to a cap set from both arms pooled",
-      "text": "Capping, also called winsorising Count each order up to a cap set from both arms pooled cap = orders.value.quantile(0.99) # pooled v = orders.value.clip(upper=cap) revenue = v.groupby(orders.customer_id).sum() Cap SAR 99.9th percentile 1,402 99th percentile 337 95th percentile 184 Never set the cap per arm. A cap that depends on the treatment can create a difference on its own.",
+      "text": "Capping, also called winsorising Count each order up to a cap set from both arms pooled cap = orders.value.quantile(0.99) # pooled v = orders.value.clip(upper=cap) revenue = v.groupby(orders.customer_id).sum() Cap SAR 99.9th percentile 1,402 99th percentile 337 95th percentile 184 In plain words: an order above the cap counts as the cap. At the 99th percentile, a SAR 2,000 order counts as SAR 337. Never set the cap per arm. A cap that depends on the treatment can create a difference on its own.",
       "href": "../slides/day2.html#capping-rule"
     },
     {
@@ -411,7 +429,7 @@
       "n": 7,
       "session": 1,
       "title": "A capped metric estimates a different, smaller effect",
-      "text": "The price of a cap A capped metric estimates a different, smaller effect The ranking adds orders, some of them group orders. Capped, those orders count for less: the effect on the capped metric is smaller than on revenue. That gap is a bias if the decision is about revenue. Only in synthetic data The generator knows every customer's orders under both arms, so the true effect of each cap is exact. No real test can measure this bias; a simulation can.",
+      "text": "The price of a cap A capped metric estimates a different, smaller effect The ranking adds orders, some of them group orders. Capped, those orders count for less: the effect on the capped metric is smaller than on revenue. That gap is a bias if the decision is about revenue. Only in synthetic data The generator knows every customer's orders under both arms, so the true effect of each cap is exact. No real test can measure this bias; a simulation can. Two terms. The estimand is the quantity a test sets out to estimate. Bias is an error that stays on average, however large the test.",
       "href": "../slides/day2.html#cap-changes-estimand"
     },
     {
@@ -420,7 +438,7 @@
       "n": 8,
       "session": 1,
       "title": "The 99th-percentile cap gives the smallest total error",
-      "text": "Lab 2.1, full mode The 99th-percentile cap gives the smallest total error Cap Estimate Standard error True effect Bias against uncapped Root mean square error none 20.13 5.16 17.91 0 5.16 99.9th 19.71 4.34 17.37 -0.54 4.37 99th 19.11 4.02 16.70 -1.21 4.20 95th 17.92 3.72 15.91 -1.99 4.23 SAR per triggered customer over 28 days.",
+      "text": "Lab 2.1, full mode The 99th-percentile cap gives the smallest total error Cap Estimate Standard error True effect Bias against uncapped Root mean square error none 20.13 5.16 17.91 0 5.16 99.9th 19.71 4.34 17.37 -0.54 4.37 99th 19.11 4.02 16.70 -1.21 4.20 95th 17.92 3.72 15.91 -1.99 4.23 SAR per triggered customer over 28 days. Bias: each cap's true effect minus the uncapped one, 17.91. In plain words. Root mean square error joins both errors: the square root of bias² plus standard error². It is smallest at the 99th percentile.",
       "href": "../slides/day2.html#cap-tradeoff"
     },
     {
@@ -429,7 +447,7 @@
       "n": 9,
       "session": 1,
       "title": "Pre-register the cap, report the uncapped result beside it",
-      "text": "Writing it down Pre-register the cap, report the uncapped result beside it The percentile and the data it comes from: pooled, before the test. What the metric now means: revenue with each order counted up to SAR 337. The uncapped estimate in the appendix, so nobody wonders what was hidden. Capping is not deleting. The large orders stay in the data; they just stop deciding the interval.",
+      "text": "Writing it down Pre-register the cap, report the uncapped result beside it To pre-register is to write the analysis rules down before the test starts. The percentile and the data it comes from: pooled, before the test. What the metric now means: revenue with each order counted up to SAR 337. The uncapped estimate in the appendix, so nobody wonders what was hidden. Capping is not deleting. The large orders stay in the data; they just stop deciding the interval.",
       "href": "../slides/day2.html#cap-reporting"
     },
     {
@@ -465,7 +483,7 @@
       "n": 13,
       "session": 2,
       "title": "Last month's orders predict this month's, whatever the arm",
-      "text": "The idea Last month's orders predict this month's, whatever the arm 0.85 correlation between orders in the 28 pre-period days and the 28 test days, triggered customers Most of the variance between customers is habit, and habit was there before the test. Remove what the pre-period predicts and the remaining noise is small. The pre-period cannot carry the effect: it ended before assignment.",
+      "text": "The idea Last month's orders predict this month's, whatever the arm 0.85 correlation between orders in the 28 pre-period days and the 28 test days, triggered customers Most of the variance between customers is habit, and habit was there before the test. Remove what the pre-period predicts and the remaining noise is small. The pre-period cannot carry the effect: it ended before assignment. In plain words. The pre-period is the 28 days before the test. Heavy orderers then are heavy orderers now, in either arm.",
       "href": "../slides/day2.html#habits-persist"
     },
     {
@@ -474,7 +492,7 @@
       "n": 14,
       "session": 2,
       "title": "Subtract theta times the centred pre-period metric",
-      "text": "CUPED Subtract theta times the centred pre-period metric theta = cov(y, x) / var(x) # both arms pooled y_cuped = y - theta * (x - x.mean()) diff_ci(y_cuped, t) Same expected difference: the term has mean zero in each arm. Variance multiplied by 1 - rho²: here 0.27. theta = 0.864 for orders in T-101.",
+      "text": "CUPED: controlled-experiment using pre-experiment data Subtract theta times the centred pre-period metric theta = cov(y, x) / var(x) # both arms pooled y_cuped = y - theta * (x - x.mean()) diff_ci(y_cuped, t) Same expected difference: the term has mean zero in each arm. Variance multiplied by 1 - rho²: here 0.27. rho is the correlation between pre-period and test orders. theta = 0.864 for orders in T-101. In plain words. Each result goes down by theta per past order above the average, and up per order below it.",
       "href": "../slides/day2.html#cuped-formula"
     },
     {
@@ -483,7 +501,7 @@
       "n": 15,
       "session": 2,
       "title": "The interval halves; the estimate stays compatible",
-      "text": "Lab 2.2, full mode The interval halves; the estimate stays compatible Orders per triggered customer Difference Standard error 95% interval Unadjusted +0.253 0.046 +0.163 to +0.343 Adjusted (CUPED) +0.226 0.024 +0.179 to +0.273 73% less variance 3.7× the customers an unadjusted test would need for the same precision",
+      "text": "Lab 2.2, full mode The interval halves; the estimate stays compatible Orders per triggered customer Difference Standard error 95% interval Unadjusted +0.253 0.046 +0.163 to +0.343 Adjusted (CUPED) +0.226 0.024 +0.179 to +0.273 73% less variance 3.7× the customers an unadjusted test would need for the same precision Why the estimate moved. By chance, the treatment arm ordered slightly more before the test. The adjustment removes that head start.",
       "href": "../slides/day2.html#cuped-result"
     },
     {
@@ -492,7 +510,7 @@
       "n": 16,
       "session": 2,
       "title": "Regression adjustment gives the same number to four decimals",
-      "text": "The same thing, as a regression Regression adjustment gives the same number to four decimals d = df.assign(xc=df.orders_pre - df.orders_pre.mean()) fit = smf.ols(\"orders ~ treat + xc\", data=d).fit(cov_type=\"HC2\") fit.params[\"treat\"], fit.bse[\"treat\"] # 0.2261, 0.0241 The regression form extends to several covariates: pre-period orders, revenue, city. Use robust standard errors; centre the covariate so the treatment coefficient is the average effect.",
+      "text": "The same thing, as a regression Regression adjustment gives the same number to four decimals d = df.assign(xc=df.orders_pre - df.orders_pre.mean()) fit = smf.ols(\"orders ~ treat + xc\", data=d).fit(cov_type=\"HC2\") fit.params[\"treat\"], fit.bse[\"treat\"] # 0.2261, 0.0241 The regression form extends to several covariates: pre-period orders, revenue, city. Use robust standard errors; centre the covariate so the treatment coefficient is the average effect. A covariate is a variable that helps predict the outcome. HC2 is one kind of robust standard error.",
       "href": "../slides/day2.html#cuped-regression"
     },
     {
@@ -501,7 +519,7 @@
       "n": 17,
       "session": 2,
       "title": "Report the gain as customers: it is what the business buys",
-      "text": "Reporting the saving Report the gain as customers: it is what the business buys Orders, 28 pre-period days 3.7× the customers Revenue, 28 pre-period days about 1.5× Gain = 1 / (1 - rho²). Orders: rho = 0.85. Revenue: rho = 0.59, so 1 / (1 - 0.34) ≈ 1.5. For T-101 : a revenue test that needed 55 days on Day 1 needs far fewer with capping and adjustment together.",
+      "text": "Reporting the saving Report the gain as customers: it is what the business buys Effective sample size: the customers an unadjusted test would need for the same precision. Orders, 28 pre-period days 3.7× the customers Revenue, 28 pre-period days about 1.5× Gain = 1 / (1 - rho²). Orders: rho = 0.85. Revenue: rho = 0.59, so 1 / (1 - 0.34) ≈ 1.5. For T-101 : a revenue test that needed 55 days on Day 1 needs far fewer with capping and adjustment together.",
       "href": "../slides/day2.html#effective-n"
     },
     {
@@ -537,7 +555,7 @@
       "n": 21,
       "session": 3,
       "title": "Orders per session: the numerator and the denominator both vary",
-      "text": "Ratio metrics Orders per session: the numerator and the denominator both vary Randomised: customers. Counted: sessions and orders. The metric: all orders over all sessions in the arm, a ratio of two sums. Not the mean of each customer's own rate, which weights a one-session customer like a fifty-session one. 0.2036 vs 0.1964 orders per session, treatment and control: +3.7%",
+      "text": "Ratio metrics Orders per session: the numerator and the denominator both vary Randomised: customers. Counted: sessions and orders. The unit of randomisation is what the coin flip assigns: here, the customer. The metric: all orders over all sessions in the arm, a ratio of two sums. Not the mean of each customer's own rate, which weights a one-session customer like a fifty-session one. 0.2036 vs 0.1964 orders per session, treatment and control: +3.7%",
       "href": "../slides/day2.html#ratio-metrics"
     },
     {
@@ -546,7 +564,7 @@
       "n": 22,
       "session": 3,
       "title": "Treating sessions as independent makes the interval 2.6 times too narrow",
-      "text": "The trap Treating sessions as independent makes the interval 2.6 times too narrow Naive, sessions as trials ± 0.0009 Delta method, by customer ± 0.0024 Why it matters. An interval 2.6 times too narrow turns noise into wins: the A/A test of Day 1 would show far more than 5% false wins.",
+      "text": "The trap Treating sessions as independent makes the interval 2.6 times too narrow Naive, sessions as trials ± 0.0009 Delta method, by customer ± 0.0024 The naive formula treats 2.8 million sessions as independent trials. But one customer's sessions are alike, so only the 85,080 customers are independent. Why it matters. An interval 2.6 times too narrow turns noise into wins. The A/A test of Day 1, with two identical arms, would show far more than 5% false wins.",
       "href": "../slides/day2.html#naive-too-narrow"
     },
     {
@@ -555,7 +573,7 @@
       "n": 23,
       "session": 3,
       "title": "Compute the variance of a ratio from customer-level sums",
-      "text": "The delta method Compute the variance of a ratio from customer-level sums o, s = arm.orders, arm.sessions # one row per customer r = o.mean() / s.mean() c = np.cov(o, s) var_r = (c[0,0] - 2*r*c[0,1] + r**2*c[1,1]) / (n * s.mean()**2) A first-order Taylor expansion of mean(O) / mean(S) around its expectation. Every term is per customer, the unit that was randomised.",
+      "text": "The delta method Compute the variance of a ratio from customer-level sums o, s = arm.orders, arm.sessions # one row per customer r = o.mean() / s.mean() c = np.cov(o, s) var_r = (c[0,0] - 2*r*c[0,1] + r**2*c[1,1]) / (n * s.mean()**2) A first-order Taylor expansion of mean(O) / mean(S) around its expectation: a straight-line approximation. Every term is per customer, the unit that was randomised. In plain words. The delta method approximates the variance of a ratio from the spread of its two parts. Here the parts are each customer's orders and sessions.",
       "href": "../slides/day2.html#delta-method"
     },
     {
@@ -564,7 +582,7 @@
       "n": 24,
       "session": 3,
       "title": "A bootstrap over customers agrees within 4%",
-      "text": "The check A bootstrap over customers agrees within 4% Method Standard error 95% interval of the difference Naive, sessions 0.00048 +0.0063 to +0.0081 Delta method 0.00124 +0.0048 to +0.0096 Bootstrap, 1,000 resamples of customers 0.00120 +0.0048 to +0.0095 Poisson bootstrap: each customer gets a weight from Poisson(1), all their sessions and orders with it.",
+      "text": "The check A bootstrap over customers agrees within 4% Method Standard error 95% interval of the difference Naive, sessions 0.00048 +0.0063 to +0.0081 Delta method 0.00124 +0.0048 to +0.0096 Bootstrap, 1,000 resamples of customers 0.00120 +0.0048 to +0.0095 Poisson bootstrap: each customer gets a weight from Poisson(1), all their sessions and orders with it. A weight of zero leaves a customer out; two counts them twice. Why it matters. Two different methods agree, so the delta method's approximation holds here.",
       "href": "../slides/day2.html#bootstrap-check"
     },
     {
@@ -600,7 +618,7 @@
       "n": 28,
       "session": 4,
       "title": "Use the strata in the design, or in the analysis",
-      "text": "Stratification Use the strata in the design, or in the analysis Stratified assignment Randomise 50/50 inside each city. The arms cannot differ in their city mix. Post-stratification Randomise simply, then estimate city by city and weight by each city's share. Both remove the noise that comes from differences between cities. Neither can remove more than the cities explain.",
+      "text": "Stratification Use the strata in the design, or in the analysis A stratum is a group of similar customers, here a city. Stratified assignment Randomise 50/50 inside each city. The arms cannot differ in their city mix. Post-stratification Randomise simply, then estimate city by city and weight by each city's share. Both remove the noise that comes from differences between cities. Neither can remove more than the cities explain.",
       "href": "../slides/day2.html#two-ways-strata"
     },
     {
@@ -609,7 +627,7 @@
       "n": 29,
       "session": 4,
       "title": "Estimate per city, weight by each city's share",
-      "text": "Lab 2.4, step 3 Estimate per city, weight by each city's share g = d.groupby([\"city\", \"treat\"]).orders.agg([\"mean\", \"var\", \"size\"]).unstack(\"treat\") w = (g[\"size\"][0] + g[\"size\"][1]) / len(d) est = (w * (g[\"mean\"][1] - g[\"mean\"][0])).sum() se = sqrt((w**2 * (g[\"var\"][1]/g[\"size\"][1] + g[\"var\"][0]/g[\"size\"][0])).sum())",
+      "text": "Lab 2.4, step 3 Estimate per city, weight by each city's share g = d.groupby([\"city\", \"treat\"]).orders.agg([\"mean\", \"var\", \"size\"]).unstack(\"treat\") w = (g[\"size\"][0] + g[\"size\"][1]) / len(d) est = (w * (g[\"mean\"][1] - g[\"mean\"][0])).sum() se = sqrt((w**2 * (g[\"var\"][1]/g[\"size\"][1] + g[\"var\"][0]/g[\"size\"][0])).sum()) Mean, variance and count of orders for each city and arm. Each city's weight: its share of all triggered customers. The estimate: the city differences, weighted and added. The standard error: each city's variance of the difference, times its share squared, added, then the square root.",
       "href": "../slides/day2.html#post-strat-formula"
     },
     {
@@ -618,7 +636,7 @@
       "n": 30,
       "session": 4,
       "title": "Cities differ in their means, and explain 1.2% of the variance",
-      "text": "Lab 2.4, step 1 Cities differ in their means, and explain 1.2% of the variance Riyadh 7.36 Jeddah 6.90 Dammam 6.39 Makkah 5.87 Madinah 5.63 Abha 5.09 Orders per triggered customer in the test period. The spread inside each city (standard deviations of 5 to 7.4) dwarfs the spread between them.",
+      "text": "Lab 2.4, step 1 Cities differ in their means, and explain 1.2% of the variance City C1 7.36 City C2 6.90 City C3 6.39 City C4 5.87 City C5 5.63 City C6 5.09 Orders per triggered customer in the test period. The spread inside each city (standard deviations of 5 to 7.4) dwarfs the spread between them. In plain words. A customer's city says little about how much they order. So city strata can remove little noise.",
       "href": "../slides/day2.html#cities-differ"
     },
     {
@@ -627,7 +645,7 @@
       "n": 31,
       "session": 4,
       "title": "City strata buy almost nothing; pre-period strata buy a lot",
-      "text": "Lab 2.4, full mode City strata buy almost nothing; pre-period strata buy a lot Estimator, orders per triggered customer Estimate Standard error Simple difference +0.253 0.046 Post-stratified by city +0.258 0.046 Post-stratified by pre-period deciles +0.227 0.028 CUPED, pre-period orders (Lab 2.2) +0.226 0.024 On a 3,000-customer pilot repeated 1,000 times, city post-stratification cut the variance by 1.3%.",
+      "text": "Lab 2.4, full mode City strata buy almost nothing; pre-period strata buy a lot Estimator, orders per triggered customer Estimate Standard error Simple difference +0.253 0.046 Post-stratified by city +0.258 0.046 Post-stratified by pre-period deciles +0.227 0.028 CUPED, pre-period orders (Lab 2.2) +0.226 0.024 On a 3,000-customer pilot repeated 1,000 times, city post-stratification cut the variance by 1.3%. Deciles: ten equal groups of customers, ranked by pre-period orders. In plain words. Strata help only as much as they predict the outcome.",
       "href": "../slides/day2.html#strata-result"
     },
     {
@@ -636,7 +654,7 @@
       "n": 32,
       "session": 4,
       "title": "When does stratifying by city pay off?",
-      "text": "Checkpoint When does stratifying by city pay off? Sufrah plans a 2,000-customer pilot in two cities whose customers order at very different rates. Which design reduces the variance of the estimate most? A simple 50/50 randomisation, analysed as a simple difference Strata for every district, analysed per district Randomisation within each city, analysed with the city strata A separate test in each city, reported side by side",
+      "text": "Checkpoint When does stratifying by city pay off? The marketplace plans a 2,000-customer pilot in two cities whose customers order at very different rates. Which design reduces the variance of the estimate most? A simple 50/50 randomisation, analysed as a simple difference Strata for every district, analysed per district Randomisation within each city, analysed with the city strata A separate test in each city, reported side by side",
       "href": "../slides/day2.html#check-strata"
     },
     {
@@ -681,7 +699,7 @@
       "n": 2,
       "session": 0,
       "title": "Monitoring and interference",
-      "text": "Today Monitoring and interference Session 1 · Group sequential designs Looking every day and stopping at the first p below 0.05 inflates false wins; spending alpha across looks does not Session 2 · Always-valid tests A test that stays valid at every look, whenever you stop, at a price in power Session 3 · Interference in marketplaces When treated and control customers share couriers, a customer-randomised test measures stealing, not the change Session 4 · Cluster and switchback designs Randomise what shares the couriers, city by hour, and pay for it in power",
+      "text": "Today Monitoring and interference Session 1 · Group sequential designs Looking every day and stopping at the first p below 0.05 inflates false wins; spending alpha across looks does not Session 2 · Always-valid tests A test that stays valid at every look, whenever you stop, at a price in power Session 3 · Interference in marketplaces When treated and control customers share couriers, a customer-randomised test measures stealing, not the change Session 4 · Switchback designs Randomise what shares the couriers, city by hour, and pay for it in power",
       "href": "../slides/day3.html#agenda"
     },
     {
@@ -708,7 +726,7 @@
       "n": 5,
       "session": 1,
       "title": "Stopping at the first p below 0.05 gives 28% false wins",
-      "text": "Lab 3.1, step 1 Stopping at the first p below 0.05 gives 28% false wins 28.1% of 4,000 simulated tests with no effect cross 1.96 on at least one of 28 daily looks Each look is another chance for noise to cross the line. The daily z values are correlated, so the rate is not 1 - 0.95²⁸, but it is still far above 5%. The fixed test, one look on day 28: 5.3%.",
+      "text": "Recall from DS-205 · Lab 3.1, step 1 Stopping at the first p below 0.05 gives 28% false wins 28.1% of 4,000 simulated tests with no effect cross 1.96 on at least one of 28 daily looks Each look is another chance for noise to cross the line. The daily z values are correlated, so the rate is not 1 - 0.95²⁸, but it is still far above 5%. The fixed test, one look on day 28: 5.3%. DS-205 measured this and banned the daily look. Today keeps the looks and repairs the error rate. In plain words: a |z| above 1.96 means p below 0.05.",
       "href": "../slides/day3.html#peeking-cost"
     },
     {
@@ -717,7 +735,7 @@
       "n": 6,
       "session": 1,
       "title": "Spend the 5% across the looks, on a schedule fixed in advance",
-      "text": "The idea Spend the 5% across the looks, on a schedule fixed in advance def obf(t, alpha=0.05): # t: share of the plan z = norm.ppf(1 - alpha / 2) return 2 - 2 * norm.cdf(z / sqrt(t)) Day Alpha spent 7 0.0001 14 0.0056 21 0.0236 28 0.0500 Almost nothing early, when the data is thin; nearly all at the end.",
+      "text": "The idea Spend the 5% across the looks, on a schedule fixed in advance def obf(t, alpha=0.05): # t: share of the plan z = norm.ppf(1 - alpha / 2) return 2 - 2 * norm.cdf(z / sqrt(t)) Day Alpha spent 7 0.0001 14 0.0056 21 0.0236 28 0.0500 Almost nothing early, when the data is thin; nearly all at the end. Three terms. Alpha spending shares the 5% among the looks. A spending function sets each share; O'Brien-Fleming is one type. Its input t, the information fraction, is the share of planned data seen: day 14 of 28 is 0.5.",
       "href": "../slides/day3.html#alpha-spending"
     },
     {
@@ -726,7 +744,7 @@
       "n": 7,
       "session": 1,
       "title": "Compute each day's boundary by simulation",
-      "text": "Lab 3.1, step 3 Compute each day's boundary by simulation Simulate 40,000 tests with no effect. At day k, among tests not yet stopped, find the |z| that stops exactly the alpha spent at day k, as a share of all tests. Stop those tests; move to day k + 1. Day 7 3.80 Day 14 2.91 Day 21 2.44 Day 28 2.14",
+      "text": "Lab 3.1, step 3 Compute each day's boundary by simulation Simulate 40,000 tests with no effect. At day k, among tests not yet stopped, find the |z| that stops exactly the alpha spent at day k, as a share of all tests. Stop those tests; move to day k + 1. Day 7 3.80 Day 14 2.91 Day 21 2.44 Day 28 2.14 In plain words. A boundary is the |z| a test must pass on that day to stop and declare a win. Day 28 needs 2.14, not 1.96, because earlier looks used some alpha.",
       "href": "../slides/day3.html#boundaries-by-simulation"
     },
     {
@@ -735,7 +753,7 @@
       "n": 8,
       "session": 1,
       "title": "Five percent false wins, nearly the same power, a week saved",
-      "text": "Lab 3.1, full mode, fresh simulations Five percent false wins, nearly the same power, a week saved Design False-positive rate Power, true lift 1.6% Mean stopping day Fixed, one look on day 28 0.053 0.777 28 Daily peeking at 1.96 0.281 not valid not valid Group sequential, O'Brien-Fleming 0.052 0.759 21.1",
+      "text": "Lab 3.1, full mode, fresh simulations Five percent false wins, nearly the same power, a week saved Design False-positive rate Power, true lift 1.6% Mean stopping day Fixed, one look on day 28 0.053 0.777 28 Daily peeking at 1.96 0.281 not valid not valid Group sequential, O'Brien-Fleming 0.052 0.759 21.1 The plan keeps false wins at 5%. Two points of power buy about a week.",
       "href": "../slides/day3.html#gst-result"
     },
     {
@@ -753,7 +771,7 @@
       "n": 10,
       "session": 1,
       "title": "Day 5: the dashboard is green",
-      "text": "Checkpoint Day 5: the dashboard is green A 28-day test with an O'Brien-Fleming plan shows z = 2.4 on day 5. The boundary on day 5 is infinite. The search product manager wants to launch. What do you tell him? The result is significant at 5%, so launch We should not have looked at day 5 at all Keep running: the evidence has not crossed the planned boundary Switch to a Pocock plan, whose day-5 boundary is lower",
+      "text": "Checkpoint Day 5: the dashboard is green A 28-day test with an O'Brien-Fleming plan shows z = 2.4 on day 5. The boundary on day 5 is infinite. The search product manager wants to launch. What is your answer? The result is significant at 5%, so launch We should not have looked at day 5 at all Keep running: the evidence has not crossed the planned boundary Switch to a Pocock plan, whose day-5 boundary is lower",
       "href": "../slides/day3.html#check-gst"
     },
     {
@@ -780,7 +798,7 @@
       "n": 13,
       "session": 2,
       "title": "An always-valid test lets you look and stop at any time",
-      "text": "The other family An always-valid test lets you look and stop at any time No plan of looks, no maximum duration. Its statistic is a likelihood ratio averaged over possible effects; under no effect it never drifts upward on average. So the chance it ever reaches 1 / alpha is at most alpha. Names you will meet mixture SPRT (mSPRT), confidence sequences, anytime-valid inference.",
+      "text": "The other family An always-valid test lets you look and stop at any time No plan of looks, no maximum duration. Its statistic is a likelihood ratio averaged over possible effects; under no effect it never drifts upward on average. So the chance it ever reaches 1 / alpha is at most alpha. Names you will meet mixture sequential probability ratio test (mSPRT), confidence sequences, anytime-valid inference. In plain words. A likelihood ratio compares how likely the data are with an effect and without one. An always-valid p-value may be read at every look. Stopping when it falls below 0.05 keeps false wins at or below 5%.",
       "href": "../slides/day3.html#always-valid-idea"
     },
     {
@@ -789,7 +807,7 @@
       "n": 14,
       "session": 2,
       "title": "The mSPRT statistic needs the estimate, its variance and a width",
-      "text": "Lab 3.2, step 1 The mSPRT statistic needs the estimate, its variance and a width v = se**2 lam = sqrt(v / (v + tau**2)) * exp(tau**2 * est**2 / (2 * v * (v + tau**2))) stop = lam >= 1 / alpha # 20 for alpha = 0.05 tau , the mixture width, says which effects the test is tuned to: here 0.08 orders, the effect we hope for. Platforms expose it as a tuning parameter; GrowthBook's default is 5,000 observations.",
+      "text": "Lab 3.2, step 1 The mSPRT statistic needs the estimate, its variance and a width v = se**2 lam = sqrt(v / (v + tau**2)) * exp(tau**2 * est**2 / (2 * v * (v + tau**2))) stop = lam >= 1 / alpha # 20 for alpha = 0.05 est is the difference in mean orders, se its standard error, lam the mixture likelihood ratio. tau , the mixture width, says which effects the test is tuned to: here 0.08 orders, the effect we hope for. Platforms expose it as a tuning parameter; GrowthBook's default is 5,000 observations.",
       "href": "../slides/day3.html#msprt-formula"
     },
     {
@@ -798,7 +816,7 @@
       "n": 15,
       "session": 2,
       "title": "Always valid, and far less powerful on a 28-day test",
-      "text": "Lab 3.2, full mode Always valid, and far less powerful on a 28-day test Design, daily looks False-positive rate Power Mean stopping day Group sequential (O'Brien-Fleming) 0.052 0.759 21.1 mSPRT, tau = 0.08 0.014 0.459 23.1 mSPRT, tau = 0.04 0.004 0.333 25.5 mSPRT, tau = 0.32 0.018 0.378 23.3 The always-valid test spends far less than its 5%: it is built to stay valid beyond day 28 too.",
+      "text": "Lab 3.2, full mode Always valid, and far less powerful on a 28-day test Design, daily looks False-positive rate Power Mean stopping day Group sequential (O'Brien-Fleming) 0.052 0.759 21.1 mSPRT, tau = 0.08 0.014 0.459 23.1 mSPRT, tau = 0.04 0.004 0.333 25.5 mSPRT, tau = 0.32 0.018 0.378 23.3 The always-valid test spends far less than its 5%: it is built to stay valid beyond day 28 too. That unused alpha is the power it gives up.",
       "href": "../slides/day3.html#msprt-result"
     },
     {
@@ -816,7 +834,7 @@
       "n": 17,
       "session": 2,
       "title": "Which design for a test nobody can stop people watching?",
-      "text": "Checkpoint Which design for a test nobody can stop people watching? The Luqma team will check results on a public dashboard several times a day and may stop at any moment. The test has no fixed end date. Which design keeps the false-win rate at 5%? A fixed test at alpha = 0.01 A group sequential test with daily looks A Bonferroni correction over the expected number of looks An always-valid test such as mSPRT",
+      "text": "Checkpoint Which design for a test nobody can stop people watching? The team of the in-app chat assistant will check results on a public dashboard several times a day and may stop at any moment. The test has no fixed end date. Which design keeps the false-win rate at 5%? A fixed test at alpha = 0.01 A group sequential test with daily looks A Bonferroni correction over the expected number of looks An always-valid test such as mSPRT",
       "href": "../slides/day3.html#check-avi"
     },
     {
@@ -843,7 +861,7 @@
       "n": 20,
       "session": 3,
       "title": "In a marketplace, one customer's treatment changes another's outcome",
-      "text": "Interference In a marketplace, one customer's treatment changes another's outcome Treated order Goes to the next free courier first → Same couriers Busy with treated orders → Control order Waits longer than it would without the test No interference is an assumption. A randomised comparison is unbiased only if a unit's outcome depends on its own treatment alone.",
+      "text": "Interference In a marketplace, one customer's treatment changes another's outcome Treated order Goes to the next free courier first → Same couriers Busy with treated orders → Control order Waits longer than it would without the test This is interference. It appears whenever units share a limited resource: couriers, kitchen capacity, a budget, stock. No interference is an assumption. A randomised comparison is unbiased only if a unit's outcome depends on its own treatment alone. Its name is SUTVA, the stable unit treatment value assumption.",
       "href": "../slides/day3.html#shared-couriers"
     },
     {
@@ -861,7 +879,7 @@
       "n": 22,
       "session": 3,
       "title": "Run for everyone, the rule saves 1.8 minutes, not 10.4",
-      "text": "Lab 3.3, step 4 Run for everyone, the rule saves 1.8 minutes, not 10.4 Naive, customer-randomised -10.4 min Global, all against none -1.8 min Bias -8.6 min Conversion: +4.4 points naive, +0.7 global. The naive test overstates the delivery gain 5.8 times.",
+      "text": "Lab 3.3, step 4 Run for everyone, the rule saves 1.8 minutes, not 10.4 Naive, customer-randomised -10.4 min Global, all against none -1.8 min Bias -8.6 min Conversion: +4.4 points naive, +0.7 global. The naive test overstates the delivery gain 5.8 times. In plain words. The global effect compares everyone on the rule with no one on it. Priority creates no couriers: it moves waiting from control orders to treated ones.",
       "href": "../slides/day3.html#global-vs-naive"
     },
     {
@@ -878,8 +896,8 @@
       "id": "check-interference",
       "n": 24,
       "session": 3,
-      "title": "Which Sufrah test is most at risk of interference?",
-      "text": "Checkpoint Which Sufrah test is most at risk of interference? Four tests are planned, each randomised by customer. Which result is most likely biased by interference between customers? A new wording on the checkout button A delivery-fee discount that raises orders at peak hours A dark mode for the app AI-ranked search for one customer's results",
+      "title": "Which marketplace test is most at risk of interference?",
+      "text": "Checkpoint Which marketplace test is most at risk of interference? Four tests are planned, each randomised by customer. Which result is most likely biased by interference between customers? A new wording on the checkout button A delivery-fee discount that raises orders at peak hours A dark mode for the app AI-ranked search for one customer's results",
       "href": "../slides/day3.html#check-interference"
     },
     {
@@ -896,8 +914,8 @@
       "id": "s4",
       "n": 26,
       "session": 4,
-      "title": "Cluster and switchback designs",
-      "text": "Session 4 Cluster and switchback designs Design a city-by-hour switchback Estimate its effect with city and hour adjustments Simulate its power and the bias from carryover 04",
+      "title": "Switchback designs",
+      "text": "Session 4 Switchback designs Design a city-by-hour switchback Estimate its effect with city and hour adjustments Simulate its power and the bias from carryover 04",
       "href": "../slides/day3.html#s4"
     },
     {
@@ -906,7 +924,7 @@
       "n": 27,
       "session": 4,
       "title": "Randomise what shares the couriers: the city-hour",
-      "text": "The fix Randomise what shares the couriers: the city-hour Cluster design Whole cities on the new rule. Six units: hopeless power. Switchback Each city switches between rules hour by hour, at random: 6 cities × 14 hours × 14 days = 1,176 blocks. Inside a block every order has the same rule, so nobody jumps a queue of the other arm.",
+      "text": "The fix: randomise in time Randomise what shares the couriers: the city-hour Recall: cluster randomisation DS-205 put whole groups on one arm. Here that means whole cities: six units, hopeless power. Switchback Each city switches between rules hour by hour, at random: 6 cities × 14 hours × 14 days = 1,176 blocks. A block is one city in one hour. Inside a block every order has the same rule, so nobody jumps a queue of the other arm. A switchback reuses each city many times. The price: one period can spill into the next, called carryover.",
       "href": "../slides/day3.html#randomise-the-cluster"
     },
     {
@@ -914,8 +932,8 @@
       "id": "switchback-schedule",
       "n": 28,
       "session": 4,
-      "title": "One random schedule: Riyadh, day 1",
-      "text": "Lab 3.4, step 1 One random schedule: Riyadh, day 1 Hours 1 to 3 new rule Hours 4 to 6 old rule Hours 7 to 9 new rule Hour 10 old rule Hour 11 new rule Hours 12 to 14 old rule Each operating hour of each city and day is assigned by a coin flip; runs of the same rule happen by chance. Each city has its own schedule.",
+      "title": "One random schedule: City C1, day 1",
+      "text": "Lab 3.4, step 1 One random schedule: City C1, day 1 Hours 1 to 3 new rule Hours 4 to 6 old rule Hours 7 to 9 new rule Hour 10 old rule Hour 11 new rule Hours 12 to 14 old rule Each operating hour of each city and day is assigned by a coin flip; runs of the same rule happen by chance. Each city has its own schedule.",
       "href": "../slides/day3.html#switchback-schedule"
     },
     {
@@ -924,7 +942,7 @@
       "n": 29,
       "session": 4,
       "title": "Estimate with city and hour fixed effects, block as the unit",
-      "text": "Lab 3.4, step 2 Estimate with city and hour fixed effects, block as the unit fit = smf.ols(\"delivery_min ~ treat + C(city) + C(hour)\", data=blocks).fit(cov_type=\"HC1\") fit.params[\"treat\"], fit.bse[\"treat\"] # one run: -1.19, se 0.30 One row per city-hour block, not per order: the block was randomised. Each block counts once; weight by orders when the decision is about orders.",
+      "text": "Lab 3.4, step 2 Estimate with city and hour fixed effects, block as the unit fit = smf.ols(\"delivery_min ~ treat + C(city) + C(hour)\", data=blocks).fit(cov_type=\"HC1\") fit.params[\"treat\"], fit.bse[\"treat\"] # one run: -1.19, se 0.30 One row per city-hour block, not per order: the block was randomised. Each block counts once; weight by orders when the decision is about orders. In plain words. Fixed effects add one term per city and per hour of the day. They remove the gaps between cities and between hours.",
       "href": "../slides/day3.html#switchback-estimate"
     },
     {
@@ -933,7 +951,7 @@
       "n": 30,
       "session": 4,
       "title": "Seven days give 95% power; the false-win rate stays near 5%",
-      "text": "Lab 3.4, full mode, 200 runs each Seven days give 95% power; the false-win rate stays near 5% Days Mean estimate (min) Spread Power False wins, no effect 3 -1.42 0.51 0.80 0.050 7 -1.53 0.41 0.95 0.050 14 -1.51 0.30 1.00 0.035",
+      "text": "Lab 3.4, full mode, 200 runs each Seven days give 95% power; the false-win rate stays near 5% Days Mean estimate (min) Spread Power False wins, no effect 3 -1.42 0.51 0.80 0.050 7 -1.53 0.41 0.95 0.050 14 -1.51 0.30 1.00 0.035 Power is the share of runs that found the real gain. Spread is how much the estimate varies between runs.",
       "href": "../slides/day3.html#switchback-power"
     },
     {
@@ -978,7 +996,7 @@
       "n": 35,
       "session": 4,
       "title": "Next: deciding, and defending the decision",
-      "text": "Day 4 Next: deciding, and defending the decision The Luqma chat-assistant test and its harm guardrail Twenty segments and the false wins hiding in them A one-page recommendation and the review board",
+      "text": "Day 4 Next: deciding, and defending the decision The chat-assistant test and its harm guardrail Many metrics, twenty segments and the false wins hiding in them A one-page recommendation and the review board",
       "href": "../slides/day3.html#next"
     },
     {
@@ -996,7 +1014,7 @@
       "n": 2,
       "session": 0,
       "title": "Decide and review",
-      "text": "Today Decide and review Session 1 · Testing AI features An AI feature adds latency, cost and new harms; the review board stops a test whose harm guardrail worsens Session 2 · Many segments Twenty segments at 5% each will show false wins; control the family or the false discovery rate Session 3 · Writing the recommendation One page: the decision, the effect with its interval, the guardrails, the risks, the rule that decided Session 4 · The review board A board reads write-ups for faults before it reads their results, and decides launch, iterate or stop",
+      "text": "Today Decide and review Session 1 · Testing AI features An AI feature adds latency, cost and new harms; the review board stops a test whose harm guardrail worsens Session 2 · Many metrics and segments Many metrics or twenty segments at 5% each will show false wins; control the family or the false discovery rate Session 3 · Writing the recommendation One page: the decision, the effect with its interval, the guardrails, the risks, the rule that decided Session 4 · The review board A board reads write-ups for faults before it reads their results, and decides launch, iterate or stop",
       "href": "../slides/day4.html#agenda"
     },
     {
@@ -1005,7 +1023,7 @@
       "n": 3,
       "session": 0,
       "title": "Which design measures the courier-priority rule as it would run for everyone?",
-      "text": "Review of Day 3 Which design measures the courier-priority rule as it would run for everyone? The head of courier operations wants the effect of giving priority to orders under a new dispatch rule, as it would be if every order in a city used it. Customer randomisation showed a 10.4-minute gain. Which design answers her question? Customer randomisation with twice the traffic Order randomisation within each customer A city-by-hour switchback, analysed over blocks Customer randomisation with a Bonferroni correction",
+      "text": "Review of Day 3 Which design measures the courier-priority rule as it would run for everyone? The head of courier operations wants the effect of giving priority to orders under a new dispatch rule, as it would be if every order in a city used it. Customer randomisation showed a 10.4-minute gain. Which design answers that question? Customer randomisation with twice the traffic Order randomisation within each customer A city-by-hour switchback, analysed over blocks Customer randomisation with a Bonferroni correction",
       "href": "../slides/day4.html#review-day3"
     },
     {
@@ -1014,7 +1032,7 @@
       "n": 4,
       "session": 1,
       "title": "Testing AI features",
-      "text": "Session 1 Testing AI features Analyse an AI-feature test with latency, cost and harm guardrails Detect novelty decay in a weekly effect Apply a decision rule in which harm overrides the primary metric 01",
+      "text": "Session 1 Testing AI features Analyse an AI-feature test with latency, cost and harm guardrails Detect novelty decay in a weekly effect Apply a decision rule in which harm overrides the primary metric Choose between a proxy metric and a long-term holdout to judge a lasting effect 01",
       "href": "../slides/day4.html#s1"
     },
     {
@@ -1028,21 +1046,21 @@
     },
     {
       "deck": "day4",
-      "id": "luqma-test",
+      "id": "chat-assistant-test",
       "n": 6,
       "session": 1,
-      "title": "T-401: Luqma replaces the help menu for half of Sufrah's customers",
-      "text": "Lab 4.1 · the case T-401: Luqma replaces the help menu for half of Sufrah's customers 60,203 customers with Luqma, 59,797 with the old help menu, four weeks. Primary: orders per customer over the four weeks. Guardrails: p95 response time at most 5 s, cost per conversation at most 0.12 SAR, complaints at most +1.0 per 1,000 orders. Harm guardrail: wrong ingredient or allergen complaints at most +0.3 per 1,000 orders, judged on the upper bound. The written rule Stop if the harm guardrail fails. Otherwise launch if the primary interval is above zero and every guardrail holds; iterate if a non-harm guardrail fails.",
-      "href": "../slides/day4.html#luqma-test"
+      "title": "T-401: an in-app chat assistant replaces the help menu for half the customers",
+      "text": "Lab 4.1 · the case T-401: an in-app chat assistant replaces the help menu for half the customers 60,203 customers with the chat assistant, 59,797 with the old help menu, four weeks. Primary: orders per customer over the four weeks. Guardrails: p95 response time at most 5 s, cost per conversation at most 0.12 SAR, complaints at most +1.0 per 1,000 orders. Harm guardrail: wrong ingredient or allergen complaints at most +0.3 per 1,000 orders, judged on the upper bound. The written rule Stop if the harm guardrail fails. Otherwise launch if the primary interval is above zero and every guardrail holds; iterate if a non-harm guardrail fails.",
+      "href": "../slides/day4.html#chat-assistant-test"
     },
     {
       "deck": "day4",
-      "id": "luqma-results",
+      "id": "chat-assistant-results",
       "n": 7,
       "session": 1,
       "title": "Customers order more, and wrong answers about food rise",
-      "text": "Lab 4.1, steps 1 to 3 Customers order more, and wrong answers about food rise Metric Old help menu Luqma Against the plan Orders per customer, 4 weeks 5.08 5.19 (+2.1%) difference +0.105, interval 0.034 to 0.176: above zero p95 response time 0.98 s 3.94 s holds (limit 5 s) Cost per conversation 0.00 SAR 0.07 SAR holds (limit 0.12) Complaints per 1,000 orders 5.58 6.03 upper bound +0.83: holds Wrong ingredient or allergen, per 1,000 1.34 2.15 upper bound +1.02: fails (limit +0.3)",
-      "href": "../slides/day4.html#luqma-results"
+      "text": "Lab 4.1, steps 1 to 3 Customers order more, and wrong answers about food rise Metric Old help menu Chat assistant Against the plan Orders per customer, 4 weeks 5.08 5.19 (+2.1%) difference +0.105, interval 0.034 to 0.176: above zero p95 response time 0.98 s 3.94 s holds (limit 5 s) Cost per conversation 0.00 SAR 0.07 SAR holds (limit 0.12) Complaints per 1,000 orders 5.58 6.03 upper bound +0.83: holds Wrong ingredient or allergen, per 1,000 1.34 2.15 upper bound +1.02: fails (limit +0.3)",
+      "href": "../slides/day4.html#chat-assistant-results"
     },
     {
       "deck": "day4",
@@ -1059,7 +1077,7 @@
       "n": 9,
       "session": 1,
       "title": "A persistent holdout measures what the launches still deliver months later",
-      "text": "After the launch A persistent holdout measures what the launches still deliver months later At the start of a quarter, 10% of customers stay on the current app for six months. Every feature that wins its 14-day test ships to the other 90%. Each month: orders per customer, launched group against holdout, adjusted with the 28 days before the quarter (Lab 2.2). What it answers The combined, settled effect of everything launched: after novelty fades, with the features competing for the same orders. Sufrah's rules. Share, length and metric fixed before the quarter. Nobody moves in or out. Harm fixes, such as an allergen checker, reach the holdout too.",
+      "text": "After the launch A persistent holdout measures what the launches still deliver months later At the start of a quarter, 10% of customers stay on the current app for six months. Every feature that wins its 14-day test ships to the other 90%. Each month: orders per customer, launched group against holdout, adjusted with the 28 days before the quarter (Lab 2.2). What it answers The combined, settled effect of everything launched: after novelty fades, with the features competing for the same orders. The food-delivery marketplace's rules. Share, length and metric fixed before the quarter. Nobody moves in or out. Harm fixes, such as an allergen checker, reach the holdout too.",
       "href": "../slides/day4.html#holdout-idea"
     },
     {
@@ -1073,8 +1091,17 @@
     },
     {
       "deck": "day4",
-      "id": "harm-overrides",
+      "id": "proxy-or-holdout",
       "n": 11,
+      "session": 1,
+      "title": "A proxy metric answers early; a long-term holdout answers late",
+      "text": "Seeing past the test A proxy metric answers early; a long-term holdout answers late Proxy metric Long-term holdout What it is A short-term metric chosen because it predicts the goal Customers kept off every launch for months When it answers Inside the test, in weeks Months later, for all launches together How it fails The feature moves the proxy, not the goal A wide interval; the held-out customers miss improvements Use both. Trust a proxy only where past tests show it moved with the goal. The holdout is how you check.",
+      "href": "../slides/day4.html#proxy-or-holdout"
+    },
+    {
+      "deck": "day4",
+      "id": "harm-overrides",
+      "n": 12,
       "session": 1,
       "title": "The rule says stop, and it would say so with any lift",
       "text": "Lab 4.1, step 5 The rule says stop, and it would say so with any lift 1 · Harm guardrail Fails: +0.81 per 1,000, upper bound +1.02 → 2 · The rule Stop, before reading the primary → 3 · What next Fix the cause: capstone change C2 adds an allergen checker Takeaway. A harm guardrail is judged on its upper bound: the test must show the harm is below the limit, not merely fail to show it is above.",
@@ -1083,7 +1110,7 @@
     {
       "deck": "day4",
       "id": "check-harm",
-      "n": 12,
+      "n": 13,
       "session": 1,
       "title": "The harm estimate is small. Is that enough?",
       "text": "Checkpoint The harm estimate is small. Is that enough? A new AI menu search raises allergen complaints by +0.10 per 1,000 orders, 95% interval -0.20 to +0.40. The pre-registered limit is +0.30 on the upper bound. What does the rule say? It holds: the difference is not significantly above zero It fails: the upper bound, +0.40, is above the limit It holds: the estimate, +0.10, is below the limit It cannot be judged without a longer test",
@@ -1092,25 +1119,34 @@
     {
       "deck": "day4",
       "id": "lab-4-1",
-      "n": 13,
+      "n": 14,
       "session": 1,
-      "title": "The Luqma chat-assistant test",
-      "text": "Lab 4.1 · 25 min The Luqma chat-assistant test Analyse a chat-assistant test with latency, cost and complaint guardrails, check the lift week by week and apply the harm rule. D4_1_chat_assistant_test.ipynb The primary metric with its interval 5 min Latency and cost guardrails 5 min Complaints and wrong-information complaints 6 min The lift by week: novelty 5 min The decision and its reason 4 min ✱ Stretch: Find the city where the harm is largest and say what you would ask the Luqma team",
+      "title": "The chat-assistant test",
+      "text": "Lab 4.1 · 25 min The chat-assistant test Analyse a chat-assistant test with latency, cost and complaint guardrails, check the lift week by week and apply the harm rule. D4_1_chat_assistant_test.ipynb The primary metric with its interval 5 min Latency and cost guardrails 5 min Complaints and wrong-information complaints 6 min The lift by week: novelty 5 min The decision and its reason 4 min ✱ Stretch: Find the city where the harm is largest and say what you would ask the chat assistant's team",
       "href": "../slides/day4.html#lab-4-1"
     },
     {
       "deck": "day4",
       "id": "s2",
-      "n": 14,
+      "n": 15,
       "session": 2,
-      "title": "Many segments",
-      "text": "Session 2 Many segments Compute how many false wins 20 uncorrected tests produce Apply Holm and Benjamini-Hochberg corrections Report the segments that survive and what that means for the decision 02",
+      "title": "Many metrics and segments",
+      "text": "Session 2 Many metrics and segments Compute how many false wins many uncorrected metrics or segments produce Apply Holm and Benjamini-Hochberg corrections Report the metrics and segments that survive and what that means for the decision 02",
       "href": "../slides/day4.html#s2"
     },
     {
       "deck": "day4",
+      "id": "many-metrics",
+      "n": 16,
+      "session": 2,
+      "title": "A scorecard of many metrics is many chances of a false win",
+      "text": "Many metrics A scorecard of many metrics is many chances of a false win 46% chance that at least one of 12 independent diagnostic metrics shows p below 0.05 when nothing changed: 1 - 0.95¹² Role How to read it Primary One, named in advance: no correction Guardrails Against their written limits Diagnostics Explain only; correct them if you report them as findings What goes wrong. \"The primary did not move, but four other metrics did.\" Those four are where false wins hide.",
+      "href": "../slides/day4.html#many-metrics"
+    },
+    {
+      "deck": "day4",
       "id": "twenty-segments",
-      "n": 15,
+      "n": 17,
       "session": 2,
       "title": "Twenty cuisine segments, four of them \"significant\"",
       "text": "Lab 4.2 · the case Twenty cuisine segments, four of them \"significant\" T-205 added photos to menus. Overall: a small lift. The team cut the result by the cuisine of each customer's favourite restaurant: 20 segments. Below 0.05: Mandi (p = 0.00001), Coffee (0.001), Indian (0.040, a drop), Desserts (0.049). 64% of 20-test analyses with no effect anywhere show at least one p below 0.05; 1.0 false win on average",
@@ -1119,16 +1155,16 @@
     {
       "deck": "day4",
       "id": "fwer-vs-fdr",
-      "n": 16,
+      "n": 18,
       "session": 2,
-      "title": "Control the chance of any false win, or the share of false wins you report",
-      "text": "Two error rates to control Control the chance of any false win, or the share of false wins you report Family-wise error: Bonferroni, Holm The chance of even one false win stays at 5%. Bonferroni tests each p against 0.05 / 20 = 0.0025; Holm steps down from the smallest p and never rejects less. False discovery rate: Benjamini-Hochberg Among the segments you report, the expected share of false ones stays at 5%. Sort the p-values; keep the largest k with p(k) ≤ 0.05 k / 20. On the platforms. GrowthBook's documentation offers Holm-Bonferroni and Benjamini-Hochberg corrections for many metrics or many variations.",
+      "title": "DS-201's two error rates, placed on an experiment's scorecard",
+      "text": "Recall · DS-201, Thirty districts, many false alarms DS-201's two error rates, placed on an experiment's scorecard Family-wise error: Holm The chance of even one false win stays at 5%. For claims where one false win is costly. False discovery rate: Benjamini-Hochberg The expected share of false wins among those reported stays at 5%. For leads, each tested again. On the scorecard Correction One primary metric, named in advance None Guardrails, read against their written limits None, or Holm if any breach stops the test Diagnostics reported as findings; segments Holm for claims, Benjamini-Hochberg for leads",
       "href": "../slides/day4.html#fwer-vs-fdr"
     },
     {
       "deck": "day4",
       "id": "what-survives",
-      "n": 17,
+      "n": 19,
       "session": 2,
       "title": "Two segments survive every correction; two are chance",
       "text": "Lab 4.2, steps 3 to 5 Two segments survive every correction; two are chance Segment Difference p Bonferroni Holm Benjamini-Hochberg Mandi +0.449 0.00001 kept kept kept Coffee +0.317 0.0010 kept kept kept Indian -0.145 0.040 dropped dropped dropped Desserts +0.137 0.049 dropped dropped dropped What a survivor earns. A new test, pre-registered on that segment. Not a launch.",
@@ -1137,16 +1173,16 @@
     {
       "deck": "day4",
       "id": "check-segments",
-      "n": 18,
+      "n": 20,
       "session": 2,
-      "title": "A segment with p = 0.01",
-      "text": "Checkpoint A segment with p = 0.01 The analyst cut a test into 20 city-and-platform segments. One, Abha on Android, has p = 0.01; the other nineteen are above 0.2. With Benjamini-Hochberg at 5%, what does she report? A win in Abha on Android, because 0.01 is below 0.05 A win with a 1% chance of being false That segment analysis is never allowed No segment survives: 0.01 is above its threshold, 0.05 × 1 / 20 = 0.0025",
+      "title": "Two diagnostics below 0.05",
+      "text": "Checkpoint Two diagnostics below 0.05 The primary metric did not move (p = 0.31); the guardrails held. Two of twelve diagnostics show p = 0.02 and 0.04, and the product manager wants them reported as wins. What should the analyst say? Report both as wins: each is below 0.05 Make the stronger one the new primary metric Report both as wins, since the guardrails held Neither survives a correction for twelve diagnostics",
       "href": "../slides/day4.html#check-segments"
     },
     {
       "deck": "day4",
       "id": "lab-4-2",
-      "n": 19,
+      "n": 21,
       "session": 2,
       "title": "Twenty segment results, corrected",
       "text": "Lab 4.2 · 25 min Twenty segment results, corrected Correct 20 segment results for false discoveries and report what survives. D4_2_segment_fdr.ipynb Twenty z-tests from the segment table 5 min How many false wins by chance: simulate 5 min Bonferroni and Holm 5 min Benjamini-Hochberg 5 min What survives, in two sentences 5 min ✱ Stretch: Shrink the segment effects toward the overall effect and compare",
@@ -1155,7 +1191,7 @@
     {
       "deck": "day4",
       "id": "s3",
-      "n": 20,
+      "n": 22,
       "session": 3,
       "title": "Writing the recommendation",
       "text": "Session 3 Writing the recommendation Compute every number the pre-registration asks for Apply the written decision rule without exception Write a one-page recommendation a decision maker can act on 03",
@@ -1164,7 +1200,7 @@
     {
       "deck": "day4",
       "id": "one-page",
-      "n": 21,
+      "n": 23,
       "session": 3,
       "title": "One page, in the order the reader decides",
       "text": "The recommendation One page, in the order the reader decides 1 · Decision Launch, iterate or stop, and why, in two sentences → 2 · Effect With its interval, in units a manager uses → 3 · Guardrails Each against its pre-registered limit → 4 · Risks, next step What would change the decision; who does what Takeaway. The rule that decided is the pre-registered one, applied literally.",
@@ -1173,7 +1209,7 @@
     {
       "deck": "day4",
       "id": "t101-numbers",
-      "n": 22,
+      "n": 24,
       "session": 3,
       "title": "T-101: a clear lift, and latency beyond the limit",
       "text": "Lab 4.3, steps 2 and 3 T-101: a clear lift, and latency beyond the limit +3.5% orders per triggered customer, +0.226 (95% interval 0.179 to 0.273), adjusted with 28 pre-period days Guardrail Value Limit Search p95 latency, difference +405 ms at most 300: fails Inference cost per 1,000 searches 5.80 SAR at most 8.0: holds Complaints per 1,000, upper bound +0.36 at most 1.0: holds Revenue, lower bound, relative +1.6% at least -1%: holds",
@@ -1182,7 +1218,7 @@
     {
       "deck": "day4",
       "id": "t101-decision",
-      "n": 23,
+      "n": 25,
       "session": 3,
       "title": "The rule says iterate: a non-harm guardrail failed",
       "text": "Lab 4.3, step 4 The rule says iterate: a non-harm guardrail failed if primary[\"lo\"] <= 0 or harm_failed: return \"stop\" return \"launch\" if all_hold else \"iterate\" The primary interval is far above zero: not a stop. Latency is not the harm guardrail: not a stop. One guardrail failed: not a launch. Next step: cut p95 latency by at least 105 ms, then a 14-day confirmation. What goes wrong. \"The lift is so large that 405 ms is fine.\" That argument belonged in the pre-registration; after the test it is a moved goalpost.",
@@ -1191,25 +1227,25 @@
     {
       "deck": "day4",
       "id": "check-page",
-      "n": 24,
+      "n": 26,
       "session": 3,
       "title": "What goes first on the page?",
-      "text": "Checkpoint What goes first on the page? The review board reads one page per test. The analyst's draft for T-101 opens with the method, then the data, then the effect, and ends with the decision. What should she change? Put the decision and its reason first; the evidence follows Put the guardrail table first, because it decided Drop the interval and keep the point estimate Add a methods appendix to the page",
+      "text": "Checkpoint What goes first on the page? The review board reads one page per test. The analyst's draft for T-101 opens with the method, then the data, then the effect, and ends with the decision. What should change? Put the decision and its reason first; the evidence follows Put the guardrail table first, because it decided Drop the interval and keep the point estimate Add a methods appendix to the page",
       "href": "../slides/day4.html#check-page"
     },
     {
       "deck": "day4",
       "id": "lab-4-3",
-      "n": 25,
+      "n": 27,
       "session": 3,
       "title": "A one-page recommendation for T-101",
-      "text": "Lab 4.3 · 25 min A one-page recommendation for T-101 Draft a one-page launch recommendation for the AI-ranked search test with effect, interval and guardrails, from its pre-registration. D4_3_launch_recommendation.ipynb Read the pre-registration 3 min The primary effect, adjusted, with its interval 6 min The four guardrails against their thresholds 6 min Apply the decision rule 4 min Write and save the one page 6 min ✱ Stretch: Add the effect in Riyadh only and say why it does not change the decision",
+      "text": "Lab 4.3 · 25 min A one-page recommendation for T-101 Draft a one-page launch recommendation for the AI-ranked search test with effect, interval and guardrails, from its pre-registration. D4_3_launch_recommendation.ipynb Read the pre-registration 3 min The primary effect, adjusted, with its interval 6 min The four guardrails against their thresholds 6 min Apply the decision rule 4 min Write and save the one page 6 min ✱ Stretch: Add the effect in City C1 only and say why it does not change the decision",
       "href": "../slides/day4.html#lab-4-3"
     },
     {
       "deck": "day4",
       "id": "s4",
-      "n": 26,
+      "n": 28,
       "session": 4,
       "title": "The review board",
       "text": "Session 4 The review board Check a write-up for sample ratio mismatch, peeking and novelty Decide launch, iterate or stop with a stated reason Choose and scope the capstone change 04",
@@ -1218,7 +1254,7 @@
     {
       "deck": "day4",
       "id": "board-checklist",
-      "n": 27,
+      "n": 29,
       "session": 4,
       "title": "Read for faults before you read the result",
       "text": "The review board Read for faults before you read the result Did the split work? Sample ratio (Lab 1.2). Is the analysis the pre-registered one, at the planned time? (Labs 1.4, 3.1) Is the effect settled, or fading? (Lab 4.1; after launch, the holdout) Did every guardrail hold, the harm guardrail above all? (Labs 1.3, 4.1) Was a segment or a metric picked after the fact? (Lab 4.2) Why this order. A fault early in the list makes every later number suspect.",
@@ -1227,7 +1263,7 @@
     {
       "deck": "day4",
       "id": "w1-w2",
-      "n": 28,
+      "n": 30,
       "session": 4,
       "title": "W1 fails on the split; W2 fails on the timing",
       "text": "Lab 4.4, steps 2 and 3 W1 fails on the split; W2 fails on the timing W1 · One-tap reorder banner +2.1%, interval 0.9% to 3.3%. Users 50,912 against 49,088: chi-square p = 8 × 10⁻⁹. Iterate: find the cause, rerun. W2 · Dish of the day carousel Stopped on day 9 at z = 2.19; the planned boundary there was 3.47. The planned day-28 analysis: z = 0.27. Stop: no effect.",
@@ -1236,16 +1272,16 @@
     {
       "deck": "day4",
       "id": "choose-capstone",
-      "n": 29,
+      "n": 31,
       "session": 4,
       "title": "Choose the capstone change, knowing what 28 days can detect",
-      "text": "Lab 4.4, step 5 Choose the capstone change, knowing what 28 days can detect Change Customers Detectable lift, raw With pre-period C1 · AI-written dish descriptions 160,000 1.7% 0.85% C2 · Luqma with an allergen checker 120,000 2.0% 0.98% C3 · AI-ranked restaurant list 200,000 1.5% 0.76% 5% two-sided, 80% power, orders per customer over 28 days; the pre-period correlation is about 0.87.",
+      "text": "Lab 4.4, step 5 Choose the capstone change, knowing what 28 days can detect Change Customers Detectable lift, raw With pre-period C1 · AI-written dish descriptions 160,000 1.7% 0.85% C2 · The chat assistant with an allergen checker 120,000 2.0% 0.98% C3 · AI-ranked restaurant list 200,000 1.5% 0.76% 5% two-sided, 80% power, orders per customer over 28 days; the pre-period correlation is about 0.87.",
       "href": "../slides/day4.html#choose-capstone"
     },
     {
       "deck": "day4",
       "id": "check-board",
-      "n": 30,
+      "n": 32,
       "session": 4,
       "title": "A write-up with a fading lift",
       "text": "Checkpoint A write-up with a fading lift A write-up reports +3.0% over four weeks, interval 1.6% to 4.4%, and recommends launch. Its weekly lifts are 7.1%, 2.8%, 0.9% and 0.2%, each with a standard error of 0.8 points. What does the board decide? Launch: the four-week interval is above zero Stop: the result is novelty, so there is no effect Iterate: run longer, because the settled effect is not shown to be above zero Apply Benjamini-Hochberg to the four weeks",
@@ -1254,7 +1290,7 @@
     {
       "deck": "day4",
       "id": "lab-4-4",
-      "n": 31,
+      "n": 33,
       "session": 4,
       "title": "Two write-ups, and the capstone change",
       "text": "Lab 4.4 · 25 min Two write-ups, and the capstone change Decide two seeded write-ups, score the review log against the reference decisions, and choose the capstone change. D4_4_review_board.ipynb The review checklist 3 min W1: check, decide, log 6 min W2: check, decide, log 6 min Score the log 3 min Choose the capstone change and its primary metric 7 min ✱ Stretch: Decide W3, W4 and W5",
@@ -1263,16 +1299,16 @@
     {
       "deck": "day4",
       "id": "wrap-up",
-      "n": 32,
+      "n": 34,
       "session": 4,
       "title": "Three things to keep",
-      "text": "Day 4 Three things to keep Harm decides first Luqma's lift was real; the wrong-information guardrail stopped it. Correct the cuts Of four \"significant\" segments, two survived. Faults before results Sample ratio, timing, novelty, guardrails: then the effect.",
+      "text": "Day 4 Three things to keep Harm decides first The chat assistant's lift was real; the wrong-information guardrail stopped it. Correct the cuts Of four \"significant\" segments, two survived. Faults before results Sample ratio, timing, novelty, guardrails: then the effect.",
       "href": "../slides/day4.html#wrap-up"
     },
     {
       "deck": "day4",
       "id": "next",
-      "n": 33,
+      "n": 35,
       "session": 4,
       "title": "Next: the capstone review board",
       "text": "Capstone Next: the capstone review board Design and analyse your chosen change with U.capstone_data() Seven minutes to present, three for the board's questions The brief and the rubric are in labs/capstone/README.md",
@@ -1302,7 +1338,7 @@
       "n": 3,
       "session": 0,
       "title": "One AI-feature change, designed, analysed and decided",
-      "text": "The brief One AI-feature change, designed, analysed and decided Change Goal Harm to guard against C1 · AI-written dish descriptions more orders from menus without a description an ingredient the dish does not have C2 · Luqma with an allergen checker keep Luqma's lift without T-401's harm a wrong ingredient or allergen answer C3 · AI-ranked restaurant list more first orders in a session small restaurants pushed off the first screen The pack: pre-registration, sequential plan, trust checks, variance-reduced analysis, guardrails, one-page recommendation. Data from sufrah.capstone_data(); brief in labs/capstone/README.md.",
+      "text": "The brief One AI-feature change, designed, analysed and decided Change Goal Harm to guard against C1 · AI-written dish descriptions more orders from menus without a description an ingredient the dish does not have C2 · The chat assistant with an allergen checker keep the chat assistant's lift without T-401's harm a wrong ingredient or allergen answer C3 · AI-ranked restaurant list more first orders in a session small restaurants pushed off the first screen The pack: pre-registration, sequential plan, trust checks, variance-reduced analysis, guardrails, one-page recommendation. Data from marketplace.capstone_data(); brief in labs/capstone/README.md.",
       "href": "../slides/capstone.html#the-brief"
     },
     {

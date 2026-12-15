@@ -1,7 +1,7 @@
 ---
 course: "Online Experiments and A/B Testing"
 code: "DS-302"
-version: "2027.2.0"
+version: "2027.3.1"
 deck: "capstone"
 day: 5
 language: "en"
@@ -38,10 +38,10 @@ Data Science Track · 4 teaching days + capstone day · 7 min talk and demo · 3
 | Change | Goal | Harm to guard against |
 | --- | --- | --- |
 | C1 · AI-written dish descriptions | more orders from menus without a description | an ingredient the dish does not have |
-| C2 · Luqma with an allergen checker | keep Luqma's lift without T-401's harm | a wrong ingredient or allergen answer |
+| C2 · The chat assistant with an allergen checker | keep the chat assistant's lift without T-401's harm | a wrong ingredient or allergen answer |
 | C3 · AI-ranked restaurant list | more first orders in a session | small restaurants pushed off the first screen |
 
-The pack: pre-registration, sequential plan, trust checks, variance-reduced analysis, guardrails, one-page recommendation. Data from `sufrah.capstone_data()`; brief in `labs/capstone/README.md`.
+The pack: pre-registration, sequential plan, trust checks, variance-reduced analysis, guardrails, one-page recommendation. Data from `marketplace.capstone_data()`; brief in `labs/capstone/README.md`.
 
 #### [capstone#rubric] The rubric
 

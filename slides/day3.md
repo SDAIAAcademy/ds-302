@@ -1,7 +1,7 @@
 ---
 course: "Online Experiments and A/B Testing"
 code: "DS-302"
-version: "2027.2.0"
+version: "2027.3.1"
 deck: "day3"
 day: 3
 language: "en"
@@ -30,7 +30,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **Session 1 · Group sequential designs**: Looking every day and stopping at the first p below 0.05 inflates false wins; spending alpha across looks does not
 - **Session 2 · Always-valid tests**: A test that stays valid at every look, whenever you stop, at a price in power
 - **Session 3 · Interference in marketplaces**: When treated and control customers share couriers, a customer-randomised test measures stealing, not the change
-- **Session 4 · Cluster and switchback designs**: Randomise what shares the couriers, city by hour, and pay for it in power
+- **Session 4 · Switchback designs**: Randomise what shares the couriers, city by hour, and pay for it in power
 
 #### [day3#review-day2] Which change narrows T-101's interval without changing the estimand?
 
@@ -55,13 +55,16 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 #### [day3#peeking-cost] Stopping at the first p below 0.05 gives 28% false wins
 
-*Lab 3.1, step 1*
+*Recall from DS-205 · Lab 3.1, step 1*
 
 **28.1%** of 4,000 simulated tests with no effect cross 1.96 on at least one of 28 daily looks
 
 - Each look is another chance for noise to cross the line.
 - The daily z values are correlated, so the rate is not 1 - 0.95²⁸, but it is still far above 5%.
 - The fixed test, one look on day 28: 5.3%.
+- DS-205 measured this and banned the daily look. Today keeps the looks and repairs the error rate.
+
+In plain words: a |z| above 1.96 means p below 0.05.
 
 #### [day3#alpha-spending] Spend the 5% across the looks, on a schedule fixed in advance
 
@@ -83,6 +86,8 @@ def obf(t, alpha=0.05):   # t: share of the plan
 
 Almost nothing early, when the data is thin; nearly all at the end.
 
+> **Three terms.** **Alpha spending** shares the 5% among the looks. A **spending function** sets each share; O'Brien-Fleming is one type. Its input t, the **information fraction**, is the share of planned data seen: day 14 of 28 is 0.5.
+
 #### [day3#boundaries-by-simulation] Compute each day's boundary by simulation
 
 *Lab 3.1, step 3*
@@ -98,6 +103,8 @@ Almost nothing early, when the data is thin; nearly all at the end.
 | Day 21 | 2.44 |
 | Day 28 | 2.14 |
 
+> **In plain words.** A **boundary** is the |z| a test must pass on that day to stop and declare a win. Day 28 needs 2.14, not 1.96, because earlier looks used some alpha.
+
 #### [day3#gst-result] Five percent false wins, nearly the same power, a week saved
 
 *Lab 3.1, full mode, fresh simulations*
@@ -107,6 +114,8 @@ Almost nothing early, when the data is thin; nearly all at the end.
 | Fixed, one look on day 28 | 0.053 | 0.777 | 28 |
 | Daily peeking at 1.96 | 0.281 | not valid | not valid |
 | Group sequential, O'Brien-Fleming | 0.052 | 0.759 | 21.1 |
+
+The plan keeps false wins at 5%. Two points of power buy about a week.
 
 #### [day3#gst-rules] A group sequential plan is a contract written before day 1
 
@@ -122,7 +131,7 @@ Almost nothing early, when the data is thin; nearly all at the end.
 
 *Checkpoint*
 
-**Question:** A 28-day test with an O'Brien-Fleming plan shows z = 2.4 on day 5. The boundary on day 5 is infinite. The search product manager wants to launch. What do you tell him?
+**Question:** A 28-day test with an O'Brien-Fleming plan shows z = 2.4 on day 5. The boundary on day 5 is infinite. The search product manager wants to launch. What is your answer?
 
 - A. The result is significant at 5%, so launch
 - B. We should not have looked at day 5 at all
@@ -162,7 +171,9 @@ Add group sequential boundaries to the daily-peeking simulator and measure the f
 - Its statistic is a likelihood ratio averaged over possible effects; under no effect it never drifts upward on average.
 - So the chance it ever reaches 1 / alpha is at most alpha.
 
-- **Names you will meet.** mixture SPRT (mSPRT), confidence sequences, anytime-valid inference.
+- **Names you will meet.** mixture sequential probability ratio test (mSPRT), confidence sequences, anytime-valid inference.
+
+> **In plain words.** A likelihood ratio compares how likely the data are with an effect and without one. An **always-valid p-value** may be read at every look. Stopping when it falls below 0.05 keeps false wins at or below 5%.
 
 #### [day3#msprt-formula] The mSPRT statistic needs the estimate, its variance and a width
 
@@ -175,6 +186,7 @@ lam = sqrt(v / (v + tau**2)) * exp(tau**2 * est**2 / (2 * v * (v + tau**2)))
 stop = lam >= 1 / alpha                     # 20 for alpha = 0.05
 ```
 
+- **est** is the difference in mean orders, **se** its standard error, **lam** the mixture likelihood ratio.
 - **tau**, the mixture width, says which effects the test is tuned to: here 0.08 orders, the effect we hope for.
 - Platforms expose it as a tuning parameter; GrowthBook's default is 5,000 observations.
 
@@ -189,7 +201,7 @@ stop = lam >= 1 / alpha                     # 20 for alpha = 0.05
 | mSPRT, tau = 0.04 | 0.004 | 0.333 | 25.5 |
 | mSPRT, tau = 0.32 | 0.018 | 0.378 | 23.3 |
 
-The always-valid test spends far less than its 5%: it is built to stay valid beyond day 28 too.
+The always-valid test spends far less than its 5%: it is built to stay valid beyond day 28 too. That unused alpha is the power it gives up.
 
 #### [day3#choose-family] Choose by what you can promise in advance
 
@@ -207,7 +219,7 @@ The always-valid test spends far less than its 5%: it is built to stay valid bey
 
 *Checkpoint*
 
-**Question:** The Luqma team will check results on a public dashboard several times a day and may stop at any moment. The test has no fixed end date. Which design keeps the false-win rate at 5%?
+**Question:** The team of the in-app chat assistant will check results on a public dashboard several times a day and may stop at any moment. The test has no fixed end date. Which design keeps the false-win rate at 5%?
 
 - A. A fixed test at alpha = 0.01
 - B. A group sequential test with daily looks
@@ -247,7 +259,9 @@ Run an always-valid sequential test on the same simulator and compare its error 
 2. **Same couriers** Busy with treated orders
 3. **Control order** Waits longer than it would without the test
 
-> **No interference is an assumption.** A randomised comparison is unbiased only if a unit's outcome depends on its own treatment alone.
+This is **interference**. It appears whenever units share a limited resource: couriers, kitchen capacity, a budget, stock.
+
+> **No interference is an assumption.** A randomised comparison is unbiased only if a unit's outcome depends on its own treatment alone. Its name is SUTVA, the stable unit treatment value assumption.
 
 #### [day3#naive-dispatch] T-301 says treated orders arrive ten minutes sooner
 
@@ -270,6 +284,8 @@ Six cities, 14 operating hours a day, 14 days. Half the customers on the new dis
 
 Conversion: +4.4 points naive, +0.7 global. The naive test overstates the delivery gain 5.8 times.
 
+> **In plain words.** The **global effect** compares everyone on the rule with no one on it. Priority creates no couriers: it moves waiting from control orders to treated ones.
+
 #### [day3#memo-part1] The memo states the claim, the real effect and why they differ
 
 *LO5's evidence, first half*
@@ -278,7 +294,7 @@ Conversion: +4.4 points naive, +0.7 global. The naive test overstates the delive
 
 From the solution of Lab 3.3, step 5, shortened. Lab 3.4 adds the design.
 
-#### [day3#check-interference] Which Sufrah test is most at risk of interference?
+#### [day3#check-interference] Which marketplace test is most at risk of interference?
 
 *Checkpoint*
 
@@ -304,9 +320,9 @@ Measure the bias of a customer-randomised dispatch test in the marketplace simul
 - [ ] Write the first half of the memo (4 min)
 - [ ] ✱ Stretch: Treat 10% of customers instead of 50% and see the bias change
 
-### Session 4: Cluster and switchback designs
+### Session 4: Switchback designs
 
-#### [day3#s4] Cluster and switchback designs
+#### [day3#s4] Switchback designs
 
 *Session 4*
 
@@ -316,14 +332,16 @@ Measure the bias of a customer-randomised dispatch test in the marketplace simul
 
 #### [day3#randomise-the-cluster] Randomise what shares the couriers: the city-hour
 
-*The fix*
+*The fix: randomise in time*
 
-- **Cluster design.** Whole cities on the new rule. Six units: hopeless power.
+- **Recall: cluster randomisation.** DS-205 put whole groups on one arm. Here that means whole cities: six units, hopeless power.
 - **Switchback.** Each city switches between rules hour by hour, at random: 6 cities × 14 hours × 14 days = 1,176 blocks.
 
-Inside a block every order has the same rule, so nobody jumps a queue of the other arm.
+A **block** is one city in one hour. Inside a block every order has the same rule, so nobody jumps a queue of the other arm.
 
-#### [day3#switchback-schedule] One random schedule: Riyadh, day 1
+A switchback reuses each city many times. The price: one period can spill into the next, called **carryover**.
+
+#### [day3#switchback-schedule] One random schedule: City C1, day 1
 
 *Lab 3.4, step 1*
 
@@ -350,6 +368,8 @@ fit.params["treat"], fit.bse["treat"]      # one run: -1.19, se 0.30
 - One row per city-hour block, not per order: the block was randomised.
 - Each block counts once; weight by orders when the decision is about orders.
 
+> **In plain words.** **Fixed effects** add one term per city and per hour of the day. They remove the gaps between cities and between hours.
+
 #### [day3#switchback-power] Seven days give 95% power; the false-win rate stays near 5%
 
 *Lab 3.4, full mode, 200 runs each*
@@ -359,6 +379,8 @@ fit.params["treat"], fit.bse["treat"]      # one run: -1.19, se 0.30
 | 3 | -1.42 | 0.51 | 0.80 | 0.050 |
 | 7 | -1.53 | 0.41 | 0.95 | 0.050 |
 | 14 | -1.51 | 0.30 | 1.00 | 0.035 |
+
+Power is the share of runs that found the real gain. Spread is how much the estimate varies between runs.
 
 #### [day3#carryover] Carryover between hours is small in this simulator, so measure it
 
@@ -408,6 +430,6 @@ Design a city-by-hour switchback for the dispatch change and simulate its power.
 
 *Day 4*
 
-- The Luqma chat-assistant test and its harm guardrail
-- Twenty segments and the false wins hiding in them
+- The chat-assistant test and its harm guardrail
+- Many metrics, twenty segments and the false wins hiding in them
 - A one-page recommendation and the review board

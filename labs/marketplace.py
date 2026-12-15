@@ -1,13 +1,13 @@
 """Shared helpers for the labs of Online Experiments and A/B Testing (SDAIA Academy, DS-302).
 
-Sufrah is a fictional food-delivery marketplace in six Saudi cities. Everything here is synthetic
+The case organisation is a fictional food-delivery marketplace in six Saudi cities. Everything here is synthetic
 and deterministic: the same seed gives the same customers, orders and simulations on every run.
 
-    import sufrah as U
+    import marketplace as U
     S = U.stream()          # the event stream of test T-101 (AI-ranked search), as DataFrames
     U.sql("select count(*) from orders", S)
 
-Quick mode (SUFRAH_QUICK=1) shrinks the customer base and the number of simulations, so every
+Quick mode (DS302_QUICK=1) shrinks the customer base and the number of simulations, so every
 solution runs in a few minutes on a laptop processor. Numbers on the slides come from full mode.
 """
 
@@ -37,12 +37,12 @@ DATA = LABS / "data"
 REF = DATA / "reference"
 ART = LABS / "artifacts"
 
-QUICK = os.environ.get("SUFRAH_QUICK", "0") == "1"
+QUICK = os.environ.get("DS302_QUICK", "0") == "1"
 MODE = "quick" if QUICK else "full"
-STRICT = os.environ.get("SUFRAH_STRICT", "0") == "1"      # solution runs: a failed check stops the run
-WRITE_REF = os.environ.get("SUFRAH_WRITE_REF", "0") == "1"  # the trainer's run that writes data/reference/
+STRICT = os.environ.get("DS302_STRICT", "0") == "1"      # solution runs: a failed check stops the run
+WRITE_REF = os.environ.get("DS302_WRITE_REF", "0") == "1"  # the trainer's run that writes data/reference/
 
-CITIES = ["Riyadh", "Jeddah", "Dammam", "Makkah", "Madinah", "Abha"]
+CITIES = ["City C1", "City C2", "City C3", "City C4", "City C5", "City C6"]
 CITY_SHARE = np.array([0.32, 0.24, 0.14, 0.12, 0.10, 0.08])
 CITY_RATE = np.array([0.205, 0.190, 0.175, 0.160, 0.150, 0.135])   # orders per customer per day
 CITY_VALUE = np.array([66.0, 60.0, 56.0, 50.0, 48.0, 44.0])        # median basket, SAR
@@ -57,7 +57,7 @@ def pick(full, quick):
 
 
 def check(ok: bool, what: str) -> bool:
-    """Print a self-check. In a solution run (SUFRAH_STRICT=1) a failed check stops the run."""
+    """Print a self-check. In a solution run (DS302_STRICT=1) a failed check stops the run."""
     print(("✅ " if ok else "❌ ") + what)
     if STRICT and not ok:
         raise AssertionError(what)
@@ -383,12 +383,12 @@ def dispatch_sim(assign: str = "customer", days: int = 14, seed: int = 33, p_tre
 
 
 # ---------------------------------------------------------------------------------------------
-# Day 4: the Luqma chat-assistant test (T-401)
+# Day 4: the chat-assistant test (T-401)
 # ---------------------------------------------------------------------------------------------
 
 @lru_cache(maxsize=None)
-def luqma(n: int | None = None, seed: int = 401) -> dict:
-    """Test T-401: Luqma, the in-app chat assistant, against the old help menu, four weeks.
+def chat_assistant(n: int | None = None, seed: int = 401) -> dict:
+    """Test T-401: the in-app chat assistant against the old help menu, four weeks.
 
     Returns {"weekly": one row per customer and week (orders, conversations), "conversations": one row
     per conversation with the assistant or the help menu (latency, cost, escalated), "orders": one row

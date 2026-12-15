@@ -1,7 +1,7 @@
 ---
 course: "Online Experiments and A/B Testing"
 code: "DS-302"
-version: "2027.2.0"
+version: "2027.3.1"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-302/index.html"
@@ -15,7 +15,7 @@ Data Science Track · 4 teaching days + capstone day · 26 hours · Level 300
 
 Run trustworthy online experiments, including tests of AI features, and defend a launch, iterate or stop decision with the right interval
 
-Participants run the statistics behind an experimentation programme that includes tests of AI features. On a synthetic event stream from Sufrah, a fictional food-delivery marketplace, they check tests for trust problems, analyse triggered exposure, reduce variance with pre-experiment data, compute intervals for ratio metrics, design sequential tests for daily monitoring, set guardrails for latency, cost and harm, and measure interference through shared couriers, ending on a mock review board that decides launch, iterate or stop.
+Participants run the statistics behind an experimentation programme that includes tests of AI features. On a synthetic event stream from a fictional food-delivery marketplace (the case organisation), they check tests for trust problems, analyse triggered exposure, reduce variance with pre-experiment data, compute intervals for ratio metrics, design sequential tests for daily monitoring, set guardrails for latency, cost and harm, and measure interference through shared couriers, ending on a mock review board that decides launch, iterate or stop.
 
 **Who it is for:** Specialists. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.
 
@@ -23,7 +23,7 @@ Participants run the statistics behind an experimentation programme that include
 
 ## The case study
 
-**Sufrah.** Sufrah is a fictional food-delivery marketplace in six Saudi cities whose experimentation programme now tests AI features: AI-ranked search and Luqma, an in-app chat assistant. Participants check its tests for trust problems, size and analyse the AI-ranked search test with variance reduction and ratio intervals, monitor tests daily without inflating false wins, measure how a dispatch test is biased by shared couriers, and sit on its review board. All data is synthetic and generated with fixed seeds: 200,000 customers, about two million orders, a daily-peeking simulator and a marketplace simulator.
+**A food-delivery marketplace.** The case organisation is a fictional food-delivery marketplace in six Saudi cities whose experimentation programme now tests AI features: AI-ranked search and an in-app chat assistant. Participants check its tests for trust problems, size and analyse the AI-ranked search test with variance reduction and ratio intervals, monitor tests daily without inflating false wins, measure how a dispatch test is biased by shared couriers, and sit on its review board. All data is synthetic and generated with fixed seeds: 200,000 customers, about two million orders, a daily-peeking simulator and a marketplace simulator.
 
 ## The course
 
@@ -46,10 +46,10 @@ Slides: https://sdaiaacademy.github.io/ds-302/slides/day1.md
   - Set latency, cost and harm guardrails with thresholds from baseline data
   - Decide which event data a test may use under purpose limitation and data classification
   - [Lab 1.3: A metric spec for AI-ranked search (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D1_3_ai_search_metrics.ipynb)
-- **Session 4: Power for heavy-tailed metrics**
-  - Compute a sample size with the two-sample formula
+- **Session 4: Sizing tests on heavy-tailed metrics**
+  - Size a test for a relative lift from the metric's coefficient of variation
   - Estimate power by simulation from historical data
-  - Explain when the formula and the simulation disagree for a heavy-tailed metric
+  - Explain why a size computed from a small sample of a heavy-tailed metric is unstable
   - [Lab 1.4: Power by simulation for the search test (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D1_4_power_heavy_tails.ipynb)
 
 ### Day 2: Precision
@@ -96,7 +96,7 @@ Slides: https://sdaiaacademy.github.io/ds-302/slides/day3.md
   - Measure the naive effect of a customer-randomised dispatch test
   - Compare it with the global effect and report the bias
   - [Lab 3.3: The bias of a customer-randomised dispatch test (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D3_3_courier_interference.ipynb)
-- **Session 4: Cluster and switchback designs**
+- **Session 4: Switchback designs**
   - Design a city-by-hour switchback
   - Estimate its effect with city and hour adjustments
   - Simulate its power and the bias from carryover
@@ -110,11 +110,12 @@ Slides: https://sdaiaacademy.github.io/ds-302/slides/day4.md
   - Analyse an AI-feature test with latency, cost and harm guardrails
   - Detect novelty decay in a weekly effect
   - Apply a decision rule in which harm overrides the primary metric
-  - [Lab 4.1: The Luqma chat-assistant test (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D4_1_chat_assistant_test.ipynb)
-- **Session 2: Many segments**
-  - Compute how many false wins 20 uncorrected tests produce
+  - Choose between a proxy metric and a long-term holdout to judge a lasting effect
+  - [Lab 4.1: The chat-assistant test (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D4_1_chat_assistant_test.ipynb)
+- **Session 2: Many metrics and segments**
+  - Compute how many false wins many uncorrected metrics or segments produce
   - Apply Holm and Benjamini-Hochberg corrections
-  - Report the segments that survive and what that means for the decision
+  - Report the metrics and segments that survive and what that means for the decision
   - [Lab 4.2: Twenty segment results, corrected (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D4_2_segment_fdr.ipynb)
 - **Session 3: Writing the recommendation**
   - Compute every number the pre-registration asks for
@@ -151,7 +152,7 @@ A design and analysis pack for an AI-feature change (pre-registration, sequentia
 - **LO2** Compute intervals for ratio metrics with the delta method and with a bootstrap over the randomisation unit, given order-level logs from a customer-randomised test (Applied) Evidence: two agreeing intervals and a note on why the naive one is too narrow
 - **LO3** Implement group sequential and always-valid tests and measure their false-positive rates under daily monitoring by simulation, given a simulator with and without a true effect (Applied) Evidence: error rates at or below the nominal level, with expected stopping times
 - **LO4** Design the metric set, power and decision rule for launching an AI feature, given a proposed AI-ranked search change with goals and expected traffic (Performance) Evidence: a pre-registration with guardrail thresholds, sample size and a written decision rule
-- **LO5** Diagnose interference in a marketplace test and design a cluster or switchback alternative with its power, given a simulator in which treated customers take couriers from control customers (Performance) Evidence: a memo quantifying the naive bias and the power of the new design
+- **LO5** Diagnose interference in a marketplace test and design a switchback alternative with its power, given a simulator in which treated customers take couriers from control customers (Performance) Evidence: a memo quantifying the naive bias and the power of the new design
 - **LO6** Review experiment write-ups and decide launch, iterate or stop for each, given five write-ups with seeded faults such as sample ratio mismatch, peeking and novelty decay (Performance) Evidence: a review log scored against reference decisions
 
 ## Tools
@@ -202,4 +203,4 @@ A design and analysis pack for an AI-feature change (pre-registration, sequentia
 
 SDAIA Academy · Data Science Track · Online Experiments and A/B Testing
 
-Course version 2027.2.0 · engine 1.0.4 · built 2026-12-14 · commit 55ca036
+Course version 2027.3.1 · engine 1.0.4 · built 2026-12-15 · commit 63721aa

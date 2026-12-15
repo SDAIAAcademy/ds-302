@@ -10,9 +10,9 @@
   },
   {
    "id": "C2",
-   "name": "Luqma with an allergen checker",
+   "name": "Chat assistant with an allergen checker",
    "owner": "Head of experimentation",
-   "goal": "keep Luqma's lift without the wrong-information complaints of T-401",
+   "goal": "keep the chat assistant's lift without the wrong-information complaints of T-401",
    "customers": 120000,
    "harm": "a wrong ingredient or allergen answer"
   },

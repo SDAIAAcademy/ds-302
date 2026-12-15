@@ -76,7 +76,7 @@
   },
   {
    "id": "T-401",
-   "name": "Luqma chat assistant",
+   "name": "In-app chat assistant",
    "owner": "Head of experimentation",
    "unit": "customer",
    "split": "50/50",

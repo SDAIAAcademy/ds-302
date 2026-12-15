@@ -1,7 +1,7 @@
 ---
 course: "Online Experiments and A/B Testing"
 code: "DS-302"
-version: "2027.2.0"
+version: "2027.3.1"
 deck: "day2"
 day: 2
 language: "en"
@@ -36,7 +36,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Review of Day 1*
 
-**Question:** The analyst receives the results of a 28-day test with a 4% lift on the primary metric, all guardrails green. Which check does she run before reading any of it?
+**Question:** The analyst receives the results of a 28-day test with a 4% lift on the primary metric, all guardrails green. Which check comes first, before reading any of it?
 
 - A. Regression adjustment, to narrow the interval
 - B. A false discovery correction over the segments
@@ -57,11 +57,13 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Lab 2.1, step 1*
 
-- **753** SAR, standard deviation of revenue per triggered customer
+- **753** SAR (Saudi riyals), standard deviation of revenue per triggered customer
 - **536** SAR, the same without the top 1% of customers
 - **49%** of the variance from that top 1%
 
 85,080 triggered customers, 561,609 test-period orders. About one order in a hundred is a group order worth many baskets.
+
+> **Why it matters.** The width of the interval grows with this variance. So a few large orders decide how precise the revenue test is.
 
 #### [day2#capping-rule] Count each order up to a cap set from both arms pooled
 
@@ -80,6 +82,8 @@ revenue = v.groupby(orders.customer_id).sum()
 | 99th percentile | 337 |
 | 95th percentile | 184 |
 
+In plain words: an order above the cap counts as the cap. At the 99th percentile, a SAR 2,000 order counts as SAR 337.
+
 > **Never set the cap per arm.** A cap that depends on the treatment can create a difference on its own.
 
 #### [day2#cap-changes-estimand] A capped metric estimates a different, smaller effect
@@ -92,6 +96,8 @@ revenue = v.groupby(orders.customer_id).sum()
 
 - **Only in synthetic data.** The generator knows every customer's orders under both arms, so the true effect of each cap is exact. No real test can measure this bias; a simulation can.
 
+> **Two terms.** The **estimand** is the quantity a test sets out to estimate. **Bias** is an error that stays on average, however large the test.
+
 #### [day2#cap-tradeoff] The 99th-percentile cap gives the smallest total error
 
 *Lab 2.1, full mode*
@@ -103,11 +109,15 @@ revenue = v.groupby(orders.customer_id).sum()
 | 99th | 19.11 | 4.02 | 16.70 | -1.21 | 4.20 |
 | 95th | 17.92 | 3.72 | 15.91 | -1.99 | 4.23 |
 
-SAR per triggered customer over 28 days.
+SAR per triggered customer over 28 days. Bias: each cap's true effect minus the uncapped one, 17.91.
+
+> **In plain words.** Root mean square error joins both errors: the square root of bias² plus standard error². It is smallest at the 99th percentile.
 
 #### [day2#cap-reporting] Pre-register the cap, report the uncapped result beside it
 
 *Writing it down*
+
+To pre-register is to write the analysis rules down before the test starts.
 
 1. The percentile and the data it comes from: pooled, before the test.
 2. What the metric now means: revenue with each order counted up to SAR 337.
@@ -161,9 +171,11 @@ Measure how capping order value changes variance and bias, using the potential o
 - Remove what the pre-period predicts and the remaining noise is small.
 - The pre-period cannot carry the effect: it ended before assignment.
 
+> **In plain words.** The pre-period is the 28 days before the test. Heavy orderers then are heavy orderers now, in either arm.
+
 #### [day2#cuped-formula] Subtract theta times the centred pre-period metric
 
-*CUPED*
+*CUPED: controlled-experiment using pre-experiment data*
 
 ```python
 # file: Lab 2.2
@@ -174,7 +186,10 @@ diff_ci(y_cuped, t)
 
 - Same expected difference: the term has mean zero in each arm.
 - Variance multiplied by 1 - rho²: here 0.27.
+- rho is the correlation between pre-period and test orders.
 - theta = 0.864 for orders in T-101.
+
+> **In plain words.** Each result goes down by theta per past order above the average, and up per order below it.
 
 #### [day2#cuped-result] The interval halves; the estimate stays compatible
 
@@ -187,6 +202,8 @@ diff_ci(y_cuped, t)
 
 - **73%** less variance
 - **3.7×** the customers an unadjusted test would need for the same precision
+
+> **Why the estimate moved.** By chance, the treatment arm ordered slightly more before the test. The adjustment removes that head start.
 
 #### [day2#cuped-regression] Regression adjustment gives the same number to four decimals
 
@@ -201,10 +218,13 @@ fit.params["treat"], fit.bse["treat"]    # 0.2261, 0.0241
 
 - The regression form extends to several covariates: pre-period orders, revenue, city.
 - Use robust standard errors; centre the covariate so the treatment coefficient is the average effect.
+- A covariate is a variable that helps predict the outcome. HC2 is one kind of robust standard error.
 
 #### [day2#effective-n] Report the gain as customers: it is what the business buys
 
 *Reporting the saving*
+
+Effective sample size: the customers an unadjusted test would need for the same precision.
 
 | Item | Value |
 | --- | --- |
@@ -256,6 +276,7 @@ Adjust for pre-period behaviour and report the reduction in interval width and t
 *Ratio metrics*
 
 - Randomised: customers. Counted: sessions and orders.
+- The unit of randomisation is what the coin flip assigns: here, the customer.
 - The metric: all orders over all sessions in the arm, a ratio of two sums.
 - Not the mean of each customer's own rate, which weights a one-session customer like a fifty-session one.
 
@@ -270,7 +291,9 @@ Adjust for pre-period behaviour and report the reduction in interval width and t
 | Naive, sessions as trials | ± 0.0009 |
 | Delta method, by customer | ± 0.0024 |
 
-> **Why it matters.** An interval 2.6 times too narrow turns noise into wins: the A/A test of Day 1 would show far more than 5% false wins.
+The naive formula treats 2.8 million sessions as independent trials. But one customer's sessions are alike, so only the 85,080 customers are independent.
+
+> **Why it matters.** An interval 2.6 times too narrow turns noise into wins. The A/A test of Day 1, with two identical arms, would show far more than 5% false wins.
 
 #### [day2#delta-method] Compute the variance of a ratio from customer-level sums
 
@@ -284,8 +307,10 @@ c = np.cov(o, s)
 var_r = (c[0,0] - 2*r*c[0,1] + r**2*c[1,1]) / (n * s.mean()**2)
 ```
 
-- A first-order Taylor expansion of mean(O) / mean(S) around its expectation.
+- A first-order Taylor expansion of mean(O) / mean(S) around its expectation: a straight-line approximation.
 - Every term is per customer, the unit that was randomised.
+
+> **In plain words.** The delta method approximates the variance of a ratio from the spread of its two parts. Here the parts are each customer's orders and sessions.
 
 #### [day2#bootstrap-check] A bootstrap over customers agrees within 4%
 
@@ -297,7 +322,9 @@ var_r = (c[0,0] - 2*r*c[0,1] + r**2*c[1,1]) / (n * s.mean()**2)
 | Delta method | 0.00124 | +0.0048 to +0.0096 |
 | Bootstrap, 1,000 resamples of customers | 0.00120 | +0.0048 to +0.0095 |
 
-Poisson bootstrap: each customer gets a weight from Poisson(1), all their sessions and orders with it.
+Poisson bootstrap: each customer gets a weight from Poisson(1), all their sessions and orders with it. A weight of zero leaves a customer out; two counts them twice.
+
+> **Why it matters.** Two different methods agree, so the delta method's approximation holds here.
 
 #### [day2#check-ratio] Which interval is right for clicks per view?
 
@@ -339,6 +366,8 @@ Compute a delta-method interval for orders per session and check it by a bootstr
 
 *Stratification*
 
+A stratum is a group of similar customers, here a city.
+
 - **Stratified assignment.** Randomise 50/50 inside each city. The arms cannot differ in their city mix.
 - **Post-stratification.** Randomise simply, then estimate city by city and weight by each city's share.
 
@@ -356,20 +385,27 @@ est = (w * (g["mean"][1] - g["mean"][0])).sum()
 se = sqrt((w**2 * (g["var"][1]/g["size"][1] + g["var"][0]/g["size"][0])).sum())
 ```
 
+1. Mean, variance and count of orders for each city and arm.
+2. Each city's weight: its share of all triggered customers.
+3. The estimate: the city differences, weighted and added.
+4. The standard error: each city's variance of the difference, times its share squared, added, then the square root.
+
 #### [day2#cities-differ] Cities differ in their means, and explain 1.2% of the variance
 
 *Lab 2.4, step 1*
 
 | Item | Value |
 | --- | --- |
-| Riyadh | 7.36 |
-| Jeddah | 6.90 |
-| Dammam | 6.39 |
-| Makkah | 5.87 |
-| Madinah | 5.63 |
-| Abha | 5.09 |
+| City C1 | 7.36 |
+| City C2 | 6.90 |
+| City C3 | 6.39 |
+| City C4 | 5.87 |
+| City C5 | 5.63 |
+| City C6 | 5.09 |
 
 Orders per triggered customer in the test period. The spread inside each city (standard deviations of 5 to 7.4) dwarfs the spread between them.
+
+> **In plain words.** A customer's city says little about how much they order. So city strata can remove little noise.
 
 #### [day2#strata-result] City strata buy almost nothing; pre-period strata buy a lot
 
@@ -382,13 +418,15 @@ Orders per triggered customer in the test period. The spread inside each city (s
 | Post-stratified by pre-period deciles | +0.227 | 0.028 |
 | CUPED, pre-period orders (Lab 2.2) | +0.226 | 0.024 |
 
-On a 3,000-customer pilot repeated 1,000 times, city post-stratification cut the variance by 1.3%.
+On a 3,000-customer pilot repeated 1,000 times, city post-stratification cut the variance by 1.3%. Deciles: ten equal groups of customers, ranked by pre-period orders.
+
+> **In plain words.** Strata help only as much as they predict the outcome.
 
 #### [day2#check-strata] When does stratifying by city pay off?
 
 *Checkpoint*
 
-**Question:** Sufrah plans a 2,000-customer pilot in two cities whose customers order at very different rates. Which design reduces the variance of the estimate most?
+**Question:** The marketplace plans a 2,000-customer pilot in two cities whose customers order at very different rates. Which design reduces the variance of the estimate most?
 
 - A. A simple 50/50 randomisation, analysed as a simple difference
 - B. Strata for every district, analysed per district

@@ -1,7 +1,7 @@
 ---
 course: "Online Experiments and A/B Testing"
 code: "DS-302"
-version: "2027.2.0"
+version: "2027.3.1"
 deck: "day1"
 day: 1
 language: "en"
@@ -30,7 +30,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **Session 1 · Assignment, exposure and triggering**: Who was randomised, who saw the change, and why the triggered effect is the one to estimate
 - **Session 2 · Sample ratio mismatch and A/A tests**: A split that is not what was planned voids the result; A/A tests show the false-win rate the analysis really has
 - **Session 3 · Metrics for AI features**: A primary metric that measures the goal, and guardrails for what an AI feature adds: latency, cost and harm
-- **Session 4 · Power for heavy-tailed metrics**: Sample size from the formula and from simulation on the real distribution, for the population that is triggered
+- **Session 4 · Sizing tests on heavy-tailed metrics**: Sample size from the coefficient of variation and by simulation on the real distribution, for the triggered population
 
 #### [day1#setup-check] One notebook proves your machine is ready
 
@@ -45,16 +45,16 @@ uv run jupyter lab
 
 In Colab, open the notebook from the course page: its first cell clones the repository and installs the libraries.
 
-- **Nothing to download**: no model, no dataset. The Sufrah data is generated on your machine with fixed seeds.
+- **Nothing to download**: no model, no dataset. The data of the case organisation, a food-delivery marketplace, is generated on your machine with fixed seeds.
 - **No key**: no lab calls a hosted model; the chat-assistant test of Day 4 is analysed from its logs.
-- **Quick mode**: `SUFRAH_QUICK=1` uses 30,000 customers in place of 200,000. The slides quote full mode.
+- **Quick mode**: `DS302_QUICK=1` uses 30,000 customers in place of 200,000. The slides quote full mode.
 
-#### [day1#meet-sufrah] Sufrah tests everything, and now it tests AI features
+#### [day1#meet-the-marketplace] The marketplace tests everything, and now it tests AI features
 
 *The case study*
 
 - **The marketplace.** A fictional food-delivery app in six Saudi cities: 200,000 active customers, restaurants, and couriers shared by everyone.
-- **Two AI features.** AI-ranked search (test T-101) and Luqma, an in-app chat assistant (T-401). Each adds latency, cost and new ways to harm.
+- **Two AI features.** AI-ranked search (test T-101) and an in-app chat assistant (T-401). Each adds latency, cost and new ways to harm.
 - **The people.** The head of experimentation chairs the review board. The search product manager owns search. The head of courier operations runs couriers. The data protection officer protects data. You are the analyst.
 
 All data is synthetic, generated with fixed seeds: about two million orders over 28 pre-period and 28 test days.
@@ -122,7 +122,7 @@ left join (select customer_id, min(day) as exposed_day
 
 - The effect shrinks by the trigger rate, here 0.425.
 - The noise does not shrink: 57% of the customers still vary.
-- Dividing the effect by 0.425 multiplies the customers needed by 1 / 0.425² ≈ 5.5; the assigned population is only 1 / 0.425 ≈ 2.4 times the triggered one.
+- Shrinking the effect to 0.425 of its size multiplies the customers needed by 1 / 0.425² ≈ 5.5; the assigned population is only 1 / 0.425 ≈ 2.4 times the triggered one.
 
 **5.5 vs 3.7** standard errors from zero: triggered against diluted (Lab 1.1)
 
@@ -168,7 +168,8 @@ Trace assignment and exposure in SQL and compare the triggered effect with the d
 
 - Planned 50/50; observed 50,221 control and 49,028 treatment in T-203.
 - A chi-square test against the plan: p = 0.00015.
-- The users who went missing were not missing at random, so the remaining arms are no longer comparable.
+- DS-205 checked the counts once. Here the check is a gate on every test.
+- The missing users were not missing at random: the arms no longer compare.
 
 **49.4%** treatment share in T-203: small to the eye, decisive to the test
 
@@ -209,7 +210,7 @@ Treatment share of T-203 users by app build, 14 days.
 
 **5.8%** false wins over 500 reshuffles (expected 5% ± 1.9)
 
-- The customer-level Welch test is calibrated on Sufrah's heavy-tailed revenue.
+- The customer-level Welch test is calibrated on the marketplace's heavy-tailed revenue.
 
 #### [day1#novelty] A new feature can win because it is new
 
@@ -219,7 +220,7 @@ Treatment share of T-203 users by app build, 14 days.
 - **Primacy**: customers used to the old version resist; the lift grows.
 - Check the effect by week since first exposure, not only in total.
 
-- **Day 4.** Luqma, the chat assistant, lifts orders by 5.8% in week one and by nothing measurable in week four. Lab 4.1 measures it.
+- **Day 4.** The chat assistant lifts orders by 5.8% in week one and by nothing measurable in week four. Lab 4.1 measures it.
 
 #### [day1#check-srm] The result looks good, the split does not
 
@@ -346,19 +347,19 @@ Define a primary metric and latency, cost and harm guardrails for the AI-ranked 
 - [ ] Save the metric spec (3 min)
 - [ ] ✱ Stretch: Add a guardrail that protects small restaurants and say how you would measure it
 
-### Session 4: Power for heavy-tailed metrics
+### Session 4: Sizing tests on heavy-tailed metrics
 
-#### [day1#s4] Power for heavy-tailed metrics
+#### [day1#s4] Sizing tests on heavy-tailed metrics
 
 *Session 4*
 
-- Compute a sample size with the two-sample formula
+- Size a test for a relative lift from the metric's coefficient of variation
 - Estimate power by simulation from historical data
-- Explain when the formula and the simulation disagree for a heavy-tailed metric
+- Explain why a size computed from a small sample of a heavy-tailed metric is unstable
 
 #### [day1#power-recap] Sample size grows with the variance and with one over the effect squared
 
-*From the pre-work*
+*Recall from DS-205*
 
 ```python
 # file: formula
@@ -366,9 +367,9 @@ n_per_arm = 2 * (z_0.975 + z_0.80)**2 * sd**2 / delta**2
           = 2 * 7.85 * sd**2 / delta**2
 ```
 
-- Halve the effect: four times the customers.
-- Halve the standard deviation: a quarter of them.
-- Day 2 is about the second line.
+- DS-205 sized tests with this formula. It is not re-taught here.
+- This session asks what a heavy tail does to sigma, the standard deviation.
+- Day 2 is about making sigma smaller.
 
 #### [day1#heavy-tail] Revenue per customer has a long tail of group orders
 
@@ -379,6 +380,22 @@ n_per_arm = 2 * (z_0.975 + z_0.80)**2 * sd**2 / delta**2
 - **9.4%** of revenue from the top 1% of customers
 
 Standard deviation 747 SAR, largest customer 31,104 SAR: catering and group orders, about one order in a hundred.
+
+#### [day1#cv-decides] For a relative lift, the coefficient of variation sets the size
+
+*Lab 1.4, step 2*
+
+```python
+# file: formula, relative lift
+n_per_arm = 2 * 7.85 * cv**2 / lift**2     # cv = sd / mean
+```
+
+| Metric, 28 days | Mean | SD | CV | Per arm, 2% lift |
+| --- | --- | --- | --- | --- |
+| Revenue per customer | 511 SAR | 747 SAR | 1.46 | 83,699 |
+| Orders per customer | 6.43 | 6.61 | 1.03 | 41,480 |
+
+> **The units drop out.** (1.46 / 1.03)² is about 2, so revenue needs about twice the customers of orders.
 
 #### [day1#power-by-simulation] Simulate the test you will run on the data you have
 
@@ -407,7 +424,24 @@ power = hits / sims
 | 83,699 | 0.77 | 0.80 |
 | 104,623 | 0.85 | 0.88 |
 
-> **What the formula hides.** Its standard deviation came from one sample. A sample that missed a few giant orders gives a sigma, and a size, that are too small.
+> **What the formula hides.** Its standard deviation came from one sample: the next slide shows how much that matters.
+
+#### [day1#small-sample-sd] A size computed from 2,000 customers is usually too small
+
+*Lab 1.4, step 4*
+
+| Sized from | Customers per arm |
+| --- | --- |
+| The full history, 85,080 customers | 83,699 |
+| 2,000 customers, median of 200 draws | 73,987 |
+| 2,000 customers, 10th percentile | 62,859 |
+| 2,000 customers, 90th percentile | 128,639 |
+
+- Most small samples miss the few giant group orders.
+- So their standard deviation, and the size, come out too small.
+- One draw in four gives less than 80% of the full-history size.
+
+> **So:** size a heavy-tailed metric on the longest history you have, and check it by simulation.
 
 #### [day1#traffic] Revenue needs twice the traffic of orders for the same 2% lift
 
@@ -420,31 +454,31 @@ power = hits / sims
 
 > **So T-101 runs 28 days on orders per triggered customer.** Revenue becomes a guardrail with a one-sided limit.
 
-#### [day1#check-power] How many customers for a smaller effect?
+#### [day1#check-cv] Which primary metric is cheaper to test?
 
 *Checkpoint*
 
-**Question:** A test needs 41,000 customers per arm to detect a 2% lift in orders with 80% power. The product manager now wants to detect 1%. Roughly how many per arm?
+**Question:** A test must detect a 3% lift. Basket value: mean 80 SAR, standard deviation 120 SAR. Orders per customer: mean 2.0, standard deviation 1.6. Which needs fewer customers per arm, and about how many fewer?
 
-- A. 82,000
-- B. 58,000
-- C. 20,500
-- D. 164,000
+- A. Basket value: 3% of 80 SAR is a larger difference
+- B. Orders, about 1.9 times fewer, since 1.5 / 0.8 is about 1.9
+- C. Neither: the same 3% lift needs the same size on any metric
+- D. Orders, about 3.5 times fewer, since (1.5 / 0.8)² is about 3.5
 
 #### [day1#lab-1-4] Power by simulation for the search test
 
 Lab 1.4 · 25 min
 
-Size the search test by simulation on revenue per user and compare with the textbook formula, for triggered customers.
+Size the search test from the coefficient of variation, check it by simulation on revenue per customer, and measure how far a small sample can mislead.
 
 [D1_4_power_heavy_tails.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D1_4_power_heavy_tails.ipynb)
 
 - [ ] Revenue per triggered customer: mean, spread, tail (4 min)
-- [ ] The formula: customers per arm for a 2% lift (5 min)
+- [ ] The size from the coefficient of variation, for a 2% lift (5 min)
 - [ ] Power by simulation at that size (7 min)
-- [ ] A power curve and the size for 80% power (5 min)
+- [ ] A power curve, and the size a small sample would give (5 min)
 - [ ] Weeks of traffic needed, and the same for orders per customer (4 min)
-- [ ] ✱ Stretch: Repeat with a 1% lift and say whether the test is worth running
+- [ ] ✱ Stretch: Size on all customers instead of the triggered ones, and compare
 
 #### [day1#wrap-up] Three things to keep
 
