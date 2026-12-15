@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.0.4",
+  "engine": "1.0.5",
   "build": {
-    "at": "2026-12-15T10:31:14Z",
-    "version": "2027.3.1",
-    "commit": "63721aa"
+    "at": "2026-12-15T14:10:09Z",
+    "version": "2027.4.1",
+    "commit": "746bece"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ds-302",
     "code": "DS-302",
-    "version": "2027.3.1",
+    "version": "2027.4.1",
     "title": "Online Experiments and A/B Testing",
     "tagline": "Run trustworthy online experiments, including tests of AI features, and defend a launch, iterate or stop decision with the right interval",
     "description": "Participants run the statistics behind an experimentation programme that includes tests of AI features. On a synthetic event stream from a fictional food-delivery marketplace (the case organisation), they check tests for trust problems, analyse triggered exposure, reduce variance with pre-experiment data, compute intervals for ratio metrics, design sequential tests for daily monitoring, set guardrails for latency, cost and harm, and measure interference through shared couriers, ending on a mock review board that decides launch, iterate or stop.",

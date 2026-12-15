@@ -1,7 +1,7 @@
 ---
 course: "Online Experiments and A/B Testing"
 code: "DS-302"
-version: "2027.3.1"
+version: "2027.4.1"
 deck: "day4"
 day: 4
 language: "en"
@@ -174,7 +174,7 @@ Lab 4.1 · 25 min
 
 Analyse a chat-assistant test with latency, cost and complaint guardrails, check the lift week by week and apply the harm rule.
 
-[D4_1_chat_assistant_test.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D4_1_chat_assistant_test.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D4_1_chat_assistant_test.ipynb)
 
 - [ ] The primary metric with its interval (5 min)
 - [ ] Latency and cost guardrails (5 min)
@@ -243,6 +243,18 @@ Analyse a chat-assistant test with latency, cost and complaint guardrails, check
 
 > **What a survivor earns.** A new test, pre-registered on that segment. Not a launch.
 
+#### [day4#segment-alarms] Twenty segments watched for harm raise a false alarm in every second test
+
+*Lab 4.2, worked*
+
+1. The team adds an alarm: any segment that drops with p below 0.05.
+2. With no effect anywhere, Lab 4.2's simulation finds 1.0 false win per twenty tests.
+3. Half of those point down: 0.5 false drop alarms per test, one every two tests on average.
+4. T-205 raised one: Indian, -0.145 orders, p = 0.040. It survives no correction.
+5. Kabsa fell more, -0.189, with p = 0.062: no alarm. Here both drops are noise.
+
+> **Write the alarm before the test.** One harm guardrail on all customers stops the test. A segment drop is a lead to check, not a stop.
+
 #### [day4#check-segments] Two diagnostics below 0.05
 
 *Checkpoint*
@@ -260,7 +272,7 @@ Lab 4.2 · 25 min
 
 Correct 20 segment results for false discoveries and report what survives.
 
-[D4_2_segment_fdr.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D4_2_segment_fdr.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D4_2_segment_fdr.ipynb)
 
 - [ ] Twenty z-tests from the segment table (5 min)
 - [ ] How many false wins by chance: simulate (5 min)
@@ -303,6 +315,18 @@ Correct 20 segment results for false discoveries and report what survives.
 | Complaints per 1,000, upper bound | +0.36 | at most 1.0: holds |
 | Revenue, lower bound, relative | +1.6% | at least -1%: holds |
 
+#### [day4#t101-in-orders] +0.226 orders per customer means about 19,000 more orders every 28 days
+
+*Lab 4.3, worked*
+
+1. 85,080 of the 200,000 assigned customers searched: they are the triggered customers.
+2. Each of them placed 0.226 more orders over 28 days, interval 0.179 to 0.273.
+3. For all of them: 0.226 × 85,080 = 19,228, about 19,000 orders.
+4. The interval in orders: 0.179 × 85,080 to 0.273 × 85,080, about 15,000 to 23,000.
+5. As a share: 0.226 over the control mean of 6.47 orders is +3.5%.
+
+> **For the page.** A manager plans in orders and in percent. Give both, each with its interval.
+
 #### [day4#t101-decision] The rule says iterate: a non-harm guardrail failed
 
 *Lab 4.3, step 4*
@@ -321,6 +345,16 @@ return "launch" if all_hold else "iterate"
 
 > **What goes wrong.** "The lift is so large that 405 ms is fine." That argument belonged in the pre-registration; after the test it is a moved goalpost.
 
+#### [day4#t101-page-opening] The page's first three sentences carry the decision, the reason and the rule
+
+*Lab 4.3, worked*
+
+- "**Decision: iterate.** The AI ranking raises orders among customers who search, but it slows the search screen beyond the limit we set before the test: p95 latency is 405 ms worse against a limit of 300 ms. The pre-registered rule says iterate: fix the latency, then confirm with a short test."
+
+1. Sentence 1 is the decision, in one word the board can act on.
+2. Sentence 2 gives the reason, with the number and the limit side by side.
+3. Sentence 3 names the rule that decided, and the next step.
+
 #### [day4#check-page] What goes first on the page?
 
 *Checkpoint*
@@ -338,7 +372,7 @@ Lab 4.3 · 25 min
 
 Draft a one-page launch recommendation for the AI-ranked search test with effect, interval and guardrails, from its pre-registration.
 
-[D4_3_launch_recommendation.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D4_3_launch_recommendation.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D4_3_launch_recommendation.ipynb)
 
 - [ ] Read the pre-registration (3 min)
 - [ ] The primary effect, adjusted, with its interval (6 min)
@@ -376,6 +410,30 @@ Draft a one-page launch recommendation for the AI-ranked search test with effect
 - **W1 · One-tap reorder banner.** +2.1%, interval 0.9% to 3.3%. Users 50,912 against 49,088: chi-square p = 8 × 10⁻⁹. **Iterate:** find the cause, rerun.
 - **W2 · Dish of the day carousel.** Stopped on day 9 at z = 2.19; the planned boundary there was 3.47. The planned day-28 analysis: z = 0.27. **Stop:** no effect.
 
+#### [day4#w1-by-hand] W1's sample ratio check by hand gives p = 8 × 10⁻⁹
+
+*Lab 4.4, worked*
+
+1. W1 planned a 50/50 split of 100,000 users: 50,000 expected in each arm.
+2. It observed 50,912 and 49,088. Each arm is 912 away from its expected count.
+3. Chi-square: 912² / 50,000 + 912² / 50,000 = 16.6 + 16.6 = 33.3.
+4. With one degree of freedom, 33.3 gives p = 8 × 10⁻⁹.
+5. A gap of under 1% of users is still far beyond chance at this size.
+
+> **So.** W1's clean interval cannot repair a broken split. Iterate: find the cause, then run again.
+
+#### [day4#w5-harm-interval] W5's whole earnings interval lies beyond the limit, so the board stops it
+
+*Lab 4.4 stretch, worked*
+
+1. The harm guardrail: courier earnings per online hour may fall by at most 2%.
+2. W5 reports -4.2%, with a 95% interval from -5.9% to -2.5%.
+3. Judge harm on its worse end, as in T-401: -5.9% is beyond -2%.
+4. Even the better end, -2.5%, is beyond the limit. The harm is shown, not only possible.
+5. The 6% cost saving never enters: a failed harm guardrail stops the test first.
+
+> **The board's answer.** Stop. A new batching design must protect earnings before it is tested again.
+
 #### [day4#choose-capstone] Choose the capstone change, knowing what 28 days can detect
 
 *Lab 4.4, step 5*
@@ -405,7 +463,7 @@ Lab 4.4 · 25 min
 
 Decide two seeded write-ups, score the review log against the reference decisions, and choose the capstone change.
 
-[D4_4_review_board.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D4_4_review_board.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D4_4_review_board.ipynb)
 
 - [ ] The review checklist (3 min)
 - [ ] W1: check, decide, log (6 min)

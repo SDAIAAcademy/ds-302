@@ -1,7 +1,7 @@
 ---
 course: "Online Experiments and A/B Testing"
 code: "DS-302"
-version: "2027.3.1"
+version: "2027.4.1"
 deck: "day3"
 day: 3
 language: "en"
@@ -105,6 +105,18 @@ Almost nothing early, when the data is thin; nearly all at the end.
 
 > **In plain words.** A **boundary** is the |z| a test must pass on that day to stop and declare a win. Day 28 needs 2.14, not 1.96, because earlier looks used some alpha.
 
+#### [day3#spending-by-hand] Day 14 may spend only 0.0016 of the 5%, so its boundary is 2.91
+
+*Lab 3.1, worked*
+
+1. Day 14 of 28 gives t = 0.5. Divide 1.96 by √0.5: 2.77.
+2. Both tails beyond 2.77 hold 0.0056. That is all the alpha spent by day 14.
+3. Day 13 gives t = 0.46. The same steps give 0.0040 spent by day 13.
+4. So the look on day 14 alone may spend 0.0056 - 0.0040 = 0.0016.
+5. The simulation finds the |z| that stops 0.0016 of all tests on that day: 2.91.
+
+> **In plain words.** Each look gets a small, fixed share of the 5%. A small share means a high boundary.
+
 #### [day3#gst-result] Five percent false wins, nearly the same power, a week saved
 
 *Lab 3.1, full mode, fresh simulations*
@@ -144,7 +156,7 @@ Lab 3.1 · 25 min
 
 Add group sequential boundaries to the daily-peeking simulator and measure the false-positive rate and the stopping day.
 
-[D3_1_group_sequential.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D3_1_group_sequential.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D3_1_group_sequential.ipynb)
 
 - [ ] Daily peeking with no effect: the false-win rate (4 min)
 - [ ] The O'Brien-Fleming spending function (4 min)
@@ -203,6 +215,18 @@ stop = lam >= 1 / alpha                     # 20 for alpha = 0.05
 
 The always-valid test spends far less than its 5%: it is built to stay valid beyond day 28 too. That unused alpha is the power it gives up.
 
+#### [day3#msprt-day28-worked] On day 28 the hoped-for effect stops the group sequential test, not the mSPRT
+
+*Lab 3.2, worked*
+
+1. Day 28: 84,000 customers per arm, standard deviation 6.0, so se = 0.029.
+2. Suppose the estimate is exactly the hoped-for effect, 0.08 orders: z = 2.73.
+3. Group sequential: the day-28 boundary is 2.14. The test stops with a win.
+4. mSPRT with tau = 0.08: its ratio Λ (lam in the code) = 0.34 × e3.29 = 9.2. Below 20, it keeps running.
+5. Λ reaches 20 only from an estimate of 0.089, that is z = 3.04.
+
+> **In plain words.** The always-valid test asks for stronger evidence on every day. That is the power it gives up.
+
 #### [day3#choose-family] Choose by what you can promise in advance
 
 *Choosing*
@@ -232,7 +256,7 @@ Lab 3.2 · 25 min
 
 Run an always-valid sequential test on the same simulator and compare its error rate and stopping times with the group sequential design.
 
-[D3_2_always_valid.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D3_2_always_valid.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D3_2_always_valid.ipynb)
 
 - [ ] The mSPRT statistic for a difference in means (7 min)
 - [ ] False-positive rate under daily looks (5 min)
@@ -286,6 +310,18 @@ Conversion: +4.4 points naive, +0.7 global. The naive test overstates the delive
 
 > **In plain words.** The **global effect** compares everyone on the rule with no one on it. Priority creates no couriers: it moves waiting from control orders to treated ones.
 
+#### [day3#naive-decomposed] The 10.4 minutes are 1.8 real minutes and 8.6 minutes of moved waiting
+
+*Lab 3.3, worked*
+
+1. No order on the rule: 33.65 minutes from order to door. Every order: 31.87.
+2. The real gain, from batching, is 33.65 - 31.87 = 1.78 minutes.
+3. In the 50/50 test, treated orders took 26.91 minutes: 4.96 faster than all on the rule.
+4. Control orders took 37.30 minutes: 3.65 slower than none on the rule.
+5. The naive difference adds all three: 1.78 + 4.96 + 3.65 = 10.39, about 10.4.
+
+> **So.** The test counts the moved waiting twice: once as a gain for treated orders, once as a loss for control.
+
 #### [day3#memo-part1] The memo states the claim, the real effect and why they differ
 
 *LO5's evidence, first half*
@@ -311,7 +347,7 @@ Lab 3.3 · 25 min
 
 Measure the bias of a customer-randomised dispatch test in the marketplace simulator against the effect of running the change everywhere.
 
-[D3_3_courier_interference.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D3_3_courier_interference.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D3_3_courier_interference.ipynb)
 
 - [ ] Run the customer-randomised test (4 min)
 - [ ] The naive effect on delivery time and conversion (5 min)
@@ -382,6 +418,18 @@ fit.params["treat"], fit.bse["treat"]      # one run: -1.19, se 0.30
 
 Power is the share of runs that found the real gain. Spread is how much the estimate varies between runs.
 
+#### [day3#switchback-one-run] One 14-day switchback: a gain of 1.19 minutes, and an honest standard error
+
+*Lab 3.4, worked*
+
+1. 1,176 city-hour blocks; a coin gave 579 of them the new rule.
+2. The regression with city and hour effects gives -1.188 minutes, standard error 0.297.
+3. z = -1.188 / 0.297 = -4.0, so p = 0.00006.
+4. 95% interval: -1.188 ± 1.96 × 0.297 = -1.188 ± 0.582, so -1.77 to -0.61 minutes.
+5. Check the error: 200 reruns of 14 days spread by 0.30 too.
+
+> **So.** With blocks as the unit, the standard error matches the real spread. The interval covers the design's mean, -1.51.
+
 #### [day3#carryover] Carryover between hours is small in this simulator, so measure it
 
 *Lab 3.4, step 4*
@@ -409,7 +457,7 @@ Lab 3.4 · 25 min
 
 Design a city-by-hour switchback for the dispatch change and simulate its power.
 
-[D3_4_switchback_power.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D3_4_switchback_power.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D3_4_switchback_power.ipynb)
 
 - [ ] One switchback run: blocks and arms (4 min)
 - [ ] The estimate with city and hour adjustment (6 min)

@@ -1,7 +1,7 @@
 ---
 course: "Online Experiments and A/B Testing"
 code: "DS-302"
-version: "2027.3.1"
+version: "2027.4.1"
 deck: "day1"
 day: 1
 language: "en"
@@ -143,7 +143,7 @@ Lab 1.1 · 25 min
 
 Trace assignment and exposure in SQL and compare the triggered effect with the diluted overall effect, on the event stream of the AI-ranked search test.
 
-[D1_1_triggered_exposure.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D1_1_triggered_exposure.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D1_1_triggered_exposure.ipynb)
 
 - [ ] Read the four tables and their keys (4 min)
 - [ ] Join assignments to the first search: who was exposed, when (6 min)
@@ -239,7 +239,7 @@ Lab 1.2 · 25 min
 
 Run A/A and sample ratio checks on three tests and name the faulty one, then find the segment that causes the mismatch.
 
-[D1_2_srm_aa_checks.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D1_2_srm_aa_checks.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D1_2_srm_aa_checks.ipynb)
 
 - [ ] Users per arm for three tests (3 min)
 - [ ] A chi-square sample ratio test for each (5 min)
@@ -338,7 +338,7 @@ Lab 1.3 · 25 min
 
 Define a primary metric and latency, cost and harm guardrails for the AI-ranked search test from its ramp data, and decide which fields the analysis may use.
 
-[D1_3_ai_search_metrics.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D1_3_ai_search_metrics.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D1_3_ai_search_metrics.ipynb)
 
 - [ ] Baselines from the ramp: latency, cost, conversion, complaints (6 min)
 - [ ] The primary metric and its unit (4 min)
@@ -471,7 +471,7 @@ Lab 1.4 · 25 min
 
 Size the search test from the coefficient of variation, check it by simulation on revenue per customer, and measure how far a small sample can mislead.
 
-[D1_4_power_heavy_tails.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D1_4_power_heavy_tails.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D1_4_power_heavy_tails.ipynb)
 
 - [ ] Revenue per triggered customer: mean, spread, tail (4 min)
 - [ ] The size from the coefficient of variation, for a 2% lift (5 min)

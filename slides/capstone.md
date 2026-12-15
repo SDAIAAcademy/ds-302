@@ -1,7 +1,7 @@
 ---
 course: "Online Experiments and A/B Testing"
 code: "DS-302"
-version: "2027.3.1"
+version: "2027.4.1"
 deck: "capstone"
 day: 5
 language: "en"

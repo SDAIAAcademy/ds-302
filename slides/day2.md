@@ -1,7 +1,7 @@
 ---
 course: "Online Experiments and A/B Testing"
 code: "DS-302"
-version: "2027.3.1"
+version: "2027.4.1"
 deck: "day2"
 day: 2
 language: "en"
@@ -113,6 +113,18 @@ SAR per triggered customer over 28 days. Bias: each cap's true effect minus the 
 
 > **In plain words.** Root mean square error joins both errors: the square root of bias² plus standard error². It is smallest at the 99th percentile.
 
+#### [day2#cap-interval-worked] The 99th-percentile cap makes the revenue interval 22% narrower
+
+*Lab 2.1, worked*
+
+1. Uncapped: 20.13 ± 1.96 × 5.16 = 20.13 ± 10.1, so SAR 10.0 to 30.2.
+2. Capped at the 99th percentile: 19.11 ± 1.96 × 4.02 = 19.11 ± 7.9, so SAR 11.2 to 27.0.
+3. The width falls from SAR 20.2 to SAR 15.8: 22% narrower.
+4. Without a cap, this precision needs (5.16 / 4.02)² = 1.65 times the customers.
+5. The price: the capped interval is about a smaller effect, 16.70 instead of 17.91.
+
+> **In plain words.** The cap buys the precision of 65% more customers. It costs a small bias, which the report must name.
+
 #### [day2#cap-reporting] Pre-register the cap, report the uncapped result beside it
 
 *Writing it down*
@@ -142,7 +154,7 @@ Lab 2.1 · 25 min
 
 Measure how capping order value changes variance and bias, using the potential outcomes the generator knows.
 
-[D2_1_capping.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D2_1_capping.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D2_1_capping.ipynb)
 
 - [ ] Where the variance of revenue comes from (5 min)
 - [ ] Cap at the pooled 99th and 99.9th percentiles (5 min)
@@ -205,6 +217,19 @@ diff_ci(y_cuped, t)
 
 > **Why the estimate moved.** By chance, the treatment arm ordered slightly more before the test. The adjustment removes that head start.
 
+#### [day2#cuped-worked] Theta removes a head start of 0.031 orders and halves the interval
+
+*Lab 2.2, worked*
+
+1. Before the test, treatment customers averaged 6.449 orders and control 6.418.
+2. So the treatment arm started with a head start of 0.031 orders.
+3. Theta, from both arms pooled, is 0.864: the head start explains 0.864 × 0.031 = 0.027.
+4. Adjusted difference: 0.253 - 0.027 = 0.226 orders per triggered customer.
+5. Standard error: 0.046 × √(1 - 0.726) = 0.046 × 0.52 = 0.024.
+6. Interval: 0.226 ± 1.96 × 0.024, so 0.179 to 0.273.
+
+> **Where 0.726 comes from.** The correlation of pre-period and test orders is 0.852, and 0.852² = 0.726. It is the share of variance removed.
+
 #### [day2#cuped-regression] Regression adjustment gives the same number to four decimals
 
 *The same thing, as a regression*
@@ -252,7 +277,7 @@ Lab 2.2 · 25 min
 
 Adjust for pre-period behaviour and report the reduction in interval width and the effective sample-size gain.
 
-[D2_2_cuped.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D2_2_cuped.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D2_2_cuped.ipynb)
 
 - [ ] The unadjusted effect and interval (4 min)
 - [ ] Theta from the pooled pre-period (5 min)
@@ -294,6 +319,18 @@ Adjust for pre-period behaviour and report the reduction in interval width and t
 The naive formula treats 2.8 million sessions as independent trials. But one customer's sessions are alike, so only the 85,080 customers are independent.
 
 > **Why it matters.** An interval 2.6 times too narrow turns noise into wins. The A/A test of Day 1, with two identical arms, would show far more than 5% false wins.
+
+#### [day2#naive-aa-worked] An interval 2.6 times too narrow makes 45% of A/A tests look like wins
+
+*Lab 2.3, worked*
+
+1. Lab 2.3's standard errors: naive 0.00048, delta method 0.00124. The ratio is 2.6.
+2. With no effect, the naive z is always 2.6 times the honest z.
+3. The naive |z| passes 1.96 when the honest |z| passes 1.96 / 2.6 = 0.75.
+4. An honest |z| above 0.75 happens in 45% of A/A tests.
+5. In variance, 2.6² ≈ 6.8: the 2.8 million sessions count like about 414,000 independent ones.
+
+> **So.** Analysed by sessions, almost one A/A test in two would report a win.
 
 #### [day2#delta-method] Compute the variance of a ratio from customer-level sums
 
@@ -343,7 +380,7 @@ Lab 2.3 · 25 min
 
 Compute a delta-method interval for orders per session and check it by a bootstrap over customers.
 
-[D2_3_delta_method.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D2_3_delta_method.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D2_3_delta_method.ipynb)
 
 - [ ] Orders per session in each arm (3 min)
 - [ ] The naive interval, sessions as independent (5 min)
@@ -422,6 +459,18 @@ On a 3,000-customer pilot repeated 1,000 times, city post-stratification cut the
 
 > **In plain words.** Strata help only as much as they predict the outcome.
 
+#### [day2#strata-worked] Strata gain the variance they explain: about 1% for cities, 64% for deciles
+
+*Lab 2.4, worked*
+
+1. Divide each standard error by the simple one, 0.04600, then square the ratio.
+2. City strata: 0.04572 / 0.04600 = 0.994, and 0.994² = 0.988. They remove 1.2% of the variance.
+3. Pre-period deciles: 0.02752 / 0.04600 = 0.598, and 0.598² = 0.36. They remove 64%.
+4. In customers: 1 / 0.988 = 1.01 times for cities, 1 / 0.36 = 2.8 times for deciles.
+5. CUPED on the same pre-period orders gave 3.7 times (Lab 2.2).
+
+> **In plain words.** Ten coarse groups use most of what the pre-period knows. A straight line through it uses a little more.
+
 #### [day2#check-strata] When does stratifying by city pay off?
 
 *Checkpoint*
@@ -439,7 +488,7 @@ Lab 2.4 · 25 min
 
 Estimate a city-stratified test with and without post-stratification, on the full test and on a small pilot.
 
-[D2_4_stratification.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D2_4_stratification.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D2_4_stratification.ipynb)
 
 - [ ] Orders by city: how much the cities differ (4 min)
 - [ ] The simple difference and its standard error (4 min)

@@ -186,7 +186,8 @@ WRITEUPS = {
            "to be above zero, so run longer before deciding"),
     "W4": ("Faster restaurant pages", "Product analyst",
            "Pages load 30% faster. Orders per customer rose by 1.2% (95% interval 0.5% to 1.9%), adjusted with 28 "
-           "pre-period days. Sample ratio p = 0.62. Latency, cost and complaint guardrails held. We recommend launch.",
+           "pre-period days. Sample ratio p = 0.76 against the planned 50/50 split. Latency, cost and complaint "
+           "guardrails held. We recommend launch.",
            {"users": {"control": 61210, "treatment": 61105}, "lift": 0.012, "ci": [0.005, 0.019]}, "launch",
            "clean: trustworthy assignment, pre-registered analysis, guardrails held"),
     "W5": ("Tighter courier batching", "Head of courier operations",
@@ -199,6 +200,11 @@ WRITEUPS = {
 }
 
 
+# The unit each write-up randomised: the customer, except W5, whose switchback randomises one-hour blocks
+# within each city.
+UNITS = {"W5": "one-hour block within a city"}
+
+
 def writeups() -> None:
     rng = np.random.default_rng(4404)
     decisions = {}
@@ -209,7 +215,8 @@ def writeups() -> None:
                 if 2.1 < z[8] < 2.4 and (np.abs(z[:8]) < 1.96).all() and abs(z[-1]) < 0.8:
                     break
             data = dict(data, daily_z=[round(float(v), 3) for v in z])
-        md = (f"# {wid} · {title}\n\nAuthor: {author}. Test unit: customer.\n\n## Summary\n\n{text}\n\n"
+        unit = UNITS.get(wid, "customer")
+        md = (f"# {wid} · {title}\n\nAuthor: {author}. Test unit: {unit}.\n\n## Summary\n\n{text}\n\n"
               f"## Data\n\nThe numbers behind this write-up are in `{wid}.json`.\n")
         (DATA / "writeups").mkdir(parents=True, exist_ok=True)
         (DATA / "writeups" / f"{wid}.md").write_text(md, encoding="utf-8", newline="\n")

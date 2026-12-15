@@ -1,7 +1,7 @@
 ---
 course: "Online Experiments and A/B Testing"
 code: "DS-302"
-version: "2027.3.1"
+version: "2027.4.1"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -159,7 +159,7 @@ Lab 1.1 · 25 min
 
 Trace assignment and exposure in SQL and compare the triggered effect with the diluted overall effect, on the event stream of the AI-ranked search test.
 
-[D1_1_triggered_exposure.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D1_1_triggered_exposure.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D1_1_triggered_exposure.ipynb)
 
 - [ ] Read the four tables and their keys (4 min)
 - [ ] Join assignments to the first search: who was exposed, when (6 min)
@@ -255,7 +255,7 @@ Lab 1.2 · 25 min
 
 Run A/A and sample ratio checks on three tests and name the faulty one, then find the segment that causes the mismatch.
 
-[D1_2_srm_aa_checks.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D1_2_srm_aa_checks.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D1_2_srm_aa_checks.ipynb)
 
 - [ ] Users per arm for three tests (3 min)
 - [ ] A chi-square sample ratio test for each (5 min)
@@ -354,7 +354,7 @@ Lab 1.3 · 25 min
 
 Define a primary metric and latency, cost and harm guardrails for the AI-ranked search test from its ramp data, and decide which fields the analysis may use.
 
-[D1_3_ai_search_metrics.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D1_3_ai_search_metrics.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D1_3_ai_search_metrics.ipynb)
 
 - [ ] Baselines from the ramp: latency, cost, conversion, complaints (6 min)
 - [ ] The primary metric and its unit (4 min)
@@ -487,7 +487,7 @@ Lab 1.4 · 25 min
 
 Size the search test from the coefficient of variation, check it by simulation on revenue per customer, and measure how far a small sample can mislead.
 
-[D1_4_power_heavy_tails.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D1_4_power_heavy_tails.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D1_4_power_heavy_tails.ipynb)
 
 - [ ] Revenue per triggered customer: mean, spread, tail (4 min)
 - [ ] The size from the coefficient of variation, for a 2% lift (5 min)
@@ -614,6 +614,18 @@ SAR per triggered customer over 28 days. Bias: each cap's true effect minus the 
 
 > **In plain words.** Root mean square error joins both errors: the square root of bias² plus standard error². It is smallest at the 99th percentile.
 
+#### [day2#cap-interval-worked] The 99th-percentile cap makes the revenue interval 22% narrower
+
+*Lab 2.1, worked*
+
+1. Uncapped: 20.13 ± 1.96 × 5.16 = 20.13 ± 10.1, so SAR 10.0 to 30.2.
+2. Capped at the 99th percentile: 19.11 ± 1.96 × 4.02 = 19.11 ± 7.9, so SAR 11.2 to 27.0.
+3. The width falls from SAR 20.2 to SAR 15.8: 22% narrower.
+4. Without a cap, this precision needs (5.16 / 4.02)² = 1.65 times the customers.
+5. The price: the capped interval is about a smaller effect, 16.70 instead of 17.91.
+
+> **In plain words.** The cap buys the precision of 65% more customers. It costs a small bias, which the report must name.
+
 #### [day2#cap-reporting] Pre-register the cap, report the uncapped result beside it
 
 *Writing it down*
@@ -643,7 +655,7 @@ Lab 2.1 · 25 min
 
 Measure how capping order value changes variance and bias, using the potential outcomes the generator knows.
 
-[D2_1_capping.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D2_1_capping.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D2_1_capping.ipynb)
 
 - [ ] Where the variance of revenue comes from (5 min)
 - [ ] Cap at the pooled 99th and 99.9th percentiles (5 min)
@@ -706,6 +718,19 @@ diff_ci(y_cuped, t)
 
 > **Why the estimate moved.** By chance, the treatment arm ordered slightly more before the test. The adjustment removes that head start.
 
+#### [day2#cuped-worked] Theta removes a head start of 0.031 orders and halves the interval
+
+*Lab 2.2, worked*
+
+1. Before the test, treatment customers averaged 6.449 orders and control 6.418.
+2. So the treatment arm started with a head start of 0.031 orders.
+3. Theta, from both arms pooled, is 0.864: the head start explains 0.864 × 0.031 = 0.027.
+4. Adjusted difference: 0.253 - 0.027 = 0.226 orders per triggered customer.
+5. Standard error: 0.046 × √(1 - 0.726) = 0.046 × 0.52 = 0.024.
+6. Interval: 0.226 ± 1.96 × 0.024, so 0.179 to 0.273.
+
+> **Where 0.726 comes from.** The correlation of pre-period and test orders is 0.852, and 0.852² = 0.726. It is the share of variance removed.
+
 #### [day2#cuped-regression] Regression adjustment gives the same number to four decimals
 
 *The same thing, as a regression*
@@ -753,7 +778,7 @@ Lab 2.2 · 25 min
 
 Adjust for pre-period behaviour and report the reduction in interval width and the effective sample-size gain.
 
-[D2_2_cuped.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D2_2_cuped.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D2_2_cuped.ipynb)
 
 - [ ] The unadjusted effect and interval (4 min)
 - [ ] Theta from the pooled pre-period (5 min)
@@ -795,6 +820,18 @@ Adjust for pre-period behaviour and report the reduction in interval width and t
 The naive formula treats 2.8 million sessions as independent trials. But one customer's sessions are alike, so only the 85,080 customers are independent.
 
 > **Why it matters.** An interval 2.6 times too narrow turns noise into wins. The A/A test of Day 1, with two identical arms, would show far more than 5% false wins.
+
+#### [day2#naive-aa-worked] An interval 2.6 times too narrow makes 45% of A/A tests look like wins
+
+*Lab 2.3, worked*
+
+1. Lab 2.3's standard errors: naive 0.00048, delta method 0.00124. The ratio is 2.6.
+2. With no effect, the naive z is always 2.6 times the honest z.
+3. The naive |z| passes 1.96 when the honest |z| passes 1.96 / 2.6 = 0.75.
+4. An honest |z| above 0.75 happens in 45% of A/A tests.
+5. In variance, 2.6² ≈ 6.8: the 2.8 million sessions count like about 414,000 independent ones.
+
+> **So.** Analysed by sessions, almost one A/A test in two would report a win.
 
 #### [day2#delta-method] Compute the variance of a ratio from customer-level sums
 
@@ -844,7 +881,7 @@ Lab 2.3 · 25 min
 
 Compute a delta-method interval for orders per session and check it by a bootstrap over customers.
 
-[D2_3_delta_method.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D2_3_delta_method.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D2_3_delta_method.ipynb)
 
 - [ ] Orders per session in each arm (3 min)
 - [ ] The naive interval, sessions as independent (5 min)
@@ -923,6 +960,18 @@ On a 3,000-customer pilot repeated 1,000 times, city post-stratification cut the
 
 > **In plain words.** Strata help only as much as they predict the outcome.
 
+#### [day2#strata-worked] Strata gain the variance they explain: about 1% for cities, 64% for deciles
+
+*Lab 2.4, worked*
+
+1. Divide each standard error by the simple one, 0.04600, then square the ratio.
+2. City strata: 0.04572 / 0.04600 = 0.994, and 0.994² = 0.988. They remove 1.2% of the variance.
+3. Pre-period deciles: 0.02752 / 0.04600 = 0.598, and 0.598² = 0.36. They remove 64%.
+4. In customers: 1 / 0.988 = 1.01 times for cities, 1 / 0.36 = 2.8 times for deciles.
+5. CUPED on the same pre-period orders gave 3.7 times (Lab 2.2).
+
+> **In plain words.** Ten coarse groups use most of what the pre-period knows. A straight line through it uses a little more.
+
 #### [day2#check-strata] When does stratifying by city pay off?
 
 *Checkpoint*
@@ -940,7 +989,7 @@ Lab 2.4 · 25 min
 
 Estimate a city-stratified test with and without post-stratification, on the full test and on a small pilot.
 
-[D2_4_stratification.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D2_4_stratification.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D2_4_stratification.ipynb)
 
 - [ ] Orders by city: how much the cities differ (4 min)
 - [ ] The simple difference and its standard error (4 min)
@@ -1059,6 +1108,18 @@ Almost nothing early, when the data is thin; nearly all at the end.
 
 > **In plain words.** A **boundary** is the |z| a test must pass on that day to stop and declare a win. Day 28 needs 2.14, not 1.96, because earlier looks used some alpha.
 
+#### [day3#spending-by-hand] Day 14 may spend only 0.0016 of the 5%, so its boundary is 2.91
+
+*Lab 3.1, worked*
+
+1. Day 14 of 28 gives t = 0.5. Divide 1.96 by √0.5: 2.77.
+2. Both tails beyond 2.77 hold 0.0056. That is all the alpha spent by day 14.
+3. Day 13 gives t = 0.46. The same steps give 0.0040 spent by day 13.
+4. So the look on day 14 alone may spend 0.0056 - 0.0040 = 0.0016.
+5. The simulation finds the |z| that stops 0.0016 of all tests on that day: 2.91.
+
+> **In plain words.** Each look gets a small, fixed share of the 5%. A small share means a high boundary.
+
 #### [day3#gst-result] Five percent false wins, nearly the same power, a week saved
 
 *Lab 3.1, full mode, fresh simulations*
@@ -1098,7 +1159,7 @@ Lab 3.1 · 25 min
 
 Add group sequential boundaries to the daily-peeking simulator and measure the false-positive rate and the stopping day.
 
-[D3_1_group_sequential.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D3_1_group_sequential.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D3_1_group_sequential.ipynb)
 
 - [ ] Daily peeking with no effect: the false-win rate (4 min)
 - [ ] The O'Brien-Fleming spending function (4 min)
@@ -1157,6 +1218,18 @@ stop = lam >= 1 / alpha                     # 20 for alpha = 0.05
 
 The always-valid test spends far less than its 5%: it is built to stay valid beyond day 28 too. That unused alpha is the power it gives up.
 
+#### [day3#msprt-day28-worked] On day 28 the hoped-for effect stops the group sequential test, not the mSPRT
+
+*Lab 3.2, worked*
+
+1. Day 28: 84,000 customers per arm, standard deviation 6.0, so se = 0.029.
+2. Suppose the estimate is exactly the hoped-for effect, 0.08 orders: z = 2.73.
+3. Group sequential: the day-28 boundary is 2.14. The test stops with a win.
+4. mSPRT with tau = 0.08: its ratio Λ (lam in the code) = 0.34 × e3.29 = 9.2. Below 20, it keeps running.
+5. Λ reaches 20 only from an estimate of 0.089, that is z = 3.04.
+
+> **In plain words.** The always-valid test asks for stronger evidence on every day. That is the power it gives up.
+
 #### [day3#choose-family] Choose by what you can promise in advance
 
 *Choosing*
@@ -1186,7 +1259,7 @@ Lab 3.2 · 25 min
 
 Run an always-valid sequential test on the same simulator and compare its error rate and stopping times with the group sequential design.
 
-[D3_2_always_valid.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D3_2_always_valid.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D3_2_always_valid.ipynb)
 
 - [ ] The mSPRT statistic for a difference in means (7 min)
 - [ ] False-positive rate under daily looks (5 min)
@@ -1240,6 +1313,18 @@ Conversion: +4.4 points naive, +0.7 global. The naive test overstates the delive
 
 > **In plain words.** The **global effect** compares everyone on the rule with no one on it. Priority creates no couriers: it moves waiting from control orders to treated ones.
 
+#### [day3#naive-decomposed] The 10.4 minutes are 1.8 real minutes and 8.6 minutes of moved waiting
+
+*Lab 3.3, worked*
+
+1. No order on the rule: 33.65 minutes from order to door. Every order: 31.87.
+2. The real gain, from batching, is 33.65 - 31.87 = 1.78 minutes.
+3. In the 50/50 test, treated orders took 26.91 minutes: 4.96 faster than all on the rule.
+4. Control orders took 37.30 minutes: 3.65 slower than none on the rule.
+5. The naive difference adds all three: 1.78 + 4.96 + 3.65 = 10.39, about 10.4.
+
+> **So.** The test counts the moved waiting twice: once as a gain for treated orders, once as a loss for control.
+
 #### [day3#memo-part1] The memo states the claim, the real effect and why they differ
 
 *LO5's evidence, first half*
@@ -1265,7 +1350,7 @@ Lab 3.3 · 25 min
 
 Measure the bias of a customer-randomised dispatch test in the marketplace simulator against the effect of running the change everywhere.
 
-[D3_3_courier_interference.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D3_3_courier_interference.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D3_3_courier_interference.ipynb)
 
 - [ ] Run the customer-randomised test (4 min)
 - [ ] The naive effect on delivery time and conversion (5 min)
@@ -1336,6 +1421,18 @@ fit.params["treat"], fit.bse["treat"]      # one run: -1.19, se 0.30
 
 Power is the share of runs that found the real gain. Spread is how much the estimate varies between runs.
 
+#### [day3#switchback-one-run] One 14-day switchback: a gain of 1.19 minutes, and an honest standard error
+
+*Lab 3.4, worked*
+
+1. 1,176 city-hour blocks; a coin gave 579 of them the new rule.
+2. The regression with city and hour effects gives -1.188 minutes, standard error 0.297.
+3. z = -1.188 / 0.297 = -4.0, so p = 0.00006.
+4. 95% interval: -1.188 ± 1.96 × 0.297 = -1.188 ± 0.582, so -1.77 to -0.61 minutes.
+5. Check the error: 200 reruns of 14 days spread by 0.30 too.
+
+> **So.** With blocks as the unit, the standard error matches the real spread. The interval covers the design's mean, -1.51.
+
 #### [day3#carryover] Carryover between hours is small in this simulator, so measure it
 
 *Lab 3.4, step 4*
@@ -1363,7 +1460,7 @@ Lab 3.4 · 25 min
 
 Design a city-by-hour switchback for the dispatch change and simulate its power.
 
-[D3_4_switchback_power.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D3_4_switchback_power.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D3_4_switchback_power.ipynb)
 
 - [ ] One switchback run: blocks and arms (4 min)
 - [ ] The estimate with city and hour adjustment (6 min)
@@ -1551,7 +1648,7 @@ Lab 4.1 · 25 min
 
 Analyse a chat-assistant test with latency, cost and complaint guardrails, check the lift week by week and apply the harm rule.
 
-[D4_1_chat_assistant_test.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D4_1_chat_assistant_test.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D4_1_chat_assistant_test.ipynb)
 
 - [ ] The primary metric with its interval (5 min)
 - [ ] Latency and cost guardrails (5 min)
@@ -1620,6 +1717,18 @@ Analyse a chat-assistant test with latency, cost and complaint guardrails, check
 
 > **What a survivor earns.** A new test, pre-registered on that segment. Not a launch.
 
+#### [day4#segment-alarms] Twenty segments watched for harm raise a false alarm in every second test
+
+*Lab 4.2, worked*
+
+1. The team adds an alarm: any segment that drops with p below 0.05.
+2. With no effect anywhere, Lab 4.2's simulation finds 1.0 false win per twenty tests.
+3. Half of those point down: 0.5 false drop alarms per test, one every two tests on average.
+4. T-205 raised one: Indian, -0.145 orders, p = 0.040. It survives no correction.
+5. Kabsa fell more, -0.189, with p = 0.062: no alarm. Here both drops are noise.
+
+> **Write the alarm before the test.** One harm guardrail on all customers stops the test. A segment drop is a lead to check, not a stop.
+
 #### [day4#check-segments] Two diagnostics below 0.05
 
 *Checkpoint*
@@ -1637,7 +1746,7 @@ Lab 4.2 · 25 min
 
 Correct 20 segment results for false discoveries and report what survives.
 
-[D4_2_segment_fdr.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D4_2_segment_fdr.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D4_2_segment_fdr.ipynb)
 
 - [ ] Twenty z-tests from the segment table (5 min)
 - [ ] How many false wins by chance: simulate (5 min)
@@ -1680,6 +1789,18 @@ Correct 20 segment results for false discoveries and report what survives.
 | Complaints per 1,000, upper bound | +0.36 | at most 1.0: holds |
 | Revenue, lower bound, relative | +1.6% | at least -1%: holds |
 
+#### [day4#t101-in-orders] +0.226 orders per customer means about 19,000 more orders every 28 days
+
+*Lab 4.3, worked*
+
+1. 85,080 of the 200,000 assigned customers searched: they are the triggered customers.
+2. Each of them placed 0.226 more orders over 28 days, interval 0.179 to 0.273.
+3. For all of them: 0.226 × 85,080 = 19,228, about 19,000 orders.
+4. The interval in orders: 0.179 × 85,080 to 0.273 × 85,080, about 15,000 to 23,000.
+5. As a share: 0.226 over the control mean of 6.47 orders is +3.5%.
+
+> **For the page.** A manager plans in orders and in percent. Give both, each with its interval.
+
 #### [day4#t101-decision] The rule says iterate: a non-harm guardrail failed
 
 *Lab 4.3, step 4*
@@ -1698,6 +1819,16 @@ return "launch" if all_hold else "iterate"
 
 > **What goes wrong.** "The lift is so large that 405 ms is fine." That argument belonged in the pre-registration; after the test it is a moved goalpost.
 
+#### [day4#t101-page-opening] The page's first three sentences carry the decision, the reason and the rule
+
+*Lab 4.3, worked*
+
+- "**Decision: iterate.** The AI ranking raises orders among customers who search, but it slows the search screen beyond the limit we set before the test: p95 latency is 405 ms worse against a limit of 300 ms. The pre-registered rule says iterate: fix the latency, then confirm with a short test."
+
+1. Sentence 1 is the decision, in one word the board can act on.
+2. Sentence 2 gives the reason, with the number and the limit side by side.
+3. Sentence 3 names the rule that decided, and the next step.
+
 #### [day4#check-page] What goes first on the page?
 
 *Checkpoint*
@@ -1715,7 +1846,7 @@ Lab 4.3 · 25 min
 
 Draft a one-page launch recommendation for the AI-ranked search test with effect, interval and guardrails, from its pre-registration.
 
-[D4_3_launch_recommendation.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D4_3_launch_recommendation.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D4_3_launch_recommendation.ipynb)
 
 - [ ] Read the pre-registration (3 min)
 - [ ] The primary effect, adjusted, with its interval (6 min)
@@ -1753,6 +1884,30 @@ Draft a one-page launch recommendation for the AI-ranked search test with effect
 - **W1 · One-tap reorder banner.** +2.1%, interval 0.9% to 3.3%. Users 50,912 against 49,088: chi-square p = 8 × 10⁻⁹. **Iterate:** find the cause, rerun.
 - **W2 · Dish of the day carousel.** Stopped on day 9 at z = 2.19; the planned boundary there was 3.47. The planned day-28 analysis: z = 0.27. **Stop:** no effect.
 
+#### [day4#w1-by-hand] W1's sample ratio check by hand gives p = 8 × 10⁻⁹
+
+*Lab 4.4, worked*
+
+1. W1 planned a 50/50 split of 100,000 users: 50,000 expected in each arm.
+2. It observed 50,912 and 49,088. Each arm is 912 away from its expected count.
+3. Chi-square: 912² / 50,000 + 912² / 50,000 = 16.6 + 16.6 = 33.3.
+4. With one degree of freedom, 33.3 gives p = 8 × 10⁻⁹.
+5. A gap of under 1% of users is still far beyond chance at this size.
+
+> **So.** W1's clean interval cannot repair a broken split. Iterate: find the cause, then run again.
+
+#### [day4#w5-harm-interval] W5's whole earnings interval lies beyond the limit, so the board stops it
+
+*Lab 4.4 stretch, worked*
+
+1. The harm guardrail: courier earnings per online hour may fall by at most 2%.
+2. W5 reports -4.2%, with a 95% interval from -5.9% to -2.5%.
+3. Judge harm on its worse end, as in T-401: -5.9% is beyond -2%.
+4. Even the better end, -2.5%, is beyond the limit. The harm is shown, not only possible.
+5. The 6% cost saving never enters: a failed harm guardrail stops the test first.
+
+> **The board's answer.** Stop. A new batching design must protect earnings before it is tested again.
+
 #### [day4#choose-capstone] Choose the capstone change, knowing what 28 days can detect
 
 *Lab 4.4, step 5*
@@ -1782,7 +1937,7 @@ Lab 4.4 · 25 min
 
 Decide two seeded write-ups, score the review log against the reference decisions, and choose the capstone change.
 
-[D4_4_review_board.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D4_4_review_board.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D4_4_review_board.ipynb)
 
 - [ ] The review checklist (3 min)
 - [ ] W1: check, decide, log (6 min)
