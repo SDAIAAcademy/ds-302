@@ -69,10 +69,10 @@
       "type": "single",
       "prompt": "An analyst compares caps for revenue per customer in a 28-day test. A simulation on synthetic data knows the true uncapped effect: SAR 18.0 per customer. Each cap changes the effect being estimated and its standard error.\nNo cap: true effect SAR 18.0; standard error 5.2.\nCap at the 99th percentile: true effect SAR 16.7; standard error 4.0.\nCap at the 90th percentile: true effect SAR 13.9; standard error 3.4.\nCap at the median: true effect SAR 6.1; standard error 2.1.\nA colleague proposes the median cap because its standard error is the smallest. The decision is about revenue. Why should the pre-registration not name the median cap?",
       "options": [
-        "Its standard error is understated, because a cap computed on pooled data makes customers dependent",
-        "It changes the values of half of the customers, so the sample ratio check would fail",
+        "Its standard error of 2.1 is understated, because a cap computed on pooled data makes customers dependent",
+        "It changes the values of 50% of the customers, so the sample ratio check of the test would fail",
         "Its estimand drifts so far from revenue that a bias of -11.9 gives a total error near 12.1",
-        "It removes the whole effect of the change, because the change acts only on customers above the median"
+        "It removes the whole SAR 18.0 effect, because the change acts only on customers above the median"
       ],
       "correct": [
         2

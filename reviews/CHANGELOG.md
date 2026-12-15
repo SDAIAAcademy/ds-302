@@ -9,6 +9,8 @@ Source: the independent review of the Data Science experiments courses.
 - Labs 2.1 and 2.2: the first checkpoint answers are corrected (a control-only cap does not depend on the treatment but rests on half the data; a per-arm theta is valid with pooled centring). `check-capping`'s reason for the control-only option is corrected the same way.
 - Recalls: the `power-recap` notes cite DS-205 by topic, not by day and lab; the `naive-too-narrow` notes recall DS-205's lesson on the wrong unit of analysis.
 - Wording: checkpoint and review questions name roles without a gendered pronoun.
+- Recall, not re-teaching: Holm and Benjamini-Hochberg, which DS-201 teaches, are recalled on one slide (`fwer-vs-fdr`) that places them on an experiment's scorecard (primary, guardrails, diagnostics, segments). The `check-segments` checkpoint now asks about two diagnostics below 0.05 on a twelve-metric scorecard, and Lab 4.2 applies Benjamini-Hochberg with statsmodels instead of writing it by hand.
+- Questions, after a cold solve by a second reader: every option of `cap-tradeoff` carries a figure, so the key no longer stands out.
 
 ## 2027.3.0 (2026-12-14)
 

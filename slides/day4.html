@@ -199,14 +199,19 @@
 </section>
 
 <section class="slide" id="fwer-vs-fdr" data-lo="LO6" data-label="Two targets">
-  <div class="kicker">Two error rates to control</div>
-  <h2>Control the chance of any false win, or the share of false wins you report</h2>
+  <div class="kicker">Recall · DS-201, Thirty districts, many false alarms</div>
+  <h2>DS-201's two error rates, placed on an experiment's scorecard</h2>
   <div class="cols cols-2">
-    <div class="card c-navy"><h4>Family-wise error: Bonferroni, Holm</h4><p class="small mb0">The chance of even one false win stays at 5%. Bonferroni tests each p against 0.05 / 20 = 0.0025; Holm steps down from the smallest p and never rejects less.</p></div>
-    <div class="card c-purple"><h4>False discovery rate: Benjamini-Hochberg</h4><p class="small mb0">Among the segments you report, the expected share of false ones stays at 5%. Sort the p-values; keep the largest k with p<sub>(k)</sub> ≤ 0.05 k / 20.</p></div>
+    <div class="card c-navy"><h4>Family-wise error: Holm</h4><p class="small mb0">The chance of even one false win stays at 5%. For claims where one false win is costly.</p></div>
+    <div class="card c-purple"><h4>False discovery rate: Benjamini-Hochberg</h4><p class="small mb0">The expected share of false wins among those reported stays at 5%. For leads, each tested again.</p></div>
   </div>
-  <div class="callout note mt"><b>On the platforms.</b> GrowthBook's documentation offers Holm-Bonferroni and Benjamini-Hochberg corrections for many metrics or many variations.</div>
-  <aside class="notes"><p>Use FWER when one false claim is costly, as in a launch claim; FDR when you are exploring a list and can accept a stated share of false leads. A single pre-registered primary metric needs no correction.</p></aside>
+  <table class="t small mt">
+    <tr><th>On the scorecard</th><th>Correction</th></tr>
+    <tr><td>One primary metric, named in advance</td><td>None</td></tr>
+    <tr><td>Guardrails, read against their written limits</td><td>None, or Holm if any breach stops the test</td></tr>
+    <tr><td>Diagnostics reported as findings; segments</td><td>Holm for claims, Benjamini-Hochberg for leads</td></tr>
+  </table>
+  <aside class="notes"><p>How the procedures work, with Holm by hand, is DS-201's (Day 3, Session 4); recall it, do not teach it again. On the platforms: GrowthBook's documentation offers Holm-Bonferroni and Benjamini-Hochberg corrections for many metrics or many variations. Lab 4.2 applies both with statsmodels. The new point here is where each sits on an experiment's scorecard: the primary needs none, guardrails are read against limits, and anything reported beyond them is a family.</p></aside>
 </section>
 
 <section class="slide" id="what-survives" data-lo="LO6" data-label="What survives">
@@ -225,22 +230,22 @@
 
 <section class="slide" id="check-segments" data-lo="LO6">
   <div class="kicker">Checkpoint</div>
-  <h2>A segment with p = 0.01</h2>
+  <h2>Two diagnostics below 0.05</h2>
   <div class="quiz" data-type="single" data-lo="LO6">
-    <p class="lead">The analyst cut a test into 20 city-and-platform segments. One, City C6 on Android, has p = 0.01; the other nineteen are above 0.2. With Benjamini-Hochberg at 5%, what should the analyst report?</p>
+    <p class="lead">The primary metric did not move (p = 0.31); the guardrails held. Two of twelve diagnostics show p = 0.02 and 0.04, and the product manager wants them reported as wins. What should the analyst say?</p>
     <div class="opts">
-      <div class="opt" data-why="Applies the single-test threshold to one test chosen from twenty">A win in City C6 on Android, because 0.01 is below 0.05</div>
-      <div class="opt" data-why="Thinks the false discovery rate is the same as the p-value of the best segment">A win with a 1% chance of being false</div>
-      <div class="opt" data-why="Confuses the smallest-p threshold with a ban on segments">That segment analysis is never allowed</div>
-      <div class="opt" data-ok>No segment survives: 0.01 is above its threshold, 0.05 × 1 / 20 = 0.0025</div>
+      <div class="opt" data-why="Applies the single-test threshold to two tests picked from twelve">Report both as wins: each is below 0.05</div>
+      <div class="opt" data-why="Picks the metric after seeing the data, the same error in another form">Make the stronger one the new primary metric</div>
+      <div class="opt" data-why="Thinks guardrails that held make the diagnostics a confirmed finding">Report both as wins, since the guardrails held</div>
+      <div class="opt" data-ok>Neither survives a correction for twelve diagnostics</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Benjamini-Hochberg compares the k-th smallest p-value with 0.05 × k / 20. The smallest, 0.01, is above 0.0025, and no larger p-value meets its own threshold (the last one is 0.05), so nothing is reported.</div>
+    <div class="callout tip why"><b>Why.</b> Reported as findings, twelve diagnostics are a family. Holm's and Benjamini-Hochberg's first threshold is 0.05 / 12 = 0.0042, so 0.02 fails both. They are leads for a new test.</div>
   </div>
-  <aside class="notes"><p>Answer: D. The rank-1 threshold of Benjamini-Hochberg equals Bonferroni's; the procedures differ only from rank 2 onward. Had a second segment shown p = 0.004, both would survive (0.004 is below 0.05 × 2 / 20 = 0.005): the rule keeps every rank up to the largest that passes.</p></aside>
+  <aside class="notes"><p>Answer: D. The decision rests on the primary metric, which did not move, and the guardrails, which held. Benjamini-Hochberg's second threshold is 0.05 × 2 / 12 = 0.0083, so 0.04 fails it too.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-4-2" data-auto="lab" data-lab="4.2">
-  <aside class="notes"><p>AI-tutor lab. Participants write Benjamini-Hochberg by hand and the lab compares it with statsmodels; the common bug is keeping only the ranks that pass rather than all ranks up to the largest that passes. The segment table is given, so the lab starts on its own.</p></aside>
+  <aside class="notes"><p>AI-tutor lab. Participants apply the corrections DS-201 taught with statsmodels; the time goes to what survives and to the two sentences for the board. If someone writes Benjamini-Hochberg by hand, the common bug is keeping only the ranks that pass rather than all ranks up to the largest that passes. The segment table is given, so the lab starts on its own.</p></aside>
 </section>
 
 <!-- ======================= SESSION 3 ======================= -->

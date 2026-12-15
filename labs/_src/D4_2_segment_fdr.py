@@ -106,8 +106,8 @@ U.check(abs(any_win - (1 - 0.95 ** 20)) < 0.02, "about 64% of twenty-segment ana
 # %% [markdown]
 # ## 3 · Bonferroni and Holm (5')
 #
-# Both control the family-wise error rate: the chance of **any** false win. Bonferroni tests each p against
-# 0.05 / 20; Holm steps down from the smallest p and is never less powerful.
+# Recall from DS-201 (Day 3, Session 4): both control the family-wise error rate, the chance of **any** false
+# win. Bonferroni tests each p against 0.05 / 20; Holm steps down from the smallest p and is never less powerful.
 #
 # ✏️ **Exercise** · Add boolean columns `bonferroni` and `holm` (rejected or not) with `multipletests`.
 
@@ -132,10 +132,12 @@ print("Bonferroni keeps:", list(T.segment[T.bonferroni]), "| Holm keeps:", list(
 # %% [markdown]
 # ## 4 · Benjamini-Hochberg (5')
 #
-# Benjamini-Hochberg controls the false discovery rate: the expected share of false wins **among the segments
-# you report**. Sort the p-values; find the largest rank k with p_(k) ≤ 0.05 k / 20; report the k smallest.
+# Recall from DS-201: Benjamini-Hochberg controls the false discovery rate, the expected share of false wins
+# **among the segments you report**. Sorted p-values are compared with 0.05 k / 20, and every rank up to the
+# largest that passes is kept.
 #
-# ✏️ **Exercise** · Write `bh(p, q=0.05)` by hand and compare it with `multipletests(..., method="fdr_bh")`.
+# ✏️ **Exercise** · Write `bh(p, q=0.05)`, returning the Benjamini-Hochberg decisions. `multipletests(...,
+# method="fdr_bh")` is enough; the check below compares your result with it.
 
 # %%
 def bh(p: np.ndarray, q: float = 0.05) -> np.ndarray:
