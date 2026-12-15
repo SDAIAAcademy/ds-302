@@ -1,5 +1,12 @@
 # Changes
 
+## 2027.4.1 (2026-12-15)
+
+Source: a check of the Lab 4.4 write-ups against their own numbers.
+
+- Accuracy: write-up W4 says sample ratio p = 0.76 against the planned 50/50 split (it said 0.62). The chi-square test of its own counts, 61,210 control against 61,105 treatment, gives a statistic of 0.090 on one degree of freedom, p = 0.76; the board's decision, launch, does not change. No slide, note, answer key or practice question quoted the value.
+- Accuracy: write-up W5's test unit is the one-hour block within a city, the unit a city-by-hour switchback randomises (it said customer). `prepare_data.py` now writes each write-up's own unit; rerun, it changes only W4 and W5.
+
 ## 2027.4.0 (2026-12-15)
 
 Source: the follow-up on pace after the review of the Data Science experiments courses.
