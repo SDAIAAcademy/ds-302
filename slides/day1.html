@@ -98,7 +98,7 @@ left join (select customer_id, min(day) as exposed_day
     <ul class="bullets">
       <li>The effect shrinks by the trigger rate, here 0.425.</li>
       <li>The noise does not shrink: 57% of the customers still vary.</li>
-      <li>Dividing the effect by 0.425 multiplies the customers needed by 1 / 0.425² ≈ 5.5; the assigned population is only 1 / 0.425 ≈ 2.4 times the triggered one.</li>
+      <li>Shrinking the effect to 0.425 of its size multiplies the customers needed by 1 / 0.425² ≈ 5.5; the assigned population is only 1 / 0.425 ≈ 2.4 times the triggered one.</li>
     </ul>
     <div class="stat"><div class="big">5.5 vs 3.7</div><div class="lbl">standard errors from zero: triggered against diluted (Lab 1.1)</div></div>
   </div>
@@ -329,7 +329,7 @@ left join (select customer_id, min(day) as exposed_day
       <li>Day 2 is about making sigma smaller.</li>
     </ul>
   </div>
-  <aside class="notes"><p>This recalls DS-205, day 2, session 1. Do not re-teach it. If the entry quiz showed gaps in power, point to DS-205's slides and lab 2.1 for the evening, and move on: the room needs the formula only as a tool.</p></aside>
+  <aside class="notes"><p>This recalls DS-205's session and lab on power and sample size. Do not re-teach it. If the entry quiz showed gaps in power, point to that DS-205 material for the evening, and move on: the room needs the formula only as a tool.</p></aside>
 </section>
 
 <section class="slide" id="heavy-tail" data-lo="LO4" data-label="The tail">
@@ -341,7 +341,7 @@ left join (select customer_id, min(day) as exposed_day
     <div class="stat"><div class="big">9.4%</div><div class="lbl">of revenue from the top 1% of customers</div></div>
   </div>
   <p class="small mt">Standard deviation 747 SAR, largest customer 31,104 SAR: catering and group orders, about one order in a hundred.</p>
-  <aside class="notes"><p>Numbers from the pre-period of the T-101 stream, full mode. Ask what a mean twice the median tells you before any histogram. The tail is real business, not an error: Day 2 decides whether to cap it.</p></aside>
+  <aside class="notes"><p>Numbers from the pre-period of the T-101 stream, full mode. Ask what a mean 1.7 times the median tells you before any histogram. The tail is real business, not an error: Day 2 decides whether to cap it.</p></aside>
 </section>
 
 <section class="slide" id="cv-decides" data-lo="LO4" data-label="Relative lift">

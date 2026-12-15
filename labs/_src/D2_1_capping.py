@@ -192,9 +192,10 @@ U.check(CHOICE["cap"] in caps, "a cap from the table, with a reason")
 # %% [markdown]
 # ## Checkpoint
 #
-# 1. Why is the cap computed on both arms pooled? <details><summary>Answer</summary>A cap from one arm, or from
-#    each arm separately, makes the metric depend on the treatment and can create a difference by itself.
-#    </details>
+# 1. Why is the cap computed on both arms pooled? <details><summary>Answer</summary>A cap from each arm
+#    separately, or from the treatment arm, makes the metric depend on the treatment and can create a difference
+#    by itself. A control-only cap rests on half the data and on control's own extremes. One pooled cap is the
+#    same rule for every customer.</details>
 # 2. A lower cap always gives a smaller standard error. Why not cap at the median? <details><summary>Answer
 #    </summary>The estimand drifts away from revenue: the bias grows until it dominates the error.</details>
 # 3. What do you write in the pre-registration about the cap? <details><summary>Answer</summary>The percentile,

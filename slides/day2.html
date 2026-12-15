@@ -10,7 +10,7 @@
   <div class="kicker">Review of Day 1</div>
   <h2>Which check comes first?</h2>
   <div class="quiz" data-type="single" data-lo="LO6">
-    <p class="lead">The analyst receives the results of a 28-day test with a 4% lift on the primary metric, all guardrails green. Which check does she run before reading any of it?</p>
+    <p class="lead">The analyst receives the results of a 28-day test with a 4% lift on the primary metric, all guardrails green. Which check comes first, before reading any of it?</p>
     <div class="opts">
       <div class="opt" data-why="Puts precision before validity: a narrower interval on a broken test is still broken">Regression adjustment, to narrow the interval</div>
       <div class="opt" data-why="Treats many segments as the first risk, when a broken split would void every segment too">A false discovery correction over the segments</div>
@@ -35,7 +35,7 @@
   </div>
   <p class="small mt">85,080 triggered customers, 561,609 test-period orders. About one order in a hundred is a group order worth many baskets.</p>
   <div class="callout tip mt-s"><b>Why it matters.</b> The width of the interval grows with this variance. So a few large orders decide how precise the revenue test is.</div>
-  <aside class="notes"><p>Numbers from the solution run of Lab 2.1, full mode. The variance of a mean is the variance of the metric over n: half the variance in a few customers means half the width of the interval decided by who placed a catering order this month.</p></aside>
+  <aside class="notes"><p>Numbers from the solution run of Lab 2.1, full mode. The variance of a mean is the variance of the metric over n, and the interval's width follows its square root. Without the top 1% the standard deviation falls from 753 to 536, so the interval would be about 1.4 times narrower: who placed a catering order this month decides much of its width.</p></aside>
 </section>
 
 <section class="slide" id="capping-rule" data-lo="LO1" data-label="Capping">
@@ -107,7 +107,7 @@ revenue = v.groupby(orders.customer_id).sum()</code></pre>
     <p class="lead">The analyst wants to cap order value at the 99th percentile for T-101's revenue metric. Which data should set the cap?</p>
     <div class="opts">
       <div class="opt" data-ok>Order values from both arms pooled, or from history before the test</div>
-      <div class="opt" data-why="Thinks the control arm is neutral, but a cap from one arm still treats the arms differently">Order values of the control arm only</div>
+      <div class="opt" data-why="Thinks the control arm is neutral, but a cap set by control's own extremes rests on half the data and always cuts exactly 1% of control's orders, not of treatment's">Order values of the control arm only</div>
       <div class="opt" data-why="Believes each arm deserves its own percentile, which makes the metric depend on the treatment">Each arm's own 99th percentile</div>
       <div class="opt" data-why="Chooses the cap after seeing the result, which lets the analyst pick a favourable estimate">Whichever cap gives the smallest p-value</div>
     </div>
@@ -216,7 +216,7 @@ fit.params["treat"], fit.bse["treat"]    # 0.2261, 0.0241</code></pre>
 </section>
 
 <section class="slide lab" id="lab-2-2" data-auto="lab" data-lab="2.2">
-  <aside class="notes"><p>AI-off for the first attempt: participants compute theta and the adjusted interval themselves, then may ask an assistant to review. Common errors: theta computed per arm, and the covariate not centred (the estimate then shifts by theta times the difference in pre-period means, which is small but visible).</p></aside>
+  <aside class="notes"><p>AI-off for the first attempt: participants compute theta and the adjusted interval themselves, then may ask an assistant to review. Common errors: each arm centred on its own pre-period mean (the estimate stays the raw difference while its interval shrinks, so the interval is too narrow), and the covariate not centred at all (the difference is unchanged, but each arm's mean drops by theta times the pre-period mean, so a relative lift is divided by the wrong baseline). Separate slopes per arm are also valid when both arms are centred on the pooled mean: that is the regression with an interaction term.</p></aside>
 </section>
 
 <!-- ======================= SESSION 3 ======================= -->
@@ -246,7 +246,7 @@ fit.params["treat"], fit.bse["treat"]    # 0.2261, 0.0241</code></pre>
   </div>
   <p class="small mt-s">The naive formula treats 2.8 million sessions as independent trials. But one customer's sessions are alike, so only the 85,080 customers are independent.</p>
   <div class="callout warn mt-s"><b>Why it matters.</b> An interval 2.6 times too narrow turns noise into wins. The A/A test of Day 1, with two identical arms, would show far more than 5% false wins.</div>
-  <aside class="notes"><p>Standard errors from Lab 2.3: naive 0.00048, delta method 0.00124. Sessions of one customer are alike: same habits, same appetite. The binomial formula assumes 2.8 million independent trials when there are 85,080 independent customers.</p></aside>
+  <aside class="notes"><p>Standard errors from Lab 2.3: naive 0.00048, delta method 0.00124. Sessions of one customer are alike: same habits, same appetite. The binomial formula assumes 2.8 million independent trials when there are 85,080 independent customers. DS-205's lesson on the wrong unit of analysis showed this trap with A/A tests on page views; recall it in one sentence and build on it: the new step is the interval that fixes it.</p></aside>
 </section>
 
 <section class="slide" id="delta-method" data-lo="LO2" data-label="Delta method">

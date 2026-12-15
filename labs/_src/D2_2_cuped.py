@@ -197,8 +197,10 @@ U.check(abs(SAVE["variance_reduction"] - rho ** 2) < 0.02, "variance reduction i
 # %% [markdown]
 # ## Checkpoint
 #
-# 1. Why compute theta on both arms pooled? <details><summary>Answer</summary>A theta from one arm, or one per
-#    arm, can absorb part of the effect; pooled, it depends only on habits.</details>
+# 1. Why compute theta on both arms pooled? <details><summary>Answer</summary>It is CUPED's standard estimator,
+#    the same as a regression with one common slope, and one rule for every customer keeps the adjustment at mean
+#    zero in each arm. Separate slopes are also valid if both arms are centred on the pooled mean; the real error
+#    is centring each arm on its own mean, which keeps the raw estimate but shrinks its interval.</details>
 # 2. Pre and test correlation is 0.5. What sample-size gain do you expect? <details><summary>Answer</summary>
 #    1 / (1 - 0.25) = 1.33: a third more customers for free.</details>
 # 3. Why must the covariate be measured before assignment? <details><summary>Answer</summary>A covariate the

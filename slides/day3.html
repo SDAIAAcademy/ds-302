@@ -76,7 +76,7 @@
     <div class="row"><span>Day 28</span><div class="bar c-teal" style="--w:54%"></div><span class="val">2.14</span></div>
   </div>
   <div class="callout note mt-s"><b>In plain words.</b> A <b>boundary</b> is the |z| a test must pass on that day to stop and declare a win. Day 28 needs 2.14, not 1.96, because earlier looks used some alpha.</div>
-  <aside class="notes"><p>Days 1 to 6 have an infinite boundary: the alpha spent there is less than one test in 40,000. Exact boundaries come from numerical integration (R's ldbounds, or gsDesign); the simulation gives the same idea in ten lines and works for any spending function. The last boundary, 2.14, is above 1.96 because a little alpha was spent on earlier looks.</p></aside>
+  <aside class="notes"><p>Days 1 to 6 have an infinite boundary: the alpha spent there is less than one test in 40,000. Exact boundaries come from numerical integration (R's ldbounds, or gsDesign); the simulation gives the same idea in ten lines and works for any spending function. The last boundary, 2.14, is above 1.96 because a little alpha was spent on earlier looks. With 40,000 runs the simulated boundaries carry Monte Carlo error: a run of 1.5 million paths gives about 3.9, 2.9, 2.4 and 2.18 on days 7, 14, 21 and 28; the shape and the lesson are the same.</p></aside>
 </section>
 
 <section class="slide" id="gst-result" data-lo="LO3" data-label="The result">
@@ -108,7 +108,7 @@
   <div class="kicker">Checkpoint</div>
   <h2>Day 5: the dashboard is green</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">A 28-day test with an O'Brien-Fleming plan shows z = 2.4 on day 5. The boundary on day 5 is infinite. The search product manager wants to launch. What do you tell him?</p>
+    <p class="lead">A 28-day test with an O'Brien-Fleming plan shows z = 2.4 on day 5. The boundary on day 5 is infinite. The search product manager wants to launch. What is your answer?</p>
     <div class="opts">
       <div class="opt" data-why="Applies the fixed-test threshold to a sequential plan, which is exactly the peeking error">The result is significant at 5%, so launch</div>
       <div class="opt" data-why="Thinks a sequential plan forbids looking, when it only forbids acting below the boundary">We should not have looked at day 5 at all</div>
