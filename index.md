@@ -202,4 +202,4 @@ A design and analysis pack for an AI-feature change (pre-registration, sequentia
 
 SDAIA Academy · Data Science Track · Online Experiments and A/B Testing
 
-Course version 2027.2.0 · engine 1.0.3 · built 2026-12-14 · commit 55ca036
+Course version 2027.2.0 · engine 1.0.4 · built 2026-12-14 · commit 55ca036
