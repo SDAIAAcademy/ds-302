@@ -6,6 +6,10 @@
   <aside class="notes"><p>Today is about whether a test can be trusted at all, before anyone computes a clever interval: who was assigned, who was exposed, whether the split is what was planned, which metrics decide, and how many customers the test needs.</p></aside>
 </section>
 
+<section class="slide" id="course-map" data-auto="map">
+  <aside class="notes"><p>The whole course on one slide; walk it from left to right in about a minute. Day 1 asks whether a test can be trusted before anyone reads its effect: who was assigned and who could see the change, whether the split is what was planned, which metrics decide, and how many customers the test needs. Day 2 makes the interval of the same test narrower. Day 3 watches tests every day without inventing wins, then tests a marketplace where customers share couriers. Day 4 turns the numbers into a launch, iterate or stop decision and sits on the review board. The capstone day is each participant's defence of one design and analysis. Do not explain the words in the session titles now: each is introduced on the slide that first needs it. Every session opens with this map again, with "You are here".</p></aside>
+</section>
+
 <section class="slide" id="setup-check" data-label="Setup">
   <div class="kicker">Before the first lab</div>
   <h2>One notebook proves your machine is ready</h2>
@@ -17,12 +21,12 @@ uv run jupyter lab
       <p class="small">In Colab, open the notebook from the course page: its first cell clones the repository and installs the libraries.</p>
     </div>
     <ul class="bullets small">
-      <li><b>Nothing to download</b>: no model, no dataset. The data of the case organisation, a food-delivery marketplace, is generated on your machine with fixed seeds.</li>
-      <li><b>No key</b>: no lab calls a hosted model; the chat-assistant test of Day 4 is analysed from its logs.</li>
-      <li><b>Quick mode</b>: <code>DS302_QUICK=1</code> uses 30,000 customers in place of 200,000. The slides quote full mode.</li>
+      <li class="frag"><b>Nothing to download</b>: no model, no dataset. The data of the case organisation, a food-delivery marketplace, is generated on your machine, the same on every run.</li>
+      <li class="frag"><b>No key</b>: no lab calls a hosted model; the chat-assistant test of Day 4 is analysed from its logs.</li>
+      <li class="frag"><b>Quick mode</b>: <code>DS302_QUICK=1</code> uses 30,000 customers in place of 200,000. The slides quote full mode.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Ask everyone to run the setup check now, while you introduce the case. It prints the library versions and generates the stream (about 15 seconds on a laptop in full mode). On Windows, if an import fails with a long path error, set UV_PROJECT_ENVIRONMENT to a short folder before uv sync; labs/README.md says how. Ask who did the pre-work quiz on power and the two-sample test: Session 4 assumes it.</p></aside>
+  <aside class="notes"><p>Ask everyone to run the setup check now, while you introduce the case. It prints the library versions and generates the stream (about 15 seconds on a laptop in full mode); the generator uses fixed seeds, so every machine gets the same data. Press 1: nothing to download. Press 2: no key and no model call. Press 3: quick mode, for slow laptops. On Windows, if an import fails with a long path error, set UV_PROJECT_ENVIRONMENT to a short folder before uv sync; labs/README.md says how. Ask who did the pre-work quiz on power and the two-sample test: Session 4 builds on it.</p></aside>
 </section>
 
 <section class="slide" id="meet-the-marketplace" data-label="The case">
@@ -30,41 +34,57 @@ uv run jupyter lab
   <h2>The marketplace tests everything, and now it tests AI features</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>The marketplace</h4><p class="small mb0">A fictional food-delivery app in six Saudi cities: 200,000 active customers, restaurants, and couriers shared by everyone.</p></div>
-    <div class="card c-cyan"><h4>Two AI features</h4><p class="small mb0">AI-ranked search (test T-101) and an in-app chat assistant (T-401). Each adds latency, cost and new ways to harm.</p></div>
-    <div class="card c-coral"><h4>The people</h4><p class="small mb0">The head of experimentation chairs the review board. The search product manager owns search. The head of courier operations runs couriers. The data protection officer protects data. You are the analyst.</p></div>
+    <div class="card c-cyan frag"><h4>Two AI features</h4><p class="small mb0">AI-ranked search (test T-101) and an in-app chat assistant (T-401). Each adds latency, cost and new ways to harm.</p></div>
+    <div class="card c-coral frag"><h4>The people</h4><p class="small mb0">The head of experimentation chairs the review board. The search product manager owns search. The head of courier operations runs couriers. The data protection officer protects data. You are the analyst.</p></div>
   </div>
-  <p class="small mt">All data is synthetic, generated with fixed seeds: about two million orders over 28 pre-period and 28 test days.</p>
-  <aside class="notes"><p>The case runs through every lab and the capstone. The marketplace is fictional; no real company, person or customer data is involved. Point out that the generator also knows things no real test knows, such as each customer's outcome under both arms: Day 2 uses that to measure bias exactly.</p></aside>
+  <p class="small mt frag">All data is synthetic: about two million orders over 28 test days and the 28 days before them, the <dfn data-term="pre-period|pre-periods">pre-period</dfn>.</p>
+  <aside class="notes"><p>The case runs through every lab and the capstone. The marketplace is fictional; no real company, person or customer data is involved. Press 1: the two AI features this course tests. Press 2: the people, all of them roles. Press 3: the data, and the name for the 28 days before a test, the pre-period; Days 1, 2 and 4 use it. Point out that the generator also knows things no real test knows, such as each customer's outcome under both arms: Day 2 uses that to measure bias exactly.</p></aside>
+</section>
+
+<section class="slide" id="course-assumes" data-label="What the course assumes">
+  <div class="kicker">Refresher</div>
+  <h2>What this course takes as known</h2>
+  <ul class="bullets">
+    <li class="frag">An A/B test splits units at random into two arms: control keeps the current version, treatment gets the change.</li>
+    <li class="frag">The <dfn>variance</dfn> is the mean squared distance from the mean; its square root is the <dfn data-term="standard deviation|standard deviations|SD">standard deviation</dfn> (SD).</li>
+    <li class="frag">An estimate's <dfn data-term="standard error|standard errors">standard error</dfn> is its typical miss from sample to sample; ± 1.96 of them gives a 95% interval.</li>
+    <li class="frag">A <dfn data-term="p-value|p-values">p-value</dfn> is the chance of a gap this large if the change did nothing; below alpha, usually 0.05, it is <dfn data-term="significant|significance level|significance|significantly|alpha">significant</dfn>.</li>
+    <li class="frag"><dfn data-term="power|powered">Power</dfn> is the chance a test detects a true effect of a given size; 80% is usual.</li>
+    <li class="frag">An estimate has <dfn data-term="bias|biased|unbiased|biases">bias</dfn> when it misses the truth on average, however large the test.</li>
+  </ul>
+  <aside class="notes"><p>A refresher, not a lesson: one line each, about two minutes in all. Before each press, say the term and ask the room for it in their own words, then show the line. Press 1: the A/B test and its words, arm, control and treatment, used on every slide. Press 2: variance and the standard deviation; Day 1 sizes tests with them and Day 2 shrinks them. Press 3: the standard error and the 95% interval, the unit of every result in the course. Press 4: the p-value, alpha and the word significant. Press 5: power, which Session 4 needs. Press 6: bias, which Days 2 and 3 measure. The pre-work practised power and the two-sample test; if several people struggle with a line, point them to the pre-work. Depth on all six is in DS-201 and DS-205.</p></aside>
 </section>
 
 <!-- ======================= SESSION 1 ======================= -->
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
 <section class="slide" id="three-events" data-lo="LO4" data-label="Three events">
-  <div class="kicker">Assignment is not exposure</div>
+  <div class="kicker">Who was in the test</div>
   <h2>Every test log records three different events</h2>
   <div class="flow">
     <div class="step c-navy"><b>1 · Eligible</b>Active in the last 90 days: all 200,000 customers</div>
-    <div class="arrow frag" data-frag="a">→</div><div class="step c-teal frag" data-frag="a"><b>2 · Assigned</b>Day 0: a variant for each customer, 50/50</div>
-    <div class="arrow frag" data-frag="b">→</div><div class="step c-coral frag" data-frag="b"><b>3 · Exposed</b>At the first search: the only moment the ranking can matter</div>
+    <div class="arrow frag" data-frag="a">→</div><div class="step c-teal frag" data-frag="a"><b>2 · Assigned</b>Day 0: an arm for each customer, 50/50</div>
+    <div class="arrow frag" data-frag="b">→</div><div class="step c-coral frag" data-frag="b"><b>3 · <dfn data-term="exposure|exposed">Exposed</dfn></b>Reached the point where the change can matter: the first search</div>
   </div>
-  <div class="callout tip mt frag"><b>Triggering.</b> Analyse the customers whose exposure condition held, in both arms. The others can only add noise.</div>
-  <aside class="notes"><p>Press once per step. The trigger condition here is "searched at least once in the test period". Ask: who in this room has analysed a test over everyone assigned when only a fraction could see the change? It is the most common way a real effect disappears into noise.</p></aside>
+  <div class="callout tip mt frag"><b><dfn data-term="triggering|trigger|triggers|triggered">Triggering</dfn>.</b> Analyse the customers whose exposure condition held, in both arms. The others can only add noise.</div>
+  <aside class="notes"><p>Press 1: assignment, the coin's moment, for every eligible customer. Press 2: exposure, the first moment the change can matter; for a ranking that is the first search. Before press 3 ask: which customers should the analysis compare? Press 3: triggering, the name for analysing only those whose exposure condition held, in both arms. The trigger condition here is "searched at least once in the test period". Then ask: who in this room has analysed a test over everyone assigned when only a fraction could see the change? It is the most common way a real effect disappears into noise.</p></aside>
 </section>
 
 <section class="slide" id="counterfactual-logging" data-lo="LO4" data-label="Counterfactual logging">
-  <div class="kicker">The control group must be triggered too</div>
+  <div class="kicker">The control arm must be triggered too</div>
   <h2>Log the trigger in control, where nothing visible happens</h2>
   <div class="cols cols-2">
-    <div class="card c-coral flat"><h4>Wrong</h4><p class="small mb0">Triggered treatment customers compared with all control customers. The groups differ in who they are: searchers order more.</p></div>
-    <div class="card c-teal flat"><h4>Right</h4><p class="small mb0">Control logs "would have seen the AI ranking" at the same moment. Both arms are cut by the same rule, so randomisation still holds inside the cut.</p></div>
+    <div class="card c-coral flat"><h4>Wrong</h4><p class="small mb0">Triggered treatment customers against all control customers: the groups differ in who they are, as searchers order more.</p></div>
+    <div class="card c-teal flat frag"><h4>Right</h4><p class="small mb0">Control logs "would have seen the AI ranking" at the same moment: <dfn>counterfactual logging</dfn>. Both arms are cut by the same rule, so randomisation holds inside the cut.</p></div>
   </div>
-  <div class="callout warn mt"><b>The trigger must not depend on the treatment.</b> A search happens before the ranking is shown, so the rule is safe. "Clicked a result" would not be.</div>
-  <aside class="notes"><p>In Lab 1.1 the trigger rates are 42.45% in control and 42.63% in treatment (chi-square p = 0.40): balanced, as they must be. If a feature changes who triggers (for example a trigger defined by an event the new ranking causes), the triggered comparison is biased and you must fall back to the assigned population.</p></aside>
+  <div class="callout warn mt frag"><b>The trigger must not depend on the treatment.</b> A search happens before the ranking is shown, so the rule is safe. "Clicked a result" would not be.</div>
+  <div class="callout recap mt-s frag" data-frag="d"><b>Recap.</b> A <dfn data-term="chi-square test|chi-square tests|chi-square">chi-square test</dfn> compares observed counts with the counts a plan expects.</div>
+  <p class="small mt-s frag" data-frag="d">In Lab 1.1: 42.45% of control and 42.63% of treatment trigger, p = 0.40.</p>
+  <aside class="notes"><p>Before press 1 ask: whom do we compare the triggered treatment customers with? Press 1: the right comparison and its name, counterfactual logging: control records the moment it would have seen the change. Press 2: the condition that makes it safe. Press 3: the recap of the chi-square test and the check of Lab 1.1: the trigger rates are balanced, as they must be. If a feature changes who triggers (for example a trigger defined by an event the new ranking causes), the triggered comparison is biased and you must fall back to the assigned population.</p></aside>
 </section>
 
 <section class="slide" id="exposure-sql" data-lo="LO4" data-label="In SQL">
-  <div class="kicker">Lab 1.1, step 2</div>
+  <div class="kicker">Exposure in SQL</div>
   <h2>Exposure is one left join and a minimum</h2>
   <pre class="code s" data-file="exposure.sql"><code class="language-sql">select a.customer_id, a.variant, f.exposed_day
 from assignments a
@@ -73,22 +93,22 @@ left join (select customer_id, min(day) as exposed_day
            group by customer_id) f
   on f.customer_id = a.customer_id</code></pre>
   <ul class="bullets small mt-s">
-    <li><b>Left join</b>: a customer who never searched stays, with a NULL exposure day.</li>
-    <li>The same pattern counts orders per customer: <code>coalesce(o.orders, 0)</code> keeps the customers who did not order.</li>
+    <li class="frag"><b>Left join</b>: a customer who never searched stays, with a NULL exposure day.</li>
+    <li class="frag">The same pattern counts orders per customer: <code>coalesce(o.orders, 0)</code> keeps the customers who did not order.</li>
   </ul>
-  <aside class="notes"><p>The commonest bug in this lab is an inner join to orders, which silently drops every customer with zero orders and inflates both means. Ask the room what that does to the difference: it changes the population, so it is no longer a randomised comparison. DuckDB runs the queries directly on the pandas tables; PostgreSQL would run the same SQL.</p></aside>
+  <aside class="notes"><p>Lab 1.1, step 2. Read the query first. Press 1: why the join is a left join. Press 2: the same pattern for orders. The commonest bug in this lab is an inner join to orders, which silently drops every customer with zero orders and inflates both means. Ask the room what that does to the difference: it changes the population, so it is no longer a randomised comparison. DuckDB runs the queries directly on the pandas tables; PostgreSQL would run the same SQL.</p></aside>
 </section>
 
 <section class="slide" id="diluted-vs-triggered" data-lo="LO4" data-label="Two effects">
-  <div class="kicker">Measured in Lab 1.1, full mode</div>
-  <h2>The triggered lift is nearly twice the diluted one</h2>
+  <div class="kicker">One test, two populations</div>
+  <h2>The same difference, over everyone assigned and over the triggered</h2>
   <table class="t">
     <tr><th>Population</th><th class="num">Customers</th><th class="num">Orders per customer, difference</th><th class="num">95% interval</th><th class="num">Relative</th></tr>
-    <tr><td>All assigned (diluted)</td><td class="num">200,000</td><td class="num">+0.104</td><td class="num">+0.049 to +0.159</td><td class="num">+2.0%</td></tr>
-    <tr class="hl"><td>Triggered</td><td class="num">85,080</td><td class="num">+0.253</td><td class="num">+0.163 to +0.343</td><td class="num">+3.9%</td></tr>
+    <tr><td>All assigned</td><td class="num">200,000</td><td class="num frag" data-frag="a">+0.104</td><td class="num frag" data-frag="a">+0.049 to +0.159</td><td class="num frag" data-frag="a">+2.0%</td></tr>
+    <tr><td>Triggered</td><td class="num">85,080</td><td class="num frag" data-frag="b">+0.253</td><td class="num frag" data-frag="b">+0.163 to +0.343</td><td class="num frag" data-frag="b">+3.9%</td></tr>
   </table>
-  <div class="callout tip mt"><b>Dilution.</b> Overall difference ≈ triggered difference × trigger rate: 0.253 × 0.425 = 0.108, against 0.104 measured.</div>
-  <aside class="notes"><p>Numbers from the solution run of Lab 1.1 in full mode; quick mode shows the same pattern with wider intervals. The triggered estimate is 5.5 standard errors from zero, the diluted one 3.7. Report the triggered effect for the decision about search, and the diluted one when someone asks what it does for the whole business.</p></aside>
+  <div class="callout tip mt frag"><b><dfn data-term="dilution|diluted|dilute">Dilution</dfn>.</b> The overall difference is about the triggered one times the trigger rate: 0.253 × 0.425 = 0.108, against 0.104 measured.</div>
+  <aside class="notes"><p>Measured in Lab 1.1, full mode; quick mode shows the same pattern with wider intervals. Before press 1 ask: which difference will be larger, and by how much? Press 1: over everyone assigned. Press 2: over the triggered customers, nearly twice as large. Press 3: the name for the gap, dilution, and its arithmetic. The triggered estimate is 5.5 standard errors from zero, the diluted one 3.7. Report the triggered effect for the decision about search, and the diluted one when someone asks what it does for the whole business.</p></aside>
 </section>
 
 <section class="slide" id="dilution-formula" data-lo="LO4" data-label="Dilution">
@@ -96,13 +116,13 @@ left join (select customer_id, min(day) as exposed_day
   <h2>Untriggered customers add variance and no signal</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>The effect shrinks by the trigger rate, here 0.425.</li>
-      <li>The noise does not shrink: 57% of the customers still vary.</li>
-      <li>Shrinking the effect to 0.425 of its size multiplies the customers needed by 1 / 0.425² ≈ 5.5; the assigned population is only 1 / 0.425 ≈ 2.4 times the triggered one.</li>
+      <li class="frag">The effect shrinks by the trigger rate, here 0.425.</li>
+      <li class="frag">The noise does not shrink: 57% of the customers still vary.</li>
+      <li class="frag">Shrinking the effect to 0.425 of its size multiplies the customers needed by 1 / 0.425² ≈ 5.5; the assigned population is only 1 / 0.425 ≈ 2.4 times the triggered one.</li>
     </ul>
-    <div class="stat"><div class="big">5.5 vs 3.7</div><div class="lbl">standard errors from zero: triggered against diluted (Lab 1.1)</div></div>
+    <div class="stat frag"><div class="big">5.5 vs 3.7</div><div class="lbl">standard errors from zero: triggered against diluted (Lab 1.1)</div></div>
   </div>
-  <aside class="notes"><p>The rough rule assumes similar variance in both groups; here the searchers order more and vary more, which is why the gain in z is smaller than the rule suggests. The exact comparison is the two z values on the slide.</p></aside>
+  <aside class="notes"><p>Press 1: the effect shrinks. Press 2: the noise stays. Press 3: what that costs in customers. Ask before press 4: so which analysis sees the effect more clearly? Press 4: the two z values from Lab 1.1. The rough rule assumes similar variance in both groups; here the searchers order more and vary more, which is why the gain in z is smaller than the rule suggests. The exact comparison is the two values on the slide.</p></aside>
 </section>
 
 <section class="slide" id="check-trigger" data-lo="LO4">
@@ -130,62 +150,63 @@ left join (select customer_id, min(day) as exposed_day
 
 <section class="slide" id="srm-what" data-lo="LO6" data-label="Sample ratio">
   <div class="kicker">The first check on every test</div>
-  <h2>A split that differs from its plan voids the result</h2>
+  <h2>T-203 planned a 50/50 split and got 49.4%</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>Planned 50/50; observed 50,221 control and 49,028 treatment in T-203.</li>
-      <li>A chi-square test against the plan: p = 0.00015.</li>
-      <li>DS-205 checked the counts once. Here the check is a gate on every test.</li>
-      <li>The missing users were not missing at random: the arms no longer compare.</li>
+      <li>Observed: 50,221 control and 49,028 treatment users.</li>
+      <li class="frag">A chi-square test against the plan: p = 0.00015.</li>
+      <li class="frag">A split that differs from its plan is a <dfn data-term="sample ratio mismatch|sample ratio mismatches|sample ratio|SRM">sample ratio mismatch</dfn> (SRM). The missing users were not missing at random: the arms no longer compare.</li>
     </ul>
-    <div class="stat"><div class="big">49.4%</div><div class="lbl">treatment share in T-203: small to the eye, decisive to the test</div></div>
+    <div class="stat"><div class="big">49.4%</div><div class="lbl">treatment share in T-203, against 50% planned</div></div>
   </div>
-  <div class="callout warn mt"><b>Never read the metrics of a test that fails this check.</b> Find the cause first.</div>
-  <aside class="notes"><p>Numbers from Lab 1.2 (data/srm_tests.csv). Platforms commonly flag a split at p below 0.001; the threshold is strict because the check runs on every test, often every day. The lift of a test with a mismatch may be produced entirely by who was lost.</p></aside>
+  <div class="callout warn mt frag"><b>Never read the metrics of a test that fails this check.</b> Find the cause first.</div>
+  <aside class="notes"><p>Numbers from Lab 1.2 (data/srm_tests.csv). Before press 1 ask: is 49.4% against 50%, on about 99,000 users, worth worrying about? Most will say no. Press 1: the chi-square test says yes, decisively. Press 2: the name, sample ratio mismatch, and why it matters: the lift of a test with a mismatch may be produced entirely by who was lost. Press 3: the rule. Platforms commonly flag a split at p below 0.001; the threshold is strict because the check runs on every test, often every day.</p></aside>
 </section>
 
 <section class="slide" id="srm-causes" data-lo="LO6" data-label="Causes">
   <div class="kicker">Where mismatches come from</div>
-  <h2>Most mismatches come from what happens after assignment</h2>
+  <h2>Three ways an arm loses users</h2>
   <div class="cols cols-3">
-    <div class="card c-coral"><h4>Lost</h4><p class="small mb0">The treatment crashes or loads slower on one build, so its users never log an exposure.</p></div>
-    <div class="card c-amber"><h4>Filtered</h4><p class="small mb0">A bot filter or a data-quality rule removes more users from one arm.</p></div>
-    <div class="card c-purple"><h4>Redirected</h4><p class="small mb0">A treatment that redirects or reloads assigns some users twice or not at all.</p></div>
+    <div class="card c-coral frag"><h4>Lost</h4><p class="small mb0">The treatment crashes or loads slower on one build, so its users never log an exposure.</p></div>
+    <div class="card c-amber frag"><h4>Filtered</h4><p class="small mb0">A bot filter or a data-quality rule removes more users from one arm.</p></div>
+    <div class="card c-purple frag"><h4>Redirected</h4><p class="small mb0">A treatment that redirects or reloads assigns some users twice or not at all.</p></div>
   </div>
-  <p class="small mt">Diagnose by splitting the counts by every dimension that could lose users unevenly: platform, build, day, browser.</p>
-  <aside class="notes"><p>In Lab 1.2 the split by app build shows the cause at once: build 7.4 has a treatment share of 46.4% (p far below 0.001) while every other build is near 50%. The split by day shows a treatment share below 50% on 11 of 14 days, which points to a permanent cause, not an outage.</p></aside>
+  <p class="small mt frag">All three happen after assignment. Diagnose by splitting the counts by every dimension that could lose users unevenly: platform, build, day, browser.</p>
+  <aside class="notes"><p>Ask the room for causes before the first press; most teams have met at least one. Press 1 to 3: one cause each. Press 4: where to look. In Lab 1.2 the split by app build shows the cause at once (next slide). The split by day shows a treatment share below 50% on 11 of 14 days, which points to a permanent cause, not an outage.</p></aside>
 </section>
 
 <section class="slide" id="srm-by-build" data-lo="LO6" data-label="By build">
-  <div class="kicker">Lab 1.2, step 3</div>
-  <h2>One Android build loses one treatment user in seven</h2>
+  <div class="kicker">Finding the cause</div>
+  <h2>T-203's treatment share, build by build</h2>
   <div class="bars">
     <div class="row"><span>iOS 17.2</span><div class="bar c-teal" style="--w:50.3%"></div><span class="val">50.3%</span></div>
     <div class="row"><span>iOS 17.3</span><div class="bar c-teal" style="--w:50.1%"></div><span class="val">50.1%</span></div>
     <div class="row"><span>Android 7.3</span><div class="bar c-teal" style="--w:50.6%"></div><span class="val">50.6%</span></div>
-    <div class="row"><span>Android 7.4</span><div class="bar c-coral" style="--w:46.4%"></div><span class="val">46.4%</span></div>
+    <div class="row frag"><span>Android 7.4</span><div class="bar c-coral" style="--w:46.4%"></div><span class="val">46.4%</span></div>
     <div class="row"><span>Web</span><div class="bar c-teal" style="--w:49.3%"></div><span class="val">49.3%</span></div>
   </div>
   <p class="small mt">Treatment share of T-203 users by app build, 14 days.</p>
-  <aside class="notes"><p>The bars are the treatment shares from the solution run. The planted cause: the new checkout page fails on build 7.4 before the exposure is logged, so 14% of that build's treatment users disappear. The fix is engineering, then a rerun; no reweighting rescues the original test.</p></aside>
+  <p class="small frag">Build 7.4 loses about one treatment user in seven.</p>
+  <aside class="notes"><p>Lab 1.2, step 3; the bars are the treatment shares from the solution run. The other builds sit near 50%. Ask the room what they expect for build 7.4 before press 1. Press 1: 46.4%. Press 2: what that means in users. The planted cause: the new checkout page fails on build 7.4 before the exposure is logged, so 14% of that build's treatment users disappear. The fix is engineering, then a rerun; no reweighting rescues the original test.</p></aside>
 </section>
 
 <section class="slide" id="aa-tests" data-lo="LO6" data-label="A/A tests">
-  <div class="kicker">A/A tests</div>
+  <div class="kicker">Calibrating the analysis</div>
   <h2>Reshuffle real data to measure the false-win rate you really have</h2>
   <div class="cols cols-2">
     <ol class="bullets small">
       <li>Take 28 days of pre-period revenue per customer.</li>
-      <li>Split the customers at random into two halves.</li>
-      <li>Run the analysis you plan to use. Record p.</li>
-      <li>Repeat 500 times. Count p below 0.05.</li>
+      <li class="frag" data-frag="a">Split the customers at random into two halves. Nothing differs between them: an <dfn data-term="A/A test|A/A tests|A/A">A/A test</dfn>.</li>
+      <li class="frag" data-frag="b">Run the analysis you plan to use. Record p.</li>
+      <li class="frag" data-frag="b">Repeat 500 times. Count p below 0.05: each is a false win, also called a false positive.</li>
     </ol>
     <div class="stack">
-      <div class="stat"><div class="big">5.8%</div><div class="lbl">false wins over 500 reshuffles (expected 5% ± 1.9)</div></div>
-      <div class="card c-teal flat"><p class="small mb0">The customer-level Welch test is calibrated on the marketplace's heavy-tailed revenue.</p></div>
+      <div class="callout recap frag" data-frag="b"><b>Recap.</b> A <dfn data-term="t-test|t-tests|Welch t-test|Welch test">t-test</dfn> compares two means; Welch's version allows unequal spreads.</div>
+      <div class="stat frag" data-frag="c"><div class="big">5.8%</div><div class="lbl">false wins over 500 reshuffles, Welch t-test per customer (expected 5% ± 1.9)</div></div>
+      <div class="card c-teal flat frag" data-frag="d"><p class="small mb0">Run per customer, the test is calibrated on this revenue, giant orders and all.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>From Lab 1.2 step 4, full mode. An A/A rate well above 5% means the analysis is wrong for the data, most often because the unit of analysis is smaller than the unit of randomisation. The stretch shows it: split by customer, test at the order level, and the rate rises. Day 2 session 3 repairs it with the delta method.</p></aside>
+  <aside class="notes"><p>From Lab 1.2 step 4, full mode. Press 1: the split and its name, A/A test: two arms with no change between them. Press 2: the analysis to calibrate, here a Welch t-test per customer, with its recap, and the count of false wins. Ask before press 3: what rate should a correct analysis give? Press 3: 5.8%. Press 4: so this analysis can be trusted on this data. An A/A rate well above 5% means the analysis is wrong for the data, most often because the unit of analysis is smaller than the unit of randomisation. The stretch shows it: split by customer, test at the order level, and the rate rises. Day 2 session 3 repairs it with the delta method.</p></aside>
 </section>
 
 <section class="slide" id="novelty" data-lo="LO6" data-label="Novelty">
@@ -193,13 +214,13 @@ left join (select customer_id, min(day) as exposed_day
   <h2>A new feature can win because it is new</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li><b>Novelty</b>: customers try the change because it is different; the lift fades.</li>
-      <li><b>Primacy</b>: customers used to the old version resist; the lift grows.</li>
-      <li>Check the effect by week since first exposure, not only in total.</li>
+      <li class="frag">Customers try the change because it is different, and the lift fades: a <dfn data-term="novelty|novelty effect|novelty effects">novelty</dfn> effect.</li>
+      <li class="frag">Customers used to the old version resist at first, and the lift grows: a primacy effect.</li>
+      <li class="frag">Check the effect by week since first exposure, not only in total.</li>
     </ul>
-    <div class="card c-purple"><h4>Day 4</h4><p class="small mb0">The chat assistant lifts orders by 5.8% in week one and by nothing measurable in week four. Lab 4.1 measures it.</p></div>
+    <div class="card c-purple frag"><h4>Day 4</h4><p class="small mb0">The chat assistant lifts orders by 5.8% in week one and by nothing measurable in week four. Lab 4.1 measures it.</p></div>
   </div>
-  <aside class="notes"><p>The chat-assistant numbers are previewed here and computed in Lab 4.1. Run long enough to see the settled effect; two full weeks is a common minimum because weekday patterns also matter. A test stopped early on a novelty lift ships a feature whose value disappears.</p></aside>
+  <aside class="notes"><p>Ask the room how a lift could change over the weeks of a test. Press 1: novelty, the name for a lift that fades. Press 2: primacy, the opposite. Press 3: the check, by week since first exposure. Press 4: the Day 4 preview; the chat-assistant numbers are computed in Lab 4.1. Run long enough to see the settled effect; two full weeks is a common minimum because weekday patterns also matter. A test stopped early on a novelty lift ships a feature whose value disappears.</p></aside>
 </section>
 
 <section class="slide" id="check-srm" data-lo="LO6">
@@ -211,7 +232,7 @@ left join (select customer_id, min(day) as exposed_day
       <div class="opt" data-why="Thinks a mismatch only costs a little precision; the missing users can create the whole lift">Report the lift: the arms are large and the gap is only 1.2%</div>
       <div class="opt" data-why="Assumes reweighting can restore randomisation; it cannot recover who was lost or why">Reweight the treatment arm up to 50% and report the adjusted lift</div>
       <div class="opt" data-ok>Report no result, find where users are lost, fix it and rerun</div>
-      <div class="opt" data-why="Treats the sample ratio check as one more metric to correct for multiplicity, not as a test of the experiment itself">Correct both p-values for multiple testing and report what survives</div>
+      <div class="opt" data-why="Treats the sample ratio check as one more metric to correct for multiplicity, not as a test of the experiment itself">Correct both p-values for the number of tests and report what survives</div>
     </div>
     <div class="callout tip why"><b>Why.</b> A mismatch means assignment did not work as planned, so the arms are no longer comparable. No analysis of the outcome repairs that.</div>
   </div>
@@ -227,39 +248,40 @@ left join (select customer_id, min(day) as exposed_day
 
 <section class="slide" id="primary-vs-guardrail" data-lo="LO4" data-label="Metric roles">
   <div class="kicker">Metric roles</div>
-  <h2>One primary metric decides; guardrails can only veto</h2>
-  <table class="t small">
+  <h2>Three roles a metric can play in a test</h2>
+  <div class="callout recap"><b>Recap.</b> The <dfn data-term="primary metric|primary metrics|primary">primary metric</dfn> decides the test; a <dfn data-term="guardrail|guardrails|guardrail metric">guardrail</dfn> is a metric with a limit the change must not cross.</div>
+  <table class="t small mt-s">
     <tr><th>Role</th><th>Question it answers</th><th>T-101 example</th></tr>
-    <tr><td><b>Primary</b></td><td>Did the change do what it is for?</td><td>Orders per triggered customer, 28 days</td></tr>
-    <tr><td><b>Guardrail</b></td><td>Did it break something we will not trade?</td><td>Search latency, model cost, complaints</td></tr>
-    <tr><td><b>Diagnostic</b></td><td>Why did it move?</td><td>Clicks on the first result, searches per session</td></tr>
+    <tr><td><b>Primary</b></td><td>Did the change do what it is for?</td><td class="frag" data-frag="a">Orders per triggered customer, 28 days</td></tr>
+    <tr><td><b>Guardrail</b></td><td>Did it break something we will not trade?</td><td class="frag" data-frag="b">Search latency, model cost, complaints</td></tr>
+    <tr><td><b>Diagnostic</b></td><td>Why did it move?</td><td class="frag" data-frag="c">Clicks on the first result, searches per session</td></tr>
   </table>
-  <div class="callout warn mt"><b>A guardrail is not a second primary.</b> A guardrail that "improved" does not rescue a primary that did not move.</div>
-  <aside class="notes"><p>Ask the room for the primary metric of T-101 before showing the table. Revenue per customer is tempting; Lab 1.4 shows it needs about twice the traffic of orders per customer for the same 2% lift. Diagnostics explain, they never decide.</p></aside>
+  <div class="callout warn mt frag"><b>A guardrail is not a second primary.</b> A guardrail that "improved" does not rescue a primary that did not move.</div>
+  <aside class="notes"><p>The recap line is all the room needs on the first two roles; depth on choosing metrics is in DS-205. The third role, the diagnostic, explains and never decides. Before press 1 ask the room for the primary metric of T-101. Revenue per customer is tempting; Lab 1.4 shows it needs about twice the traffic of orders per customer for the same 2% lift. Press 1: the primary. Press 2: the guardrails, which session 3 sharpens for AI. Press 3: diagnostics. Press 4: the warning.</p></aside>
 </section>
 
 <section class="slide" id="ai-adds-three" data-lo="LO4" data-label="What AI adds">
   <div class="kicker">What an AI feature adds</div>
-  <h2>A model call adds latency, cost and new harms</h2>
+  <h2>What does a model call add to every search?</h2>
   <div class="cols cols-3">
-    <div class="card c-cyan"><h4>Latency</h4><p class="small mb0">Every search waits for the model. Measure the tail: p95, not the mean.</p></div>
-    <div class="card c-amber"><h4>Cost</h4><p class="small mb0">A price per call, paid on every search, forever. Measure per 1,000 searches.</p></div>
-    <div class="card c-coral"><h4>Harm</h4><p class="small mb0">Wrong or unavailable items ranked first, unsafe answers, unfair exposure. Measure complaints and flags.</p></div>
+    <div class="card c-cyan frag"><h4>Latency</h4><p class="small mb0">Every search waits for the model. Measure the tail: the 95th percentile (p95), not the mean.</p></div>
+    <div class="card c-amber frag"><h4>Cost</h4><p class="small mb0">A price per call, paid on every search, forever. Measure per 1,000 searches.</p></div>
+    <div class="card c-coral frag"><h4>Harm</h4><p class="small mb0">Wrong or unavailable items ranked first, unsafe answers, unfair exposure. Measure complaints and flags.</p></div>
   </div>
-  <p class="small mt">The SDAIA Generative AI Guidelines ask that the risks of a generative feature be assessed and monitored; a harm guardrail is how a test does it.</p>
-  <aside class="notes"><p>The keyword ranking costs almost nothing per search; the AI ranking costs about SAR 5.8 per 1,000 searches in the ramp. Over a year of searches that is a number finance will ask about. Sources: SDAIA Generative AI Guidelines for Government and for the Public (course sources).</p></aside>
+  <p class="small mt frag">The SDAIA Generative AI Guidelines ask that the risks of a generative feature be assessed and monitored; a harm guardrail is how a test does it.</p>
+  <aside class="notes"><p>Ask the room what a model call adds that a keyword ranking never did, and collect answers before the first press. Press 1: latency, measured in the tail. Press 2: cost. Press 3: harm. Press 4: the national reference. The keyword ranking costs almost nothing per search; the AI ranking costs about SAR 5.8 per 1,000 searches in the ramp. Over a year of searches that is a number finance will ask about. Sources: SDAIA Generative AI Guidelines for Government and for the Public (course sources).</p></aside>
 </section>
 
 <section class="slide" id="ramp-baselines" data-lo="LO4" data-label="Ramp">
-  <div class="kicker">Lab 1.3, step 1: the 7-day ramp</div>
-  <h2>The ramp shows latency and cost at once, not the effect</h2>
+  <div class="kicker">Before the test</div>
+  <h2>Seven days on 5% of searches: what can they show?</h2>
   <table class="t">
-    <tr><th></th><th class="num">p50 latency</th><th class="num">p95 latency</th><th class="num">Cost per 1,000 searches</th></tr>
+    <tr><th></th><th class="num">Median latency</th><th class="num">p95 latency</th><th class="num">Cost per 1,000 searches (Saudi riyals, SAR)</th></tr>
     <tr><td>Keyword ranking</td><td class="num">379 ms</td><td class="num">676 ms</td><td class="num">SAR 0.2</td></tr>
-    <tr class="hl"><td>AI ranking</td><td class="num">543 ms</td><td class="num">1,095 ms</td><td class="num">SAR 5.8</td></tr>
+    <tr><td>AI ranking</td><td class="num frag" data-frag="a">543 ms</td><td class="num frag" data-frag="a">1,095 ms</td><td class="num frag" data-frag="a">SAR 5.8</td></tr>
   </table>
-  <p class="small mt">5% of searches on the AI ranking for seven days: about 6,000 searches. Too few to see a 2% change in orders; plenty to see a 400 ms tail.</p>
-  <aside class="notes"><p>Numbers from the solution run of Lab 1.3, full mode. The median rises by 164 ms but the p95 by about 420 ms: the AI ranking's tail is long. Thresholds set from these baselines are defensible; thresholds set after the test are not.</p></aside>
+  <p class="small mt frag">This small first exposure is a ramp: about 6,000 searches. Too few to see a 2% change in orders; plenty to see a 400 ms tail.</p>
+  <aside class="notes"><p>Lab 1.3, step 1: the 7-day ramp, full mode. Ask before press 1: how will the AI ranking compare? Press 1: its row. The median rises by 164 ms but the p95 by about 420 ms: the AI ranking's tail is long. Press 2: what a ramp can and cannot show. Thresholds set from these baselines are defensible; thresholds set after the test are not.</p></aside>
 </section>
 
 <section class="slide" id="guardrail-spec" data-lo="LO4" data-label="Guardrails">
@@ -271,27 +293,28 @@ left join (select customer_id, min(day) as exposed_day
  "kind": "cost", "direction": "at most", "threshold": 8.0},
 {"metric": "complaints per 1,000 orders, upper 95% bound of the difference",
  "kind": "harm", "direction": "at most", "threshold": 1.0, "harm": true}</code></pre>
-  <div class="callout tip mt-s"><b>Harm guardrails use the interval.</b> The upper bound must stay under the line: "no evidence of harm" is not enough.</div>
-  <aside class="notes"><p>The harm guardrail is a non-inferiority test: the change passes only if the interval rules out a rise of more than one complaint per 1,000 orders. Ask why the latency threshold is on the difference and the cost threshold on the treatment level: latency is relative to what customers have now, cost is a budget.</p></aside>
+  <div class="callout recap mt-s frag"><b>Recap.</b> Writing the analysis rules down before the test starts is <dfn data-term="pre-registration|pre-registrations|pre-registered|pre-register">pre-registration</dfn>; a result cannot then choose its own rules.</div>
+  <div class="callout tip mt-s frag"><b>Harm guardrails use the interval.</b> The upper bound must stay under the line: "no evidence of harm" is not enough.</div>
+  <aside class="notes"><p>Read the three entries first. Ask why the latency threshold is on the difference and the cost threshold on the treatment level: latency is relative to what customers have now, cost is a budget. Press 1: the recap: these limits belong to the pre-registration. Press 2: the harm rule. The harm guardrail is a non-inferiority test: the change passes only if the interval rules out a rise of more than one complaint per 1,000 orders.</p></aside>
 </section>
 
 <section class="slide" id="purpose-limitation" data-lo="LO4" data-label="Which data">
-  <div class="kicker">Lab 1.3, step 4</div>
+  <div class="kicker">Which data a test may read</div>
   <h2>A test may read only the data its purpose needs</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li>The <b>Personal Data Protection Law</b> lets a controller process personal data for the purposes it was collected for, and asks that it be limited to the minimum necessary.</li>
-      <li>The <b>NDMO Data Classification Policy</b> has four levels: Top Secret, Secret, Restricted, Public. The level sets how data is protected, not whether this use is allowed.</li>
+      <li class="frag">The <b>Personal Data Protection Law</b> lets a controller process personal data for the purposes it was collected for (<dfn>purpose limitation</dfn>), and asks that it be limited to the minimum necessary.</li>
+      <li class="frag">The <b>Data Classification Policy</b> of the National Data Management Office (NDMO) has four levels: Top Secret, Secret, Restricted, Public. The level sets how data is protected, not whether this use is allowed.</li>
     </ul>
     <table class="t small">
       <tr><th>Field</th><th>Use in T-101?</th></tr>
-      <tr><td>complaint category</td><td>yes</td></tr>
-      <tr><td>complaint text</td><td>no: the category suffices</td></tr>
-      <tr><td>exact delivery coordinates</td><td>no: city suffices</td></tr>
-      <tr><td>allergy profile</td><td>no: health data</td></tr>
+      <tr><td>complaint category</td><td class="frag" data-frag="c">yes</td></tr>
+      <tr><td>complaint text</td><td class="frag" data-frag="c">no: the category suffices</td></tr>
+      <tr><td>exact delivery coordinates</td><td class="frag" data-frag="c">no: city suffices</td></tr>
+      <tr><td>allergy profile</td><td class="frag" data-frag="c">no: health data</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>The decision in the lab follows the marketplace's privacy notice, which lists product improvement as a purpose. The data protection officer's answer allows seven fields of twelve. Sources: Personal Data Protection Law (articles on purpose and minimum necessary content) and the NDMO Data Classification Policy, read in the official SDAIA files; see the course sources. The classification policy is written for public entities; the marketplace uses its levels as a house scheme.</p></aside>
+  <aside class="notes"><p>Lab 1.3, step 4. Press 1: the law, and the name of its rule, purpose limitation. Press 2: the classification policy, which says how to protect data, not whether a use is allowed. Before press 3, read the four fields aloud and ask which of them T-101 may use. Press 3: the answers. The decision in the lab follows the marketplace's privacy notice, which lists product improvement as a purpose. The data protection officer's answer allows seven fields of twelve. Sources: Personal Data Protection Law (articles on purpose and minimum necessary content) and the NDMO Data Classification Policy, read in the official SDAIA files; see the course sources. The classification policy is written for public entities; the marketplace uses its levels as a house scheme.</p></aside>
 </section>
 
 <section class="slide" id="check-metrics" data-lo="LO4">
@@ -317,44 +340,41 @@ left join (select customer_id, min(day) as exposed_day
 <!-- ======================= SESSION 4 ======================= -->
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
-<section class="slide" id="power-recap" data-lo="LO4" data-label="Recap">
-  <div class="kicker">Recall from DS-205</div>
-  <h2>Sample size grows with the variance and with one over the effect squared</h2>
-  <div class="cols cols-2">
-    <pre class="code" data-file="formula"><code class="language-python">n_per_arm = 2 * (z_0.975 + z_0.80)**2 * sd**2 / delta**2
-          = 2 * 7.85 * sd**2 / delta**2</code></pre>
-    <ul class="bullets small">
-      <li>DS-205 sized tests with this formula. It is not re-taught here.</li>
-      <li>This session asks what a heavy tail does to sigma, the standard deviation.</li>
-      <li>Day 2 is about making sigma smaller.</li>
-    </ul>
-  </div>
-  <aside class="notes"><p>This recalls DS-205's session and lab on power and sample size. Do not re-teach it. If the entry quiz showed gaps in power, point to that DS-205 material for the evening, and move on: the room needs the formula only as a tool.</p></aside>
-</section>
-
 <section class="slide" id="heavy-tail" data-lo="LO4" data-label="The tail">
-  <div class="kicker">Lab 1.4, step 1</div>
-  <h2>Revenue per customer has a long tail of group orders</h2>
+  <div class="kicker">Revenue per customer</div>
+  <h2>Mean against median: 28 days of revenue per searching customer</h2>
   <div class="cols cols-3">
     <div class="stat"><div class="big">511</div><div class="lbl">mean SAR, 28 days, customers who search</div></div>
     <div class="stat"><div class="big">295</div><div class="lbl">median SAR</div></div>
-    <div class="stat"><div class="big">9.4%</div><div class="lbl">of revenue from the top 1% of customers</div></div>
+    <div class="stat frag"><div class="big">9.4%</div><div class="lbl">of revenue from the top 1% of customers</div></div>
   </div>
-  <p class="small mt">Standard deviation 747 SAR, largest customer 31,104 SAR: catering and group orders, about one order in a hundred.</p>
-  <aside class="notes"><p>Numbers from the pre-period of the T-101 stream, full mode. Ask what a mean 1.7 times the median tells you before any histogram. The tail is real business, not an error: Day 2 decides whether to cap it.</p></aside>
+  <p class="small mt frag">Standard deviation 747 SAR, largest customer 31,104 SAR: catering and group orders, about one order in a hundred. A few values far from the rest make a <dfn data-term="heavy tail|heavy tails|heavy-tailed">heavy tail</dfn>.</p>
+  <aside class="notes"><p>Lab 1.4, step 1: numbers from the pre-period of the T-101 stream, full mode. Before press 1 ask what a mean 1.7 times the median tells you, before any histogram. Press 1: the top 1% of customers. Press 2: the spread, the largest customer and the name, heavy tail. The tail is real business, not an error: Day 2 decides what to do about it.</p></aside>
+</section>
+
+<section class="slide" id="power-recap" data-lo="LO4" data-label="The size">
+  <div class="kicker">What the tail costs</div>
+  <h2>The tail reaches the sample size through the standard deviation</h2>
+  <div class="callout recap"><b>Recap.</b> For 80% power in a <dfn data-term="two-sided|two-sided test|one-sided">two-sided</dfn> test at 5% (a gap either way counts), each arm needs 2 × 7.85 × SD² / delta² units.</div>
+  <ul class="bullets mt">
+    <li class="frag">The size grows with the SD squared: double the SD, four times the customers.</li>
+    <li class="frag">Revenue's few giant orders inflate its SD: 747 SAR on a mean of 511.</li>
+    <li class="frag">Day 2 is about making the SD smaller.</li>
+  </ul>
+  <aside class="notes"><p>The recap line is the formula the room needs, used as a tool; depth on power and sample size is in DS-205, and the pre-work practised it. 7.85 is (1.96 + 0.84)², the lines for 5% two-sided and 80% power. If the entry quiz showed gaps in power, point to the pre-work for the evening and move on. Press 1: the square, which is why the tail matters. Press 2: the tail inflates the SD. Press 3: tomorrow's subject.</p></aside>
 </section>
 
 <section class="slide" id="cv-decides" data-lo="LO4" data-label="Relative lift">
-  <div class="kicker">Lab 1.4, step 2</div>
-  <h2>For a relative lift, the coefficient of variation sets the size</h2>
+  <div class="kicker">Relative lift</div>
+  <h2>For a relative lift, the <dfn data-term="coefficient of variation|coefficients of variation|CV">coefficient of variation</dfn>, SD over the mean, sets the size</h2>
   <pre class="code s" data-file="formula, relative lift"><code class="language-python">n_per_arm = 2 * 7.85 * cv**2 / lift**2     # cv = sd / mean</code></pre>
   <table class="t small mt-s">
     <tr><th>Metric, 28 days</th><th class="num">Mean</th><th class="num">SD</th><th class="num">CV</th><th class="num">Per arm, 2% lift</th></tr>
-    <tr><td>Revenue per customer</td><td class="num">511 SAR</td><td class="num">747 SAR</td><td class="num">1.46</td><td class="num">83,699</td></tr>
-    <tr><td>Orders per customer</td><td class="num">6.43</td><td class="num">6.61</td><td class="num">1.03</td><td class="num">41,480</td></tr>
+    <tr><td>Revenue per customer</td><td class="num">511 SAR</td><td class="num">747 SAR</td><td class="num">1.46</td><td class="num frag" data-frag="a">83,699</td></tr>
+    <tr><td>Orders per customer</td><td class="num">6.43</td><td class="num">6.61</td><td class="num">1.03</td><td class="num frag" data-frag="a">41,480</td></tr>
   </table>
-  <div class="callout tip mt-s"><b>The units drop out.</b> (1.46 / 1.03)² is about 2, so revenue needs about twice the customers of orders.</div>
-  <aside class="notes"><p>A relative lift sets delta = lift × mean, so sigma² / delta² becomes cv² / lift². The coefficient of variation, sd over mean, is all that matters: 2 × 7.85 × 2.13 / 0.0004 is about 83,700. A heavy tail raises sd far more than the mean, which is why revenue is the costly metric. Numbers from the solution run of Lab 1.4, full mode, triggered customers.</p></aside>
+  <div class="callout tip mt-s frag"><b>The units drop out.</b> (1.46 / 1.03)² is about 2, so revenue needs about twice the customers of orders.</div>
+  <aside class="notes"><p>Lab 1.4, step 2. A relative lift sets delta = lift × mean, so SD² / delta² becomes CV² / lift². Ask before press 1: which metric needs more customers, and how many times more? Press 1: the sizes: 2 × 7.85 × 2.13 / 0.0004 is about 83,700. Press 2: the units drop out; only the ratio of the coefficients of variation matters. A heavy tail raises the SD far more than the mean, which is why revenue is the costly metric. Numbers from the solution run of Lab 1.4, full mode, triggered customers.</p></aside>
 </section>
 
 <section class="slide" id="power-by-simulation" data-lo="LO4" data-label="Simulation">
@@ -366,56 +386,57 @@ left join (select customer_id, min(day) as exposed_day
     hits += ttest_ind(t, c, equal_var=False).pvalue &lt; 0.05
 power = hits / sims</code></pre>
   <ul class="bullets small mt-s">
-    <li>Keeps the real distribution, tail included.</li>
-    <li>Works for any analysis: capping, triggering, a sequential plan, a ratio metric.</li>
+    <li class="frag">Keeps the real distribution, tail included.</li>
+    <li class="frag">Works for any analysis the test will use, including those of Days 2 and 3.</li>
   </ul>
-  <aside class="notes"><p>The multiplicative lift assumes every customer changes by the same proportion. It is a modelling choice; an additive lift or a lift concentrated in light users gives other answers, which is a good stretch question.</p></aside>
+  <aside class="notes"><p>Read the loop line by line. Press 1: what it keeps, the tail. Press 2: what it allows: any analysis, such as the triggered comparison, the limits on large orders of Day 2 or the daily looks of Day 3. The multiplicative lift assumes every customer changes by the same proportion. It is a modelling choice; an additive lift or a lift concentrated in light users gives other answers, which is a good stretch question.</p></aside>
 </section>
 
 <section class="slide" id="formula-vs-sim" data-lo="LO4" data-label="Agreement">
-  <div class="kicker">Lab 1.4, full mode, 400 simulations</div>
-  <h2>At 84,000 per arm the formula and the simulation agree</h2>
+  <div class="kicker">Formula against simulation</div>
+  <h2>Simulated power and the formula, size by size</h2>
   <table class="t">
     <tr><th class="num">Customers per arm</th><th class="num">Simulated power</th><th class="num">Formula</th></tr>
-    <tr><td class="num">20,924</td><td class="num">0.31</td><td class="num">0.29</td></tr>
-    <tr><td class="num">41,849</td><td class="num">0.57</td><td class="num">0.51</td></tr>
-    <tr class="hl"><td class="num">83,699</td><td class="num">0.77</td><td class="num">0.80</td></tr>
-    <tr><td class="num">104,623</td><td class="num">0.85</td><td class="num">0.88</td></tr>
+    <tr><td class="num">20,924</td><td class="num frag" data-frag="a">0.31</td><td class="num frag" data-frag="a">0.29</td></tr>
+    <tr><td class="num">41,849</td><td class="num frag" data-frag="a">0.57</td><td class="num frag" data-frag="a">0.51</td></tr>
+    <tr><td class="num">83,699</td><td class="num frag" data-frag="b">0.77</td><td class="num frag" data-frag="b">0.80</td></tr>
+    <tr><td class="num">104,623</td><td class="num frag" data-frag="b">0.85</td><td class="num frag" data-frag="b">0.88</td></tr>
   </table>
-  <div class="callout warn mt-s"><b>What the formula hides.</b> Its standard deviation came from one sample: the next slide shows how much that matters.</div>
-  <aside class="notes"><p>With 400 simulations the simulated power has a standard error of about 0.02, so 0.77 against 0.80 is agreement. At these sizes the mean of tens of thousands of heavy-tailed values is close to normal.</p></aside>
+  <p class="small mt-s frag">They agree because means of tens of thousands of values are close to normal: the <dfn data-term="central limit theorem">central limit theorem</dfn>.</p>
+  <div class="callout warn mt-s frag"><b>What the formula hides.</b> Its SD came from one sample. How much does that matter?</div>
+  <aside class="notes"><p>Lab 1.4, full mode, 400 simulations. Press 1: the two smaller sizes. Ask before press 2: at the formula's size, 83,699 per arm, what will the simulation say? Press 2: 0.77 against 0.80, and above it. With 400 simulations the simulated power has a standard error of about 0.02, so 0.77 against 0.80 is agreement. Press 3: why they agree, the central limit theorem, named here because Day 2 asks when it does not rescue an interval. Press 4: the catch.</p></aside>
 </section>
 
 <section class="slide" id="small-sample-sd" data-lo="LO4" data-label="One sample">
-  <div class="kicker">Lab 1.4, step 4</div>
-  <h2>A size computed from 2,000 customers is usually too small</h2>
+  <div class="kicker">A size from a small sample</div>
+  <h2>Sizing from 2,000 customers instead of 85,080</h2>
   <div class="cols cols-2">
     <table class="t small">
       <tr><th>Sized from</th><th class="num">Customers per arm</th></tr>
       <tr><td>The full history, 85,080 customers</td><td class="num">83,699</td></tr>
-      <tr class="hl"><td>2,000 customers, median of 200 draws</td><td class="num">73,987</td></tr>
-      <tr><td>2,000 customers, 10th percentile</td><td class="num">62,859</td></tr>
-      <tr><td>2,000 customers, 90th percentile</td><td class="num">128,639</td></tr>
+      <tr><td>2,000 customers, median of 200 draws</td><td class="num frag" data-frag="a">73,987</td></tr>
+      <tr><td>2,000 customers, 10th percentile</td><td class="num frag" data-frag="a">62,859</td></tr>
+      <tr><td>2,000 customers, 90th percentile</td><td class="num frag" data-frag="a">128,639</td></tr>
     </table>
     <ul class="bullets small">
-      <li>Most small samples miss the few giant group orders.</li>
-      <li>So their standard deviation, and the size, come out too small.</li>
-      <li>One draw in four gives less than 80% of the full-history size.</li>
+      <li class="frag" data-frag="b">Most small samples miss the few giant group orders.</li>
+      <li class="frag" data-frag="b">So their standard deviation, and the size, come out too small.</li>
+      <li class="frag" data-frag="c">One draw in four gives less than 80% of the full-history size.</li>
     </ul>
   </div>
-  <div class="callout tip mt-s"><b>So:</b> size a heavy-tailed metric on the longest history you have, and check it by simulation.</div>
-  <aside class="notes"><p>200 draws of 2,000 customers without replacement (seed 144) from the 85,080 triggered customers. A test sized at 62,859 per arm has about 68% power, not 80%, by the formula with the full-history sd. The rare draw that catches a giant order overshoots instead. Day 2's capping lowers the coefficient of variation and also makes it far more stable.</p></aside>
+  <div class="callout tip mt-s frag"><b>So:</b> size a heavy-tailed metric on the longest history you have, and check it by simulation.</div>
+  <aside class="notes"><p>Lab 1.4, step 4. Ask before press 1: sized from 2,000 customers, will the answer usually come out larger or smaller than 83,699? Press 1: the three draws' sizes; the median draw is too small. Press 2: why. Press 3: how often it misleads badly. Press 4: the rule. 200 draws of 2,000 customers without replacement (seed 144) from the 85,080 triggered customers. A test sized at 62,859 per arm has about 68% power, not 80%, by the formula with the full-history SD. The rare draw that catches a giant order overshoots instead. Day 2's capping lowers the coefficient of variation and also makes it far more stable.</p></aside>
 </section>
 
 <section class="slide" id="traffic" data-lo="LO4" data-label="Traffic">
-  <div class="kicker">Lab 1.4, step 5</div>
-  <h2>Revenue needs twice the traffic of orders for the same 2% lift</h2>
+  <div class="kicker">Weeks of traffic</div>
+  <h2>Days of traffic for a 2% lift, metric by metric</h2>
   <div class="bars">
-    <div class="row"><span>Revenue per customer</span><div class="bar c-coral" style="--w:100%"></div><span class="val">83,699 per arm, about 55 days</span></div>
-    <div class="row"><span>Orders per customer</span><div class="bar c-teal" style="--w:50%"></div><span class="val">41,480 per arm, about 27 days</span></div>
+    <div class="row frag"><span>Revenue per customer</span><div class="bar c-coral" style="--w:100%"></div><span class="val">83,699 per arm, about 55 days</span></div>
+    <div class="row frag"><span>Orders per customer</span><div class="bar c-teal" style="--w:50%"></div><span class="val">41,480 per arm, about 27 days</span></div>
   </div>
-  <div class="callout tip mt"><b>So T-101 runs 28 days on orders per triggered customer.</b> Revenue becomes a guardrail with a one-sided limit.</div>
-  <aside class="notes"><p>Days are computed from the average arrival of triggered customers (85,080 in 28 days), which is optimistic: most of the people who will ever search do so in the first days. Plan whole weeks. Day 2 shows how pre-period data would cut the revenue requirement sharply.</p></aside>
+  <div class="callout tip mt frag"><b>So T-101 runs 28 days on orders per triggered customer.</b> Revenue becomes a guardrail with a lower limit.</div>
+  <aside class="notes"><p>Lab 1.4, step 5. Press 1: revenue, about 55 days. Press 2: orders, about 27 days: twice the traffic for the same 2% lift. Press 3: the choice for T-101. Days are computed from the average arrival of triggered customers (85,080 in 28 days), which is optimistic: most of the people who will ever search do so in the first days. Plan whole weeks. Day 2 shows how pre-period data would cut the revenue requirement sharply.</p></aside>
 </section>
 
 <section class="slide" id="check-cv" data-lo="LO4">
@@ -431,7 +452,7 @@ power = hits / sims</code></pre>
     </div>
     <div class="callout tip why"><b>Why.</b> The coefficients of variation are 120 / 80 = 1.5 and 1.6 / 2.0 = 0.8. The size grows with their square: 2.25 against 0.64.</div>
   </div>
-  <aside class="notes"><p>Answer: D. Follow-up: basket value is still a useful guardrail, with a one-sided limit, as revenue is for T-101.</p></aside>
+  <aside class="notes"><p>Answer: D. Follow-up: basket value is still a useful guardrail, with a lower limit, as revenue is for T-101.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-1-4" data-auto="lab" data-lab="1.4">
@@ -442,20 +463,20 @@ power = hits / sims</code></pre>
   <div class="kicker">Day 1</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Trigger, in both arms</h4><p class="small mb0">Analyse who could be affected, with the same rule in control.</p></div>
-    <div class="card c-coral"><h4>Check the split first</h4><p class="small mb0">A sample ratio mismatch voids the test; find the cause before any metric.</p></div>
-    <div class="card c-navy"><h4>Write the limits first</h4><p class="small mb0">A primary, guardrails with numbers, and a size from simulation, all before the test.</p></div>
+    <div class="card c-teal frag"><h4>Trigger, in both arms</h4><p class="small mb0">Analyse who could be affected, with the same rule in control.</p></div>
+    <div class="card c-coral frag"><h4>Check the split first</h4><p class="small mb0">A sample ratio mismatch voids the test; find the cause before any metric.</p></div>
+    <div class="card c-navy frag"><h4>Write the limits first</h4><p class="small mb0">A primary, guardrails with numbers, and a size from simulation, all before the test.</p></div>
   </div>
-  <aside class="notes"><p>Ask each participant for one sentence on what they would check first in their own team's last test.</p></aside>
+  <aside class="notes"><p>Ask the room for the day's three lessons before each press; one card per press. Then ask each participant for one sentence on what they would check first in their own team's last test.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Day 2</div>
   <h2>Next: the same test, a narrower interval</h2>
   <ul class="bullets">
-    <li>Capping the tail, and what it changes in the estimate</li>
-    <li>Pre-period data that removes most of the noise</li>
-    <li>Intervals for ratio metrics that respect the customer</li>
+    <li class="frag">Limiting the few giant orders, and what that changes in the estimate</li>
+    <li class="frag">Pre-period data that removes most of the noise</li>
+    <li class="frag">Intervals for metrics such as orders per session that respect the customer</li>
   </ul>
-  <aside class="notes"><p>Nothing to prepare beyond keeping the environment working. Labs start from the generated stream, so nobody needs today's outputs.</p></aside>
+  <aside class="notes"><p>One press per line. Nothing to prepare beyond keeping the environment working. Labs start from the generated stream, so nobody needs today's outputs.</p></aside>
 </section>

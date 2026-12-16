@@ -951,4 +951,6 @@
       ]
     }
   ]
+,
+  "terms": ["pre-period|pre-periods", "variance", "standard deviation|standard deviations|SD", "standard error|standard errors", "p-value|p-values", "significant|significance level|significance|significantly|alpha", "power|powered", "bias|biased|unbiased|biases", "exposure|exposed", "triggering|trigger|triggers|triggered", "counterfactual logging", "chi-square test|chi-square tests|chi-square", "dilution|diluted|dilute", "sample ratio mismatch|sample ratio mismatches|sample ratio|SRM", "A/A test|A/A tests|A/A", "t-test|t-tests|Welch t-test|Welch test", "novelty|novelty effect|novelty effects", "primary metric|primary metrics|primary", "guardrail|guardrails|guardrail metric", "pre-registration|pre-registrations|pre-registered|pre-register", "purpose limitation", "heavy tail|heavy tails|heavy-tailed", "two-sided|two-sided test|one-sided", "coefficient of variation|coefficients of variation|CV", "central limit theorem"]
 }
