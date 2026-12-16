@@ -106,7 +106,7 @@ U.check(abs(any_win - (1 - 0.95 ** 20)) < 0.02, "about 64% of twenty-segment ana
 # %% [markdown]
 # ## 3 · Bonferroni and Holm (5')
 #
-# Recall from DS-201 (Day 3, Session 4): both control the family-wise error rate, the chance of **any** false
+# Both control the family-wise error rate, the chance of **any** false
 # win. Bonferroni tests each p against 0.05 / 20; Holm steps down from the smallest p and is never less powerful.
 #
 # ✏️ **Exercise** · Add boolean columns `bonferroni` and `holm` (rejected or not) with `multipletests`.
@@ -132,7 +132,7 @@ print("Bonferroni keeps:", list(T.segment[T.bonferroni]), "| Holm keeps:", list(
 # %% [markdown]
 # ## 4 · Benjamini-Hochberg (5')
 #
-# Recall from DS-201: Benjamini-Hochberg controls the false discovery rate, the expected share of false wins
+# Benjamini-Hochberg controls the false discovery rate, the expected share of false wins
 # **among the segments you report**. Sorted p-values are compared with 0.05 k / 20, and every rank up to the
 # largest that passes is kept.
 #

@@ -7,8 +7,8 @@
 #
 # Day 1 · Session 4 (Sizing tests on heavy-tailed metrics) · 25 min.
 #
-# How many triggered customers does T-101 need to detect a 2% lift in revenue per customer? DS-205 gave you the
-# two-sample formula; here you write it for a relative lift, where the coefficient of variation decides, and check
+# How many triggered customers does T-101 need to detect a 2% lift in revenue per customer? You start from the
+# two-sample formula, write it for a relative lift, where the coefficient of variation decides, and check
 # it by simulating the test on the revenue history of the food-delivery marketplace (the case organisation), heavy tail included. Then you measure how far a size
 # computed from a small sample can mislead, and turn customers into weeks of traffic for two candidate metrics.
 #
@@ -64,7 +64,7 @@ print(f"share of revenue from the top 1% of customers: {top.head(len(r) // 100).
 # %% [markdown]
 # ## 2 · The size from the coefficient of variation (5')
 #
-# DS-205's formula for an absolute difference delta is n = 2 (z_{1-alpha/2} + z_{1-beta})^2 sigma^2 / delta^2 per
+# The two-sample formula for an absolute difference delta is n = 2 (z_{1-alpha/2} + z_{1-beta})^2 sigma^2 / delta^2 per
 # arm. A lift is usually relative: delta = lift x mean. Dividing through by the mean leaves
 # n = 2 (z_{1-alpha/2} + z_{1-beta})^2 cv^2 / lift^2, where cv = sigma / mean is the coefficient of variation.
 # For a relative lift, the metric's cv is all that matters: its units and its level drop out.
