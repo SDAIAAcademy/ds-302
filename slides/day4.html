@@ -75,8 +75,8 @@
     <div class="row frag" data-frag="b"><span>Week 3</span><div class="bar c-amber" style="--w:9%"></div><span class="val">+0.5%</span></div>
     <div class="row frag" data-frag="b"><span>Week 4</span><div class="bar c-coral" style="--w:2%"></div><span class="val">-0.5%</span></div>
   </div>
-  <div class="callout warn mt frag"><b>What goes wrong.</b> Reporting the four-week average, +2.1%, as the long-run effect. Weeks 3 and 4 have intervals that include zero.</div>
-  <aside class="notes"><p>Lab 4.1, step 4. Ask before press 1: what will week 2 show? Press 1: +2.5%. Press 2: weeks 3 and 4, near zero: novelty, not a settled effect. Press 3: the mistake to avoid. Customers try the new thing, then go back to their habits; weeks 3 and 4 show the settled effect. Week 4's interval is -2.2% to +1.1%. A longer test is one answer; the next two slides show the other.</p></aside>
+  <div class="callout warn mt frag"><b>This is novelty.</b> Reporting the four-week average, +2.1%, as the long-run effect is the error: weeks 3 and 4 have intervals that include zero.</div>
+  <aside class="notes"><p>Lab 4.1, step 4. Ask before press 1: what will week 2 show? Press 1: +2.5%. Press 2: weeks 3 and 4, near zero: novelty, not a settled effect. Press 3: the name, novelty, and the mistake to avoid. Customers try the new thing, then go back to their habits; weeks 3 and 4 show the settled effect. Week 4's interval is -2.2% to +1.1%. A longer test is one answer; the next two slides show the other.</p></aside>
 </section>
 
 <section class="slide" id="holdout-idea" data-lo="LO4" data-label="Holdout">
@@ -194,14 +194,14 @@
 <section class="slide" id="fwer-vs-fdr" data-lo="LO6" data-label="Two targets">
   <div class="kicker">Two error rates</div>
   <h2>Which correction for each part of an experiment's scorecard?</h2>
-  <div class="callout recap"><b>Recap.</b> Holm holds the <dfn data-term="family-wise error rate|family-wise error">family-wise error rate</dfn>, the chance of any false win, at 5%. Benjamini-Hochberg holds the <dfn data-term="false discovery rate|false discovery rates">false discovery rate</dfn>, the share of false wins among those reported.</div>
+  <div class="callout recap"><b>Recap.</b> Holm holds the <dfn data-term="family-wise error rate|family-wise error">family-wise error rate</dfn>, the chance of any false win, at 5%. Benjamini-Hochberg holds the <dfn data-term="false discovery rate|false discovery rates">false discovery rate</dfn>, the expected share of false wins among those reported.</div>
   <table class="t small mt">
     <tr><th>On the scorecard</th><th>Correction</th></tr>
-    <tr><td>One primary metric, named in advance</td><td class="frag">None</td></tr>
-    <tr><td>Guardrails, read against their written limits</td><td class="frag">None, or Holm if any breach stops the test</td></tr>
+    <tr><td>One primary metric, named in advance</td><td class="frag" data-frag="a">None</td></tr>
+    <tr><td>Guardrails, read against their written limits</td><td class="frag" data-frag="a">None, or Holm if any breach stops the test</td></tr>
     <tr><td>Diagnostics reported as findings; segments</td><td class="frag">Holm for claims, Benjamini-Hochberg for leads</td></tr>
   </table>
-  <aside class="notes"><p>The recap line is all the room needs on the two error rates; depth on how the procedures work, with Holm by hand, is in DS-201. The new point here is where each sits on an experiment's scorecard. Before each press, read the row and ask the room which correction it needs. Press 1: the primary needs none. Press 2: guardrails are read against limits. Press 3: anything reported beyond them is a family: Holm when one false claim is costly, Benjamini-Hochberg for a list of leads, each tested again. On the platforms: GrowthBook's documentation offers Holm-Bonferroni and Benjamini-Hochberg corrections for many metrics or many variations. Lab 4.2 applies both with statsmodels.</p></aside>
+  <aside class="notes"><p>The recap line is all the room needs on the two error rates; depth on how the procedures work, with Holm by hand, is in DS-201. The new point here is where each sits on an experiment's scorecard. Before each press, read the rows and ask the room which correction they need. Press 1: the primary needs none, and guardrails are read against limits. Press 2: anything reported beyond them is a family: Holm when one false claim is costly, Benjamini-Hochberg for a list of leads, each tested again. On the platforms: GrowthBook's documentation offers Holm-Bonferroni and Benjamini-Hochberg corrections for many metrics or many variations. Lab 4.2 applies both with statsmodels.</p></aside>
 </section>
 
 <section class="slide" id="what-survives" data-lo="LO6" data-label="What survives">

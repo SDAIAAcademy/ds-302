@@ -43,13 +43,13 @@ uv run jupyter lab
 
 <section class="slide" id="course-assumes" data-label="What the course assumes">
   <div class="kicker">Refresher</div>
-  <h2>What this course takes as known</h2>
+  <h2>What this course assumes</h2>
   <ul class="bullets">
-    <li class="frag">An A/B test splits units at random into two arms: control keeps the current version, treatment gets the change.</li>
-    <li class="frag">The <dfn>variance</dfn> is the mean squared distance from the mean; its square root is the <dfn data-term="standard deviation|standard deviations|SD">standard deviation</dfn> (SD).</li>
+    <li class="frag">An A/B test randomly splits units into two arms: control keeps the current version, treatment gets the change.</li>
+    <li class="frag"><dfn>Variance</dfn> is the mean squared distance from the mean; its square root is the <dfn data-term="standard deviation|standard deviations|SD">standard deviation</dfn> (SD).</li>
     <li class="frag">An estimate's <dfn data-term="standard error|standard errors">standard error</dfn> is its typical miss from sample to sample; ± 1.96 of them gives a 95% interval.</li>
-    <li class="frag">A <dfn data-term="p-value|p-values">p-value</dfn> is the chance of a gap this large if the change did nothing; below alpha, usually 0.05, it is <dfn data-term="significant|significance level|significance|significantly|alpha">significant</dfn>.</li>
-    <li class="frag"><dfn data-term="power|powered">Power</dfn> is the chance a test detects a true effect of a given size; 80% is usual.</li>
+    <li class="frag">A <dfn data-term="p-value|p-values">p-value</dfn> is the chance of a gap at least this large if the change did nothing; below the <dfn data-term="significant|significance level|significance|significantly|alpha">significance level</dfn> alpha, usually 0.05, it is significant.</li>
+    <li class="frag"><dfn data-term="power|powered">Power</dfn>: the chance a test detects a true effect of a given size; 80% is usual.</li>
     <li class="frag">An estimate has <dfn data-term="bias|biased|unbiased|biases">bias</dfn> when it misses the truth on average, however large the test.</li>
   </ul>
   <aside class="notes"><p>A refresher, not a lesson: one line each, about two minutes in all. Before each press, say the term and ask the room for it in their own words, then show the line. Press 1: the A/B test and its words, arm, control and treatment, used on every slide. Press 2: variance and the standard deviation; Day 1 sizes tests with them and Day 2 shrinks them. Press 3: the standard error and the 95% interval, the unit of every result in the course. Press 4: the p-value, alpha and the word significant. Press 5: power, which Session 4 needs. Press 6: bias, which Days 2 and 3 measure. The pre-work practised power and the two-sample test; if several people struggle with a line, point them to the pre-work. Depth on all six is in DS-201 and DS-205.</p></aside>
@@ -71,8 +71,8 @@ uv run jupyter lab
 </section>
 
 <section class="slide" id="counterfactual-logging" data-lo="LO4" data-label="Counterfactual logging">
-  <div class="kicker">The control arm must be triggered too</div>
-  <h2>Log the trigger in control, where nothing visible happens</h2>
+  <div class="kicker">Triggering the control arm</div>
+  <h2>Which control customers do the triggered ones compare with?</h2>
   <div class="cols cols-2">
     <div class="card c-coral flat"><h4>Wrong</h4><p class="small mb0">Triggered treatment customers against all control customers: the groups differ in who they are, as searchers order more.</p></div>
     <div class="card c-teal flat frag"><h4>Right</h4><p class="small mb0">Control logs "would have seen the AI ranking" at the same moment: <dfn>counterfactual logging</dfn>. Both arms are cut by the same rule, so randomisation holds inside the cut.</p></div>
@@ -182,7 +182,7 @@ left join (select customer_id, min(day) as exposed_day
     <div class="row"><span>iOS 17.2</span><div class="bar c-teal" style="--w:50.3%"></div><span class="val">50.3%</span></div>
     <div class="row"><span>iOS 17.3</span><div class="bar c-teal" style="--w:50.1%"></div><span class="val">50.1%</span></div>
     <div class="row"><span>Android 7.3</span><div class="bar c-teal" style="--w:50.6%"></div><span class="val">50.6%</span></div>
-    <div class="row frag"><span>Android 7.4</span><div class="bar c-coral" style="--w:46.4%"></div><span class="val">46.4%</span></div>
+    <div class="row"><span>Android 7.4</span><div class="bar c-coral frag" data-frag="a" style="--w:46.4%"></div><span class="val frag" data-frag="a">46.4%</span></div>
     <div class="row"><span>Web</span><div class="bar c-teal" style="--w:49.3%"></div><span class="val">49.3%</span></div>
   </div>
   <p class="small mt">Treatment share of T-203 users by app build, 14 days.</p>
@@ -257,7 +257,7 @@ left join (select customer_id, min(day) as exposed_day
     <tr><td><b>Diagnostic</b></td><td>Why did it move?</td><td class="frag" data-frag="c">Clicks on the first result, searches per session</td></tr>
   </table>
   <div class="callout warn mt frag"><b>A guardrail is not a second primary.</b> A guardrail that "improved" does not rescue a primary that did not move.</div>
-  <aside class="notes"><p>The recap line is all the room needs on the first two roles; depth on choosing metrics is in DS-205. The third role, the diagnostic, explains and never decides. Before press 1 ask the room for the primary metric of T-101. Revenue per customer is tempting; Lab 1.4 shows it needs about twice the traffic of orders per customer for the same 2% lift. Press 1: the primary. Press 2: the guardrails, which session 3 sharpens for AI. Press 3: diagnostics. Press 4: the warning.</p></aside>
+  <aside class="notes"><p>The recap line is all the room needs on the first two roles; depth on choosing metrics is in DS-205. The third role, the diagnostic, explains and never decides. Before press 1 ask the room for the primary metric of T-101. Revenue per customer is tempting; Lab 1.4 shows it needs about twice the traffic of orders per customer for the same 2% lift. Press 1: the primary. Press 2: the guardrails, which the next slides sharpen for AI. Press 3: diagnostics. Press 4: the warning.</p></aside>
 </section>
 
 <section class="slide" id="ai-adds-three" data-lo="LO4" data-label="What AI adds">
@@ -355,7 +355,7 @@ left join (select customer_id, min(day) as exposed_day
 <section class="slide" id="power-recap" data-lo="LO4" data-label="The size">
   <div class="kicker">What the tail costs</div>
   <h2>The tail reaches the sample size through the standard deviation</h2>
-  <div class="callout recap"><b>Recap.</b> For 80% power in a <dfn data-term="two-sided|two-sided test|one-sided">two-sided</dfn> test at 5% (a gap either way counts), each arm needs 2 × 7.85 × SD² / delta² units.</div>
+  <div class="callout recap"><b>Recap.</b> For 80% power in a <dfn data-term="two-sided|two-sided test|one-sided">two-sided</dfn> test at 5% (a gap either way counts), each arm needs 2 × 7.85 × SD² / delta² units to detect a difference delta.</div>
   <ul class="bullets mt">
     <li class="frag">The size grows with the SD squared: double the SD, four times the customers.</li>
     <li class="frag">Revenue's few giant orders inflate its SD: 747 SAR on a mean of 511.</li>

@@ -56,7 +56,7 @@
     </table>
   </div>
   <p class="small mt frag" data-frag="a">Almost nothing early, when the data is thin; nearly all at the end.</p>
-  <div class="callout note mt-s frag"><b>Three terms.</b> A <dfn data-term="group sequential test|group sequential tests|group sequential">group sequential test</dfn> shares the 5% among planned looks: <dfn>alpha spending</dfn>. A <dfn data-term="spending function|spending functions">spending function</dfn> sets each share; O'Brien-Fleming is one type. Its input t, the information fraction, is the share of planned data seen: day 14 of 28 is 0.5.</div>
+  <div class="callout note mt-s frag"><b>The names.</b> A <dfn data-term="group sequential test|group sequential tests|group sequential">group sequential test</dfn> shares the 5% among planned looks: <dfn>alpha spending</dfn>. A <dfn data-term="spending function|spending functions">spending function</dfn> sets each share; O'Brien-Fleming is one type. Its input t, the information fraction, is the share of planned data seen: day 14 of 28 is 0.5.</div>
   <aside class="notes"><p>Read the three lines of code: the function takes the share of the plan seen so far. Ask before press 1: will it spend more early or late? Press 1: the schedule: almost nothing early, nearly all at the end. Press 2: the names: group sequential test, alpha spending, spending function, and the information fraction. Lan and DeMets introduced spending functions so the looks need not be equally spaced. Spotify's engineering blog describes its platform as using group sequential tests with Lan-DeMets alpha spending (course sources). A Pocock-type function spends evenly instead: easier early stops, a stricter last look.</p></aside>
 </section>
 
@@ -147,7 +147,7 @@
     <ul class="bullets">
       <li class="frag">No plan of looks, no maximum duration.</li>
       <li class="frag">Its statistic is a <dfn data-term="likelihood ratio|likelihood ratios">likelihood ratio</dfn>, how likely the data are with an effect against without one, averaged over possible effects.</li>
-      <li class="frag">Under no effect it never drifts upward on average, a <dfn data-term="martingale|martingales">martingale</dfn>, so the chance it ever reaches 1 / alpha is at most alpha.</li>
+      <li class="frag">Under no effect its expected value stays at 1 at every look, a <dfn data-term="martingale|martingales">martingale</dfn>, so the chance it ever reaches 1 / alpha is at most alpha.</li>
     </ul>
     <div class="card c-purple frag"><h4>Names you will meet</h4><p class="small mb0"><dfn data-term="mSPRT|mixture sequential probability ratio test">mixture sequential probability ratio test (mSPRT)</dfn>, confidence sequences, anytime-valid inference.</p></div>
   </div>
@@ -249,7 +249,7 @@ stop = lam &gt;= 1 / alpha                     # 20 for alpha = 0.05</code></pre
   <aside class="notes"><p>The recap line is all the room needs on interference; depth on choosing the unit is in DS-205. The new part is how it works in a marketplace, and what it does to the estimate. Press 1: treated orders take the couriers. Ask before press 2: what happens to control orders? Press 2: they wait longer. Press 3: where else it happens: a promotion budget, inventory, a ranking slot. Press 4: the assumption it breaks, SUTVA.</p></aside>
 </section>
 
-<section class="slide" id="naive-dispatch" data-lo="LO5" data-label="The naive test">
+<section class="slide" id="naive-dispatch" data-lo="LO5" data-label="T-301">
   <div class="kicker">The customer-randomised test</div>
   <h2>T-301: half the customers on a new dispatch rule</h2>
   <div class="cols cols-2">
