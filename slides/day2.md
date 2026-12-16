@@ -53,6 +53,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Cap a metric at a percentile of the pooled data
 - Report the bias and the variance a cap trades
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#variance-sources] One customer in a hundred carries half the variance of revenue
 
 *Lab 2.1, step 1*
@@ -172,6 +174,8 @@ Measure how capping order value changes variance and bias, using the potential o
 - Estimate the CUPED coefficient from pre-period data
 - Compute adjusted and unadjusted intervals
 - Report the variance reduction as an effective sample-size gain
+
+Course map: Day 2 of 4, session 2 of 4
 
 #### [day2#habits-persist] Last month's orders predict this month's, whatever the arm
 
@@ -296,6 +300,8 @@ Adjust for pre-period behaviour and report the reduction in interval width and t
 - Compute a delta-method interval for a ratio metric
 - Check it with a bootstrap over customers
 
+Course map: Day 2 of 4, session 3 of 4
+
 #### [day2#ratio-metrics] Orders per session: the numerator and the denominator both vary
 
 *Ratio metrics*
@@ -398,6 +404,8 @@ Compute a delta-method interval for orders per session and check it by a bootstr
 - Distinguish stratified assignment from post-stratification
 - Compute a post-stratified estimate and its standard error
 - Judge when strata help and when pre-period data helps more
+
+Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#two-ways-strata] Use the strata in the design, or in the analysis
 

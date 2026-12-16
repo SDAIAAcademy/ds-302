@@ -54,6 +54,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Apply a decision rule in which harm overrides the primary metric
 - Choose between a proxy metric and a long-term holdout to judge a lasting effect
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#ai-features-differ] An AI feature brings three guardrails a button never needed
 
 *What changes when the treatment is a model*
@@ -193,6 +195,8 @@ Analyse a chat-assistant test with latency, cost and complaint guardrails, check
 - Apply Holm and Benjamini-Hochberg corrections
 - Report the metrics and segments that survive and what that means for the decision
 
+Course map: Day 4 of 4, session 2 of 4
+
 #### [day4#many-metrics] A scorecard of many metrics is many chances of a false win
 
 *Many metrics*
@@ -290,6 +294,8 @@ Correct 20 segment results for false discoveries and report what survives.
 - Compute every number the pre-registration asks for
 - Apply the written decision rule without exception
 - Write a one-page recommendation a decision maker can act on
+
+Course map: Day 4 of 4, session 3 of 4
 
 #### [day4#one-page] One page, in the order the reader decides
 
@@ -390,6 +396,8 @@ Draft a one-page launch recommendation for the AI-ranked search test with effect
 - Check a write-up for sample ratio mismatch, peeking and novelty
 - Decide launch, iterate or stop with a stated reason
 - Choose and scope the capstone change
+
+Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#board-checklist] Read for faults before you read the result
 

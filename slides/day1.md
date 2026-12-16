@@ -69,6 +69,8 @@ All data is synthetic, generated with fixed seeds: about two million orders over
 - Compute a triggered effect and the diluted overall effect from it
 - Explain why counterfactual logging keeps the control group comparable
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#three-events] Every test log records three different events
 
 *Assignment is not exposure*
@@ -161,6 +163,8 @@ Trace assignment and exposure in SQL and compare the triggered effect with the d
 - Test a split against its plan with a chi-square test
 - Locate the cause of a mismatch by segment
 - Measure a false-positive rate with A/A reshuffles of real data
+
+Course map: Day 1 of 4, session 2 of 4
 
 #### [day1#srm-what] A split that differs from its plan voids the result
 
@@ -257,6 +261,8 @@ Run A/A and sample ratio checks on three tests and name the faulty one, then fin
 - Choose a primary metric that the change can move and that matters to the decision
 - Set latency, cost and harm guardrails with thresholds from baseline data
 - Decide which event data a test may use under purpose limitation and data classification
+
+Course map: Day 1 of 4, session 3 of 4
 
 #### [day1#primary-vs-guardrail] One primary metric decides; guardrails can only veto
 
@@ -356,6 +362,8 @@ Define a primary metric and latency, cost and harm guardrails for the AI-ranked 
 - Size a test for a relative lift from the metric's coefficient of variation
 - Estimate power by simulation from historical data
 - Explain why a size computed from a small sample of a heavy-tailed metric is unstable
+
+Course map: Day 1 of 4, session 4 of 4
 
 #### [day1#power-recap] Sample size grows with the variance and with one over the effect squared
 

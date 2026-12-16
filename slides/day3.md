@@ -53,6 +53,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Compute boundaries from an alpha-spending function
 - Report the false-positive rate, power and expected stopping day of a group sequential test
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#peeking-cost] Stopping at the first p below 0.05 gives 28% false wins
 
 *Recall from DS-205 · Lab 3.1, step 1*
@@ -175,6 +177,8 @@ Add group sequential boundaries to the daily-peeking simulator and measure the f
 - Measure its false-positive rate under daily monitoring
 - Compare stopping times and power with the group sequential test
 
+Course map: Day 3 of 4, session 2 of 4
+
 #### [day3#always-valid-idea] An always-valid test lets you look and stop at any time
 
 *The other family*
@@ -275,6 +279,8 @@ Run an always-valid sequential test on the same simulator and compare its error 
 - Measure the naive effect of a customer-randomised dispatch test
 - Compare it with the global effect and report the bias
 
+Course map: Day 3 of 4, session 3 of 4
+
 #### [day3#shared-couriers] In a marketplace, one customer's treatment changes another's outcome
 
 *Interference*
@@ -365,6 +371,8 @@ Measure the bias of a customer-randomised dispatch test in the marketplace simul
 - Design a city-by-hour switchback
 - Estimate its effect with city and hour adjustments
 - Simulate its power and the bias from carryover
+
+Course map: Day 3 of 4, session 4 of 4
 
 #### [day3#randomise-the-cluster] Randomise what shares the couriers: the city-hour
 

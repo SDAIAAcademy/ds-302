@@ -85,6 +85,8 @@ All data is synthetic, generated with fixed seeds: about two million orders over
 - Compute a triggered effect and the diluted overall effect from it
 - Explain why counterfactual logging keeps the control group comparable
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#three-events] Every test log records three different events
 
 *Assignment is not exposure*
@@ -177,6 +179,8 @@ Trace assignment and exposure in SQL and compare the triggered effect with the d
 - Test a split against its plan with a chi-square test
 - Locate the cause of a mismatch by segment
 - Measure a false-positive rate with A/A reshuffles of real data
+
+Course map: Day 1 of 4, session 2 of 4
 
 #### [day1#srm-what] A split that differs from its plan voids the result
 
@@ -273,6 +277,8 @@ Run A/A and sample ratio checks on three tests and name the faulty one, then fin
 - Choose a primary metric that the change can move and that matters to the decision
 - Set latency, cost and harm guardrails with thresholds from baseline data
 - Decide which event data a test may use under purpose limitation and data classification
+
+Course map: Day 1 of 4, session 3 of 4
 
 #### [day1#primary-vs-guardrail] One primary metric decides; guardrails can only veto
 
@@ -372,6 +378,8 @@ Define a primary metric and latency, cost and harm guardrails for the AI-ranked 
 - Size a test for a relative lift from the metric's coefficient of variation
 - Estimate power by simulation from historical data
 - Explain why a size computed from a small sample of a heavy-tailed metric is unstable
+
+Course map: Day 1 of 4, session 4 of 4
 
 #### [day1#power-recap] Sample size grows with the variance and with one over the effect squared
 
@@ -554,6 +562,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Cap a metric at a percentile of the pooled data
 - Report the bias and the variance a cap trades
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#variance-sources] One customer in a hundred carries half the variance of revenue
 
 *Lab 2.1, step 1*
@@ -673,6 +683,8 @@ Measure how capping order value changes variance and bias, using the potential o
 - Estimate the CUPED coefficient from pre-period data
 - Compute adjusted and unadjusted intervals
 - Report the variance reduction as an effective sample-size gain
+
+Course map: Day 2 of 4, session 2 of 4
 
 #### [day2#habits-persist] Last month's orders predict this month's, whatever the arm
 
@@ -797,6 +809,8 @@ Adjust for pre-period behaviour and report the reduction in interval width and t
 - Compute a delta-method interval for a ratio metric
 - Check it with a bootstrap over customers
 
+Course map: Day 2 of 4, session 3 of 4
+
 #### [day2#ratio-metrics] Orders per session: the numerator and the denominator both vary
 
 *Ratio metrics*
@@ -899,6 +913,8 @@ Compute a delta-method interval for orders per session and check it by a bootstr
 - Distinguish stratified assignment from post-stratification
 - Compute a post-stratified estimate and its standard error
 - Judge when strata help and when pre-period data helps more
+
+Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#two-ways-strata] Use the strata in the design, or in the analysis
 
@@ -1056,6 +1072,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Compute boundaries from an alpha-spending function
 - Report the false-positive rate, power and expected stopping day of a group sequential test
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#peeking-cost] Stopping at the first p below 0.05 gives 28% false wins
 
 *Recall from DS-205 · Lab 3.1, step 1*
@@ -1178,6 +1196,8 @@ Add group sequential boundaries to the daily-peeking simulator and measure the f
 - Measure its false-positive rate under daily monitoring
 - Compare stopping times and power with the group sequential test
 
+Course map: Day 3 of 4, session 2 of 4
+
 #### [day3#always-valid-idea] An always-valid test lets you look and stop at any time
 
 *The other family*
@@ -1278,6 +1298,8 @@ Run an always-valid sequential test on the same simulator and compare its error 
 - Measure the naive effect of a customer-randomised dispatch test
 - Compare it with the global effect and report the bias
 
+Course map: Day 3 of 4, session 3 of 4
+
 #### [day3#shared-couriers] In a marketplace, one customer's treatment changes another's outcome
 
 *Interference*
@@ -1368,6 +1390,8 @@ Measure the bias of a customer-randomised dispatch test in the marketplace simul
 - Design a city-by-hour switchback
 - Estimate its effect with city and hour adjustments
 - Simulate its power and the bias from carryover
+
+Course map: Day 3 of 4, session 4 of 4
 
 #### [day3#randomise-the-cluster] Randomise what shares the couriers: the city-hour
 
@@ -1528,6 +1552,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Apply a decision rule in which harm overrides the primary metric
 - Choose between a proxy metric and a long-term holdout to judge a lasting effect
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#ai-features-differ] An AI feature brings three guardrails a button never needed
 
 *What changes when the treatment is a model*
@@ -1667,6 +1693,8 @@ Analyse a chat-assistant test with latency, cost and complaint guardrails, check
 - Apply Holm and Benjamini-Hochberg corrections
 - Report the metrics and segments that survive and what that means for the decision
 
+Course map: Day 4 of 4, session 2 of 4
+
 #### [day4#many-metrics] A scorecard of many metrics is many chances of a false win
 
 *Many metrics*
@@ -1764,6 +1792,8 @@ Correct 20 segment results for false discoveries and report what survives.
 - Compute every number the pre-registration asks for
 - Apply the written decision rule without exception
 - Write a one-page recommendation a decision maker can act on
+
+Course map: Day 4 of 4, session 3 of 4
 
 #### [day4#one-page] One page, in the order the reader decides
 
@@ -1864,6 +1894,8 @@ Draft a one-page launch recommendation for the AI-ranked search test with effect
 - Check a write-up for sample ratio mismatch, peeking and novelty
 - Decide launch, iterate or stop with a stated reason
 - Choose and scope the capstone change
+
+Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#board-checklist] Read for faults before you read the result
 
