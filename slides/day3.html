@@ -147,12 +147,12 @@
     <ul class="bullets">
       <li class="frag">No plan of looks, no maximum duration.</li>
       <li class="frag">Its statistic is a <dfn data-term="likelihood ratio|likelihood ratios">likelihood ratio</dfn>, how likely the data are with an effect against without one, averaged over possible effects.</li>
-      <li class="frag">Under no effect it never drifts upward on average, so the chance it ever reaches 1 / alpha is at most alpha.</li>
+      <li class="frag">Under no effect it never drifts upward on average, a <dfn data-term="martingale|martingales">martingale</dfn>, so the chance it ever reaches 1 / alpha is at most alpha.</li>
     </ul>
     <div class="card c-purple frag"><h4>Names you will meet</h4><p class="small mb0"><dfn data-term="mSPRT|mixture sequential probability ratio test">mixture sequential probability ratio test (mSPRT)</dfn>, confidence sequences, anytime-valid inference.</p></div>
   </div>
   <div class="callout note mt frag"><b>In plain words.</b> An always-valid p-value may be read at every look. Stopping when it falls below 0.05 keeps false wins at or below 5%.</div>
-  <aside class="notes"><p>The heading names the idea. Press 1: what it does not need. Press 2: its statistic, the likelihood ratio. Press 3: why the guarantee holds. Press 4: the names the room will meet in tools; this session uses the mSPRT. Press 5: what it means for a dashboard. Johari, Pekelis and Walsh brought the mixture SPRT to A/B testing (course sources). GrowthBook's documentation says its sequential testing uses asymptotic confidence sequences (Waudby-Smith and colleagues), close to the generalised anytime-valid approach Spotify compared. The martingale argument is Ville's inequality; one sentence is enough for this room.</p></aside>
+  <aside class="notes"><p>The heading names the idea. Press 1: what it does not need. Press 2: its statistic, the likelihood ratio. Press 3: why the guarantee holds; Lab 3.2 uses the word martingale. Press 4: the names the room will meet in tools; this session uses the mSPRT. Press 5: what it means for a dashboard. Johari, Pekelis and Walsh brought the mixture SPRT to A/B testing (course sources). GrowthBook's documentation says its sequential testing uses asymptotic confidence sequences (Waudby-Smith and colleagues), close to the generalised anytime-valid approach Spotify compared. The martingale argument is Ville's inequality; one sentence is enough for this room.</p></aside>
 </section>
 
 <section class="slide" id="msprt-formula" data-lo="LO3" data-label="mSPRT">
@@ -169,8 +169,8 @@ stop = lam &gt;= 1 / alpha                     # 20 for alpha = 0.05</code></pre
   <aside class="notes"><p>Lab 3.2, step 1. Read the three lines of code, then one press per input. The formula is for a normal estimate with known variance, which holds well for differences in means at these sizes. GrowthBook parameterises the width as the sample size at which the interval is narrowest; its documentation advises setting it near the sample size at which decisions are usually made.</p></aside>
 </section>
 
-<section class="slide" id="msprt-result" data-lo="LO3" data-label="Its price">
-  <div class="kicker">The price of always valid</div>
+<section class="slide" id="msprt-result" data-lo="LO3" data-label="Two families">
+  <div class="kicker">Two families, one simulator</div>
   <h2>Group sequential against mSPRT, 28 daily looks</h2>
   <table class="t">
     <tr><th>Design, daily looks</th><th class="num">False-positive rate</th><th class="num">Power</th><th class="num">Mean stopping day</th></tr>
@@ -260,7 +260,7 @@ stop = lam &gt;= 1 / alpha                     # 20 for alpha = 0.05</code></pre
   <aside class="notes"><p>Lab 3.3, the customer-randomised test. Press 1: the result: treated orders arrive ten minutes sooner. Numbers from Lab 3.3, full mode, 30 runs (standard deviation between runs 0.14 minutes). Ask the room whether the head of courier operations should roll it out: most will say yes. The next slide is why not.</p></aside>
 </section>
 
-<section class="slide" id="global-vs-naive" data-lo="LO5" data-label="The bias">
+<section class="slide" id="global-vs-naive" data-lo="LO5" data-label="All against none">
   <div class="kicker">All against none</div>
   <h2>Run for everyone, how many minutes does the rule save?</h2>
   <p class="small">The <dfn data-term="global effect|global effects">global effect</dfn> compares everyone on the rule with no one on it.</p>

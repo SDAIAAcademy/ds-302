@@ -66,7 +66,7 @@
   <aside class="notes"><p>Lab 4.1, steps 1 to 3. Press 1: the primary: customers order more. Press 2: latency and cost hold. Press 3: complaints hold. Ask before press 4: and wrong answers about food? Press 4: the harm guardrail fails. Complaint rates are ratio metrics over customers, so Lab 4.1 uses the delta method of Lab 2.3. Escalations to a human agent fell from 19.1% to 11.0%: cheaper, and a wrong answer now reaches more customers with no person in between.</p></aside>
 </section>
 
-<section class="slide" id="novelty" data-lo="LO4" data-label="Novelty">
+<section class="slide" id="novelty" data-lo="LO4" data-label="Week by week">
   <div class="kicker">Week by week</div>
   <h2>The chat assistant's lift in orders, week by week</h2>
   <div class="bars">
@@ -133,8 +133,8 @@
   <aside class="notes"><p>Read the first row: the proxy metric, named here, and the holdout. Press 1: when each answers. Ask before press 2: how can each fail? Press 2: the failures. Press 3: use both. A proxy is also called a surrogate. The chat assistant of this morning is the warning: week-one orders rose 5.8% and the settled effect was near zero, so a week-one proxy would have misled. A team validates a proxy by comparing, over many past tests, the proxy's effect in the test with the long-run effect the holdout reads. A proxy that the feature can move directly, such as clicks on the feature itself, is the weakest kind.</p></aside>
 </section>
 
-<section class="slide" id="harm-overrides" data-lo="LO4" data-label="Harm first">
-  <div class="kicker">Harm first</div>
+<section class="slide" id="harm-overrides" data-lo="LO4" data-label="The rule">
+  <div class="kicker">The written rule</div>
   <h2>T-401's lift is real: what does the written rule say?</h2>
   <div class="flow">
     <div class="step c-coral"><b>1 · Harm guardrail</b>Fails: +0.81 per 1,000, upper bound +1.02</div>
