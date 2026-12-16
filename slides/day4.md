@@ -1,7 +1,7 @@
 ---
 course: "Online Experiments and A/B Testing"
 code: "DS-302"
-version: "2027.4.1"
+version: "2027.5.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -56,7 +56,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 Course map: Day 4 of 4, session 1 of 4
 
-#### [day4#ai-features-differ] An AI feature brings three guardrails a button never needed
+#### [day4#ai-features-differ] What does an AI feature need that a button never did?
 
 *What changes when the treatment is a model*
 
@@ -68,7 +68,7 @@ Course map: Day 4 of 4, session 1 of 4
 
 #### [day4#chat-assistant-test] T-401: an in-app chat assistant replaces the help menu for half the customers
 
-*Lab 4.1 · the case*
+*The chat-assistant test*
 
 - 60,203 customers with the chat assistant, 59,797 with the old help menu, four weeks.
 - Primary: orders per customer over the four weeks.
@@ -77,9 +77,9 @@ Course map: Day 4 of 4, session 1 of 4
 
 - **The written rule.** Stop if the harm guardrail fails. Otherwise launch if the primary interval is above zero and every guardrail holds; iterate if a non-harm guardrail fails.
 
-#### [day4#chat-assistant-results] Customers order more, and wrong answers about food rise
+#### [day4#chat-assistant-results] T-401 against its plan, metric by metric
 
-*Lab 4.1, steps 1 to 3*
+*Four weeks of results*
 
 | Metric | Old help menu | Chat assistant | Against the plan |
 | --- | --- | --- | --- |
@@ -89,9 +89,9 @@ Course map: Day 4 of 4, session 1 of 4
 | Complaints per 1,000 orders | 5.58 | 6.03 | upper bound +0.83: holds |
 | Wrong ingredient or allergen, per 1,000 | 1.34 | 2.15 | upper bound +1.02: **fails** (limit +0.3) |
 
-#### [day4#novelty] The lift fades week by week: novelty, not a settled effect
+#### [day4#novelty] The chat assistant's lift in orders, week by week
 
-*Lab 4.1, step 4*
+*Week by week*
 
 | Item | Value |
 | --- | --- |
@@ -100,23 +100,23 @@ Course map: Day 4 of 4, session 1 of 4
 | Week 3 | +0.5% |
 | Week 4 | -0.5% |
 
-> **What goes wrong.** Reporting the four-week average, +2.1%, as the long-run effect. Weeks 3 and 4 have intervals that include zero.
+> **This is novelty.** Reporting the four-week average, +2.1%, as the long-run effect is the error: weeks 3 and 4 have intervals that include zero.
 
-#### [day4#holdout-idea] A persistent holdout measures what the launches still deliver months later
+#### [day4#holdout-idea] Measure what the launches still deliver months later
 
 *After the launch*
 
-- At the start of a quarter, 10% of customers stay on the current app for six months.
+- At the start of a quarter, 10% of customers stay on the current app for six months: a holdout.
 - Every feature that wins its 14-day test ships to the other 90%.
 - Each month: orders per customer, launched group against holdout, adjusted with the 28 days before the quarter (Lab 2.2).
 
 - **What it answers.** The combined, settled effect of everything launched: after novelty fades, with the features competing for the same orders.
 
-> **The food-delivery marketplace's rules.** Share, length and metric fixed before the quarter. Nobody moves in or out. Harm fixes, such as an allergen checker, reach the holdout too.
+> **The marketplace's rules.** Share, length and metric fixed before the quarter. Nobody moves in or out. Harm fixes, such as an allergen checker, reach the holdout too.
 
-#### [day4#holdout-read] Four test wins add up to +5.0%; the holdout settles below +2%
+#### [day4#holdout-read] Four test wins, then six months of the holdout
 
-*One quarter of launches, read from the holdout*
+*One quarter, read from the holdout*
 
 | Feature, 14-day test | Lift |
 | --- | --- |
@@ -137,9 +137,9 @@ Course map: Day 4 of 4, session 1 of 4
 
 > **Decision.** Report +1.5% (0.6% to 2.4%) as what the quarter delivers, and plan on it, not on +5.0%. Each test answered its own 14-day question; none was wrong.
 
-#### [day4#proxy-or-holdout] A proxy metric answers early; a long-term holdout answers late
+#### [day4#proxy-or-holdout] Two ways to judge a feature beyond its own test
 
-*Seeing past the test*
+*Early or late*
 
 |  | Proxy metric | Long-term holdout |
 | --- | --- | --- |
@@ -149,9 +149,9 @@ Course map: Day 4 of 4, session 1 of 4
 
 > **Use both.** Trust a proxy only where past tests show it moved with the goal. The holdout is how you check.
 
-#### [day4#harm-overrides] The rule says stop, and it would say so with any lift
+#### [day4#harm-overrides] T-401's lift is real: what does the written rule say?
 
-*Lab 4.1, step 5*
+*The written rule*
 
 1. **1 · Harm guardrail** Fails: +0.81 per 1,000, upper bound +1.02
 2. **2 · The rule** Stop, before reading the primary
@@ -197,36 +197,31 @@ Analyse a chat-assistant test with latency, cost and complaint guardrails, check
 
 Course map: Day 4 of 4, session 2 of 4
 
-#### [day4#many-metrics] A scorecard of many metrics is many chances of a false win
+#### [day4#many-metrics] Twelve diagnostic metrics and no real change: how likely is a false win?
 
 *Many metrics*
 
-**46%** chance that at least one of 12 independent diagnostic metrics shows p below 0.05 when nothing changed: 1 - 0.95¹²
+> **Recap.** Running many tests on the same data is multiple comparisons: each extra test adds a chance of a false win.
 
-| Role | How to read it |
-| --- | --- |
-| **Primary** | One, named in advance: no correction |
-| **Guardrails** | Against their written limits |
-| **Diagnostics** | Explain only; correct them if you report them as findings |
+**46%** chance that at least one of 12 independent diagnostic metrics shows p below 0.05 when nothing changed: 1 - 0.95¹²
 
 > **What goes wrong.** "The primary did not move, but four other metrics did." Those four are where false wins hide.
 
-#### [day4#twenty-segments] Twenty cuisine segments, four of them "significant"
+#### [day4#twenty-segments] T-205, cut by twenty cuisine segments
 
-*Lab 4.2 · the case*
+*Twenty cuts*
 
 - T-205 added photos to menus. Overall: a small lift.
-- The team cut the result by the cuisine of each customer's favourite restaurant: 20 segments.
+- After the test, the team cut the result by the cuisine of each customer's favourite restaurant: 20 post-hoc subgroups.
 - Below 0.05: Mandi (p = 0.00001), Coffee (0.001), Indian (0.040, a drop), Desserts (0.049).
 
 **64%** of 20-test analyses with no effect anywhere show at least one p below 0.05; 1.0 false win on average
 
-#### [day4#fwer-vs-fdr] DS-201's two error rates, placed on an experiment's scorecard
+#### [day4#fwer-vs-fdr] Which correction for each part of an experiment's scorecard?
 
-*Recall · DS-201, Thirty districts, many false alarms*
+*Two error rates*
 
-- **Family-wise error: Holm.** The chance of even one false win stays at 5%. For claims where one false win is costly.
-- **False discovery rate: Benjamini-Hochberg.** The expected share of false wins among those reported stays at 5%. For leads, each tested again.
+> **Recap.** Holm holds the family-wise error rate, the chance of any false win, at 5%. Benjamini-Hochberg holds the false discovery rate, the expected share of false wins among those reported.
 
 | On the scorecard | Correction |
 | --- | --- |
@@ -234,9 +229,9 @@ Course map: Day 4 of 4, session 2 of 4
 | Guardrails, read against their written limits | None, or Holm if any breach stops the test |
 | Diagnostics reported as findings; segments | Holm for claims, Benjamini-Hochberg for leads |
 
-#### [day4#what-survives] Two segments survive every correction; two are chance
+#### [day4#what-survives] The four segments under three corrections
 
-*Lab 4.2, steps 3 to 5*
+*What survives*
 
 | Segment | Difference | p | Bonferroni | Holm | Benjamini-Hochberg |
 | --- | --- | --- | --- | --- | --- |
@@ -247,9 +242,9 @@ Course map: Day 4 of 4, session 2 of 4
 
 > **What a survivor earns.** A new test, pre-registered on that segment. Not a launch.
 
-#### [day4#segment-alarms] Twenty segments watched for harm raise a false alarm in every second test
+#### [day4#segment-alarms] Twenty segments watched for harm: how often does a false alarm sound?
 
-*Lab 4.2, worked*
+*Harm alarms, worked*
 
 1. The team adds an alarm: any segment that drops with p below 0.05.
 2. With no effect anywhere, Lab 4.2's simulation finds 1.0 false win per twenty tests.
@@ -308,9 +303,9 @@ Course map: Day 4 of 4, session 3 of 4
 
 > **Takeaway.** The rule that decided is the pre-registered one, applied literally.
 
-#### [day4#t101-numbers] T-101: a clear lift, and latency beyond the limit
+#### [day4#t101-numbers] T-101: the effect, then each guardrail
 
-*Lab 4.3, steps 2 and 3*
+*T-101's numbers*
 
 **+3.5%** orders per triggered customer, +0.226 (95% interval 0.179 to 0.273), adjusted with 28 pre-period days
 
@@ -321,9 +316,9 @@ Course map: Day 4 of 4, session 3 of 4
 | Complaints per 1,000, upper bound | +0.36 | at most 1.0: holds |
 | Revenue, lower bound, relative | +1.6% | at least -1%: holds |
 
-#### [day4#t101-in-orders] +0.226 orders per customer means about 19,000 more orders every 28 days
+#### [day4#t101-in-orders] +0.226 orders per customer: how many orders is that?
 
-*Lab 4.3, worked*
+*In orders, worked*
 
 1. 85,080 of the 200,000 assigned customers searched: they are the triggered customers.
 2. Each of them placed 0.226 more orders over 28 days, interval 0.179 to 0.273.
@@ -333,9 +328,9 @@ Course map: Day 4 of 4, session 3 of 4
 
 > **For the page.** A manager plans in orders and in percent. Give both, each with its interval.
 
-#### [day4#t101-decision] The rule says iterate: a non-harm guardrail failed
+#### [day4#t101-decision] What does the written rule say for T-101?
 
-*Lab 4.3, step 4*
+*The decision*
 
 ```python
 # file: decide()
@@ -353,7 +348,7 @@ return "launch" if all_hold else "iterate"
 
 #### [day4#t101-page-opening] The page's first three sentences carry the decision, the reason and the rule
 
-*Lab 4.3, worked*
+*The opening, worked*
 
 - "**Decision: iterate.** The AI ranking raises orders among customers who search, but it slows the search screen beyond the limit we set before the test: p95 latency is 405 ms worse against a limit of 300 ms. The pre-registered rule says iterate: fix the latency, then confirm with a short test."
 
@@ -411,28 +406,28 @@ Course map: Day 4 of 4, session 4 of 4
 
 > **Why this order.** A fault early in the list makes every later number suspect.
 
-#### [day4#w1-w2] W1 fails on the split; W2 fails on the timing
+#### [day4#w1-w2] W1 and W2: where does each fail?
 
-*Lab 4.4, steps 2 and 3*
+*The first two write-ups*
 
-- **W1 · One-tap reorder banner.** +2.1%, interval 0.9% to 3.3%. Users 50,912 against 49,088: chi-square p = 8 × 10⁻⁹. **Iterate:** find the cause, rerun.
-- **W2 · Dish of the day carousel.** Stopped on day 9 at z = 2.19; the planned boundary there was 3.47. The planned day-28 analysis: z = 0.27. **Stop:** no effect.
+- **W1 · One-tap reorder banner.** +2.1%, interval 0.9% to 3.3%. Users 50,912 against 49,088. Chi-square p = 8 × 10⁻⁹. **Iterate:** find the cause, rerun.
+- **W2 · Dish of the day carousel.** Stopped on day 9 at z = 2.19. The planned boundary there was 3.47. The planned day-28 analysis: z = 0.27. **Stop:** no effect.
 
-#### [day4#w1-by-hand] W1's sample ratio check by hand gives p = 8 × 10⁻⁹
+#### [day4#w1-by-hand] W1's sample ratio check, by hand
 
-*Lab 4.4, worked*
+*W1, worked*
 
 1. W1 planned a 50/50 split of 100,000 users: 50,000 expected in each arm.
 2. It observed 50,912 and 49,088. Each arm is 912 away from its expected count.
 3. Chi-square: 912² / 50,000 + 912² / 50,000 = 16.6 + 16.6 = 33.3.
-4. With one degree of freedom, 33.3 gives p = 8 × 10⁻⁹.
+4. For a chi-square test on two counts, 33.3 gives p = 8 × 10⁻⁹.
 5. A gap of under 1% of users is still far beyond chance at this size.
 
 > **So.** W1's clean interval cannot repair a broken split. Iterate: find the cause, then run again.
 
-#### [day4#w5-harm-interval] W5's whole earnings interval lies beyond the limit, so the board stops it
+#### [day4#w5-harm-interval] W5: courier earnings against the harm limit
 
-*Lab 4.4 stretch, worked*
+*W5, worked*
 
 1. The harm guardrail: courier earnings per online hour may fall by at most 2%.
 2. W5 reports -4.2%, with a 95% interval from -5.9% to -2.5%.
@@ -444,7 +439,7 @@ Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#choose-capstone] Choose the capstone change, knowing what 28 days can detect
 
-*Lab 4.4, step 5*
+*Your capstone*
 
 | Change | Customers | Detectable lift, raw | With pre-period |
 | --- | --- | --- | --- |

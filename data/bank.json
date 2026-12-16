@@ -6,7 +6,7 @@
     "code": "DS-302",
     "title": "Online Experiments and A/B Testing",
     "lang": "en",
-    "version": "2027.4.1"
+    "version": "2027.5.0"
   },
   "questions": [
     {
@@ -47,7 +47,7 @@
         "Report the lift: the arms are large and the gap is only 1.2%",
         "Reweight the treatment arm up to 50% and report the adjusted lift",
         "Report no result, find where users are lost, fix it and rerun",
-        "Correct both p-values for multiple testing and report what survives"
+        "Correct both p-values for the number of tests and report what survives"
       ],
       "correct": [
         2
@@ -57,7 +57,7 @@
         "Thinks a mismatch only costs a little precision; the missing users can create the whole lift",
         "Assumes reweighting can restore randomisation; it cannot recover who was lost or why",
         "",
-        "Treats the sample ratio check as one more metric to correct for multiplicity, not as a test of the experiment itself"
+        "Treats the sample ratio check as one more metric to correct for the number of tests, not as a test of the experiment itself"
       ],
       "lo": [
         "LO6"
@@ -134,8 +134,8 @@
       "type": "single",
       "prompt": "The analyst receives the results of a 28-day test with a 4% lift on the primary metric, all guardrails green. Which check comes first, before reading any of it?",
       "options": [
-        "Regression adjustment, to narrow the interval",
-        "A false discovery correction over the segments",
+        "Adjusting for pre-period behaviour, to narrow the interval",
+        "A correction for testing many segments",
         "The sample ratio check on the assignment counts",
         "A power calculation for the observed effect"
       ],
@@ -344,7 +344,7 @@
       "options": [
         "A fixed test at alpha = 0.01",
         "A group sequential test with daily looks",
-        "A Bonferroni correction over the expected number of looks",
+        "A Bonferroni correction: 5% divided by the expected number of looks",
         "An always-valid test such as mSPRT"
       ],
       "correct": [

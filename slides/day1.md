@@ -1,7 +1,7 @@
 ---
 course: "Online Experiments and A/B Testing"
 code: "DS-302"
-version: "2027.4.1"
+version: "2027.5.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -32,6 +32,10 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **Session 3 · Metrics for AI features**: A primary metric that measures the goal, and guardrails for what an AI feature adds: latency, cost and harm
 - **Session 4 · Sizing tests on heavy-tailed metrics**: Sample size from the coefficient of variation and by simulation on the real distribution, for the triggered population
 
+#### [day1#course-map] The course at a glance
+
+*Online Experiments and A/B Testing*
+
 #### [day1#setup-check] One notebook proves your machine is ready
 
 *Before the first lab*
@@ -45,7 +49,7 @@ uv run jupyter lab
 
 In Colab, open the notebook from the course page: its first cell clones the repository and installs the libraries.
 
-- **Nothing to download**: no model, no dataset. The data of the case organisation, a food-delivery marketplace, is generated on your machine with fixed seeds.
+- **Nothing to download**: no model, no dataset. The data of the case organisation, a food-delivery marketplace, is generated on your machine, the same on every run.
 - **No key**: no lab calls a hosted model; the chat-assistant test of Day 4 is analysed from its logs.
 - **Quick mode**: `DS302_QUICK=1` uses 30,000 customers in place of 200,000. The slides quote full mode.
 
@@ -57,7 +61,18 @@ In Colab, open the notebook from the course page: its first cell clones the repo
 - **Two AI features.** AI-ranked search (test T-101) and an in-app chat assistant (T-401). Each adds latency, cost and new ways to harm.
 - **The people.** The head of experimentation chairs the review board. The search product manager owns search. The head of courier operations runs couriers. The data protection officer protects data. You are the analyst.
 
-All data is synthetic, generated with fixed seeds: about two million orders over 28 pre-period and 28 test days.
+All data is synthetic: about two million orders over 28 test days and the 28 days before them, the pre-period.
+
+#### [day1#course-assumes] What this course assumes
+
+*Refresher*
+
+- An A/B test randomly splits units into two arms: control keeps the current version, treatment gets the change.
+- Variance is the mean squared distance from the mean; its square root is the standard deviation (SD).
+- An estimate's standard error is its typical miss from sample to sample; ± 1.96 of them gives a 95% interval.
+- A p-value is the chance of a gap at least this large if the change did nothing; below the significance level alpha, usually 0.05, it is significant.
+- Power: the chance a test detects a true effect of a given size; 80% is usual.
+- An estimate has bias when it misses the truth on average, however large the test.
 
 ### Session 1: Assignment, exposure and triggering
 
@@ -73,26 +88,30 @@ Course map: Day 1 of 4, session 1 of 4
 
 #### [day1#three-events] Every test log records three different events
 
-*Assignment is not exposure*
+*Who was in the test*
 
 1. **1 · Eligible** Active in the last 90 days: all 200,000 customers
-2. **2 · Assigned** Day 0: a variant for each customer, 50/50
-3. **3 · Exposed** At the first search: the only moment the ranking can matter
+2. **2 · Assigned** Day 0: an arm for each customer, 50/50
+3. **3 · Exposed** Reached the point where the change can matter: the first search
 
 > **Triggering.** Analyse the customers whose exposure condition held, in both arms. The others can only add noise.
 
-#### [day1#counterfactual-logging] Log the trigger in control, where nothing visible happens
+#### [day1#counterfactual-logging] Which control customers do the triggered ones compare with?
 
-*The control group must be triggered too*
+*Triggering the control arm*
 
-- **Wrong.** Triggered treatment customers compared with all control customers. The groups differ in who they are: searchers order more.
-- **Right.** Control logs "would have seen the AI ranking" at the same moment. Both arms are cut by the same rule, so randomisation still holds inside the cut.
+- **Wrong.** Triggered treatment customers against all control customers: the groups differ, as searchers order more.
+- **Right.** Control logs "would have seen the AI ranking" at the same moment: counterfactual logging. Both arms are cut by one rule, so randomisation holds inside it.
 
-> **The trigger must not depend on the treatment.** A search happens before the ranking is shown, so the rule is safe. "Clicked a result" would not be.
+> **The trigger must not depend on the treatment.** A search comes before the ranking, so it is safe. "Clicked a result" would not be.
+
+> **Recap.** A chi-square test compares observed counts with the counts a claim predicts, such as a 50/50 plan or equal rates in both arms.
+
+Lab 1.1 runs one on the trigger counts: 42.45% of control, 42.63% of treatment, p = 0.40.
 
 #### [day1#exposure-sql] Exposure is one left join and a minimum
 
-*Lab 1.1, step 2*
+*Exposure in SQL*
 
 ```sql
 -- file: exposure.sql
@@ -107,16 +126,16 @@ left join (select customer_id, min(day) as exposed_day
 - **Left join**: a customer who never searched stays, with a NULL exposure day.
 - The same pattern counts orders per customer: `coalesce(o.orders, 0)` keeps the customers who did not order.
 
-#### [day1#diluted-vs-triggered] The triggered lift is nearly twice the diluted one
+#### [day1#diluted-vs-triggered] The same difference, over everyone assigned and over the triggered
 
-*Measured in Lab 1.1, full mode*
+*One test, two populations*
 
 | Population | Customers | Orders per customer, difference | 95% interval | Relative |
 | --- | --- | --- | --- | --- |
-| All assigned (diluted) | 200,000 | +0.104 | +0.049 to +0.159 | +2.0% |
+| All assigned | 200,000 | +0.104 | +0.049 to +0.159 | +2.0% |
 | Triggered | 85,080 | +0.253 | +0.163 to +0.343 | +3.9% |
 
-> **Dilution.** Overall difference ≈ triggered difference × trigger rate: 0.253 × 0.425 = 0.108, against 0.104 measured.
+> **Dilution.** The overall difference is about the triggered one times the trigger rate: 0.253 × 0.425 = 0.108, against 0.104 measured.
 
 #### [day1#dilution-formula] Untriggered customers add variance and no signal
 
@@ -124,7 +143,7 @@ left join (select customer_id, min(day) as exposed_day
 
 - The effect shrinks by the trigger rate, here 0.425.
 - The noise does not shrink: 57% of the customers still vary.
-- Shrinking the effect to 0.425 of its size multiplies the customers needed by 1 / 0.425² ≈ 5.5; the assigned population is only 1 / 0.425 ≈ 2.4 times the triggered one.
+- Shrinking the effect to 0.425 of its size multiplies the customers needed by 1 / 0.425² ≈ 5.5. The assigned population is only 1 / 0.425 ≈ 2.4 times the triggered one.
 
 **5.5 vs 3.7** standard errors from zero: triggered against diluted (Lab 1.1)
 
@@ -166,20 +185,19 @@ Trace assignment and exposure in SQL and compare the triggered effect with the d
 
 Course map: Day 1 of 4, session 2 of 4
 
-#### [day1#srm-what] A split that differs from its plan voids the result
+#### [day1#srm-what] T-203 planned a 50/50 split and got 49.4%
 
 *The first check on every test*
 
-- Planned 50/50; observed 50,221 control and 49,028 treatment in T-203.
+- Observed: 50,221 control and 49,028 treatment users.
 - A chi-square test against the plan: p = 0.00015.
-- DS-205 checked the counts once. Here the check is a gate on every test.
-- The missing users were not missing at random: the arms no longer compare.
+- A split that differs from its plan is a sample ratio mismatch (SRM). The missing users were not missing at random: the arms no longer compare.
 
-**49.4%** treatment share in T-203: small to the eye, decisive to the test
+**49.4%** treatment share in T-203, against 50% planned
 
 > **Never read the metrics of a test that fails this check.** Find the cause first.
 
-#### [day1#srm-causes] Most mismatches come from what happens after assignment
+#### [day1#srm-causes] Three ways an arm loses users
 
 *Where mismatches come from*
 
@@ -187,11 +205,11 @@ Course map: Day 1 of 4, session 2 of 4
 - **Filtered.** A bot filter or a data-quality rule removes more users from one arm.
 - **Redirected.** A treatment that redirects or reloads assigns some users twice or not at all.
 
-Diagnose by splitting the counts by every dimension that could lose users unevenly: platform, build, day, browser.
+All three happen after assignment. Diagnose by splitting the counts by every dimension that could lose users unevenly: platform, build, day, browser.
 
-#### [day1#srm-by-build] One Android build loses one treatment user in seven
+#### [day1#srm-by-build] T-203's treatment share, build by build
 
-*Lab 1.2, step 3*
+*Finding the cause*
 
 | Item | Value |
 | --- | --- |
@@ -203,25 +221,29 @@ Diagnose by splitting the counts by every dimension that could lose users uneven
 
 Treatment share of T-203 users by app build, 14 days.
 
+Build 7.4 loses about one treatment user in seven.
+
 #### [day1#aa-tests] Reshuffle real data to measure the false-win rate you really have
 
-*A/A tests*
+*Calibrating the analysis*
 
 1. Take 28 days of pre-period revenue per customer.
-2. Split the customers at random into two halves.
+2. Split the customers at random into two halves. Nothing differs between them: an A/A test.
 3. Run the analysis you plan to use. Record p.
-4. Repeat 500 times. Count p below 0.05.
+4. Repeat 500 times. Count p below 0.05: each is a false win, also called a false positive.
 
-**5.8%** false wins over 500 reshuffles (expected 5% ± 1.9)
+> **Recap.** A t-test compares two means; Welch's version allows unequal spreads.
 
-- The customer-level Welch test is calibrated on the marketplace's heavy-tailed revenue.
+**5.8%** false wins over 500 reshuffles, Welch t-test per customer (expected 5% ± 1.9)
 
-#### [day1#novelty] A new feature can win because it is new
+- Run per customer, the test is calibrated on this revenue, giant orders and all.
+
+#### [day1#novelty] A lift can change over the weeks of a test
 
 *A trust problem in time*
 
-- **Novelty**: customers try the change because it is different; the lift fades.
-- **Primacy**: customers used to the old version resist; the lift grows.
+- Customers try the change because it is different, and the lift fades: a novelty effect.
+- Customers used to the old version resist at first, and the lift grows: a primacy effect.
 - Check the effect by week since first exposure, not only in total.
 
 - **Day 4.** The chat assistant lifts orders by 5.8% in week one and by nothing measurable in week four. Lab 4.1 measures it.
@@ -235,7 +257,7 @@ Treatment share of T-203 users by app build, 14 days.
 - A. Report the lift: the arms are large and the gap is only 1.2%
 - B. Reweight the treatment arm up to 50% and report the adjusted lift
 - C. Report no result, find where users are lost, fix it and rerun
-- D. Correct both p-values for multiple testing and report what survives
+- D. Correct both p-values for the number of tests and report what survives
 
 #### [day1#lab-1-2] Sample ratio and A/A checks
 
@@ -264,9 +286,11 @@ Run A/A and sample ratio checks on three tests and name the faulty one, then fin
 
 Course map: Day 1 of 4, session 3 of 4
 
-#### [day1#primary-vs-guardrail] One primary metric decides; guardrails can only veto
+#### [day1#primary-vs-guardrail] Three roles a metric can play in a test
 
 *Metric roles*
+
+> **Recap.** The primary metric decides the test; a guardrail is a metric with a limit the change must not cross.
 
 | Role | Question it answers | T-101 example |
 | --- | --- | --- |
@@ -276,26 +300,26 @@ Course map: Day 1 of 4, session 3 of 4
 
 > **A guardrail is not a second primary.** A guardrail that "improved" does not rescue a primary that did not move.
 
-#### [day1#ai-adds-three] A model call adds latency, cost and new harms
+#### [day1#ai-adds-three] What does a model call add to every search?
 
 *What an AI feature adds*
 
-- **Latency.** Every search waits for the model. Measure the tail: p95, not the mean.
+- **Latency.** Every search waits for the model. Measure the tail: the 95th percentile (p95), not the mean.
 - **Cost.** A price per call, paid on every search, forever. Measure per 1,000 searches.
 - **Harm.** Wrong or unavailable items ranked first, unsafe answers, unfair exposure. Measure complaints and flags.
 
 The SDAIA Generative AI Guidelines ask that the risks of a generative feature be assessed and monitored; a harm guardrail is how a test does it.
 
-#### [day1#ramp-baselines] The ramp shows latency and cost at once, not the effect
+#### [day1#ramp-baselines] Seven days on 5% of searches: what can they show?
 
-*Lab 1.3, step 1: the 7-day ramp*
+*Before the test*
 
-|  | p50 latency | p95 latency | Cost per 1,000 searches |
+|  | Median latency | p95 latency | Cost per 1,000 searches (Saudi riyals, SAR) |
 | --- | --- | --- | --- |
 | Keyword ranking | 379 ms | 676 ms | SAR 0.2 |
 | AI ranking | 543 ms | 1,095 ms | SAR 5.8 |
 
-5% of searches on the AI ranking for seven days: about 6,000 searches. Too few to see a 2% change in orders; plenty to see a 400 ms tail.
+This small first rollout is a ramp: about 6,000 searches. Too few to see a 2% change in orders; plenty to see a 400 ms tail.
 
 #### [day1#guardrail-spec] A guardrail is a metric, a direction and a number, written before the test
 
@@ -311,14 +335,16 @@ The SDAIA Generative AI Guidelines ask that the risks of a generative feature be
  "kind": "harm", "direction": "at most", "threshold": 1.0, "harm": true}
 ```
 
+> **Recap.** Writing the analysis rules down before the test starts is pre-registration; a result cannot then choose its own rules.
+
 > **Harm guardrails use the interval.** The upper bound must stay under the line: "no evidence of harm" is not enough.
 
 #### [day1#purpose-limitation] A test may read only the data its purpose needs
 
-*Lab 1.3, step 4*
+*Which data a test may read*
 
-- The **Personal Data Protection Law** lets a controller process personal data for the purposes it was collected for, and asks that it be limited to the minimum necessary.
-- The **NDMO Data Classification Policy** has four levels: Top Secret, Secret, Restricted, Public. The level sets how data is protected, not whether this use is allowed.
+- The **Personal Data Protection Law** lets a controller process personal data for the purposes it was collected for (purpose limitation), and asks that it be limited to the minimum necessary.
+- The **Data Classification Policy** of the National Data Management Office (NDMO) has four levels: Top Secret, Secret, Restricted, Public. The level sets how data is protected, not whether this use is allowed.
 
 | Field | Use in T-101? |
 | --- | --- |
@@ -365,33 +391,29 @@ Define a primary metric and latency, cost and harm guardrails for the AI-ranked 
 
 Course map: Day 1 of 4, session 4 of 4
 
-#### [day1#power-recap] Sample size grows with the variance and with one over the effect squared
+#### [day1#heavy-tail] Mean against median: 28 days of revenue per searching customer
 
-*Recall from DS-205*
-
-```python
-# file: formula
-n_per_arm = 2 * (z_0.975 + z_0.80)**2 * sd**2 / delta**2
-          = 2 * 7.85 * sd**2 / delta**2
-```
-
-- DS-205 sized tests with this formula. It is not re-taught here.
-- This session asks what a heavy tail does to sigma, the standard deviation.
-- Day 2 is about making sigma smaller.
-
-#### [day1#heavy-tail] Revenue per customer has a long tail of group orders
-
-*Lab 1.4, step 1*
+*Revenue per customer*
 
 - **511** mean SAR, 28 days, customers who search
 - **295** median SAR
 - **9.4%** of revenue from the top 1% of customers
 
-Standard deviation 747 SAR, largest customer 31,104 SAR: catering and group orders, about one order in a hundred.
+Standard deviation 747 SAR, largest customer 31,104 SAR: catering and group orders, about one order in a hundred. A few values far from the rest make a heavy tail.
 
-#### [day1#cv-decides] For a relative lift, the coefficient of variation sets the size
+#### [day1#power-recap] The tail reaches the sample size through the standard deviation
 
-*Lab 1.4, step 2*
+*What the tail costs*
+
+> **Recap.** For 80% power in a two-sided test at 5% (a gap either way counts), each arm needs 2 × 7.85 × SD² / delta² units to detect a difference delta.
+
+- The size grows with the SD squared: double the SD, four times the customers.
+- Revenue's few giant orders inflate its SD: 747 SAR on a mean of 511.
+- Day 2 is about making the SD smaller.
+
+#### [day1#cv-decides] For a relative lift, the coefficient of variation, SD over the mean, sets the size
+
+*Relative lift*
 
 ```python
 # file: formula, relative lift
@@ -419,11 +441,11 @@ power = hits / sims
 ```
 
 - Keeps the real distribution, tail included.
-- Works for any analysis: capping, triggering, a sequential plan, a ratio metric.
+- Works for any analysis the test will use, including those of Days 2 and 3.
 
-#### [day1#formula-vs-sim] At 84,000 per arm the formula and the simulation agree
+#### [day1#formula-vs-sim] Simulated power and the formula, size by size
 
-*Lab 1.4, full mode, 400 simulations*
+*Formula against simulation*
 
 | Customers per arm | Simulated power | Formula |
 | --- | --- | --- |
@@ -432,11 +454,13 @@ power = hits / sims
 | 83,699 | 0.77 | 0.80 |
 | 104,623 | 0.85 | 0.88 |
 
-> **What the formula hides.** Its standard deviation came from one sample: the next slide shows how much that matters.
+They agree because means of tens of thousands of values are close to a bell curve: the central limit theorem.
 
-#### [day1#small-sample-sd] A size computed from 2,000 customers is usually too small
+> **What the formula hides.** Its SD came from one sample. How much does that matter?
 
-*Lab 1.4, step 4*
+#### [day1#small-sample-sd] Sizing from 2,000 customers instead of 85,080
+
+*A size from a small sample*
 
 | Sized from | Customers per arm |
 | --- | --- |
@@ -451,16 +475,16 @@ power = hits / sims
 
 > **So:** size a heavy-tailed metric on the longest history you have, and check it by simulation.
 
-#### [day1#traffic] Revenue needs twice the traffic of orders for the same 2% lift
+#### [day1#traffic] Days of traffic for a 2% lift, metric by metric
 
-*Lab 1.4, step 5*
+*Weeks of traffic*
 
 | Item | Value |
 | --- | --- |
 | Revenue per customer | 83,699 per arm, about 55 days |
 | Orders per customer | 41,480 per arm, about 27 days |
 
-> **So T-101 runs 28 days on orders per triggered customer.** Revenue becomes a guardrail with a one-sided limit.
+> **So T-101 runs 28 days on orders per triggered customer.** Revenue becomes a guardrail with a lower limit.
 
 #### [day1#check-cv] Which primary metric is cheaper to test?
 
@@ -500,6 +524,6 @@ Size the search test from the coefficient of variation, check it by simulation o
 
 *Day 2*
 
-- Capping the tail, and what it changes in the estimate
+- Limiting the few giant orders, and what that changes in the estimate
 - Pre-period data that removes most of the noise
-- Intervals for ratio metrics that respect the customer
+- Intervals for metrics such as orders per session that respect the customer

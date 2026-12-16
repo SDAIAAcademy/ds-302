@@ -1,7 +1,7 @@
 ---
 course: "Online Experiments and A/B Testing"
 code: "DS-302"
-version: "2027.4.1"
+version: "2027.5.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -55,22 +55,21 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 Course map: Day 3 of 4, session 1 of 4
 
-#### [day3#peeking-cost] Stopping at the first p below 0.05 gives 28% false wins
+#### [day3#peeking-cost] Stop at the first p below 0.05: how many false wins?
 
-*Recall from DS-205 · Lab 3.1, step 1*
+*Looking every day*
+
+> **Recap.** Peeking, also called optional stopping, is checking a running test and stopping as soon as p falls below 0.05.
 
 **28.1%** of 4,000 simulated tests with no effect cross 1.96 on at least one of 28 daily looks
 
 - Each look is another chance for noise to cross the line.
 - The daily z values are correlated, so the rate is not 1 - 0.95²⁸, but it is still far above 5%.
 - The fixed test, one look on day 28: 5.3%.
-- DS-205 measured this and banned the daily look. Today keeps the looks and repairs the error rate.
-
-In plain words: a |z| above 1.96 means p below 0.05.
 
 #### [day3#alpha-spending] Spend the 5% across the looks, on a schedule fixed in advance
 
-*The idea*
+*A plan for the looks*
 
 ```python
 # file: Lan-DeMets, O'Brien-Fleming type
@@ -88,11 +87,11 @@ def obf(t, alpha=0.05):   # t: share of the plan
 
 Almost nothing early, when the data is thin; nearly all at the end.
 
-> **Three terms.** **Alpha spending** shares the 5% among the looks. A **spending function** sets each share; O'Brien-Fleming is one type. Its input t, the **information fraction**, is the share of planned data seen: day 14 of 28 is 0.5.
+> **The names.** A group sequential test shares the 5% among planned looks: alpha spending. A spending function sets each share; O'Brien-Fleming is one type. Its input t, the information fraction, is the share of planned data seen: day 14 of 28 is 0.5.
 
-#### [day3#boundaries-by-simulation] Compute each day's boundary by simulation
+#### [day3#boundaries-by-simulation] Compute each day's stopping threshold by simulation
 
-*Lab 3.1, step 3*
+*Each day's threshold*
 
 1. Simulate 40,000 tests with no effect.
 2. At day k, among tests not yet stopped, find the |z| that stops exactly the alpha spent at day k, as a share of all tests.
@@ -105,11 +104,11 @@ Almost nothing early, when the data is thin; nearly all at the end.
 | Day 21 | 2.44 |
 | Day 28 | 2.14 |
 
-> **In plain words.** A **boundary** is the |z| a test must pass on that day to stop and declare a win. Day 28 needs 2.14, not 1.96, because earlier looks used some alpha.
+> **In plain words.** A boundary is the |z| a test must pass on that day to stop and declare a win. Day 28 needs 2.14, not 1.96, because earlier looks used some alpha.
 
-#### [day3#spending-by-hand] Day 14 may spend only 0.0016 of the 5%, so its boundary is 2.91
+#### [day3#spending-by-hand] How much of the 5% may the look on day 14 spend?
 
-*Lab 3.1, worked*
+*One look, worked*
 
 1. Day 14 of 28 gives t = 0.5. Divide 1.96 by √0.5: 2.77.
 2. Both tails beyond 2.77 hold 0.0056. That is all the alpha spent by day 14.
@@ -119,9 +118,9 @@ Almost nothing early, when the data is thin; nearly all at the end.
 
 > **In plain words.** Each look gets a small, fixed share of the 5%. A small share means a high boundary.
 
-#### [day3#gst-result] Five percent false wins, nearly the same power, a week saved
+#### [day3#gst-result] Fixed, peeking and group sequential: false wins, power and stopping day
 
-*Lab 3.1, full mode, fresh simulations*
+*Three designs, fresh simulations*
 
 | Design | False-positive rate | Power, true lift 1.6% | Mean stopping day |
 | --- | --- | --- | --- |
@@ -184,16 +183,16 @@ Course map: Day 3 of 4, session 2 of 4
 *The other family*
 
 - No plan of looks, no maximum duration.
-- Its statistic is a likelihood ratio averaged over possible effects; under no effect it never drifts upward on average.
-- So the chance it ever reaches 1 / alpha is at most alpha.
+- Its statistic is a likelihood ratio, how likely the data are with an effect against without one, averaged over possible effects.
+- Under no effect, its expected next value, given the looks so far, equals its current value, and it starts at 1: a martingale, so the chance it ever reaches 1 / alpha is at most alpha.
 
 - **Names you will meet.** mixture sequential probability ratio test (mSPRT), confidence sequences, anytime-valid inference.
 
-> **In plain words.** A likelihood ratio compares how likely the data are with an effect and without one. An **always-valid p-value** may be read at every look. Stopping when it falls below 0.05 keeps false wins at or below 5%.
+> **In plain words.** An always-valid p-value may be read at every look. Stopping when it falls below 0.05 keeps false wins at or below 5%.
 
 #### [day3#msprt-formula] The mSPRT statistic needs the estimate, its variance and a width
 
-*Lab 3.2, step 1*
+*The mSPRT in code*
 
 ```python
 # file: msprt
@@ -206,9 +205,9 @@ stop = lam >= 1 / alpha                     # 20 for alpha = 0.05
 - **tau**, the mixture width, says which effects the test is tuned to: here 0.08 orders, the effect we hope for.
 - Platforms expose it as a tuning parameter; GrowthBook's default is 5,000 observations.
 
-#### [day3#msprt-result] Always valid, and far less powerful on a 28-day test
+#### [day3#msprt-result] Group sequential against mSPRT, 28 daily looks
 
-*Lab 3.2, full mode*
+*Two families, one simulator*
 
 | Design, daily looks | False-positive rate | Power | Mean stopping day |
 | --- | --- | --- | --- |
@@ -219,9 +218,9 @@ stop = lam >= 1 / alpha                     # 20 for alpha = 0.05
 
 The always-valid test spends far less than its 5%: it is built to stay valid beyond day 28 too. That unused alpha is the power it gives up.
 
-#### [day3#msprt-day28-worked] On day 28 the hoped-for effect stops the group sequential test, not the mSPRT
+#### [day3#msprt-day28-worked] Day 28, the hoped-for effect: which test stops?
 
-*Lab 3.2, worked*
+*Day 28, worked*
 
 1. Day 28: 84,000 customers per arm, standard deviation 6.0, so se = 0.029.
 2. Suppose the estimate is exactly the hoped-for effect, 0.08 orders: z = 2.73.
@@ -251,7 +250,7 @@ The always-valid test spends far less than its 5%: it is built to stay valid bey
 
 - A. A fixed test at alpha = 0.01
 - B. A group sequential test with daily looks
-- C. A Bonferroni correction over the expected number of looks
+- C. A Bonferroni correction: 5% divided by the expected number of looks
 - D. An always-valid test such as mSPRT
 
 #### [day3#lab-3-2] An always-valid test on the same simulator
@@ -281,30 +280,34 @@ Run an always-valid sequential test on the same simulator and compare its error 
 
 Course map: Day 3 of 4, session 3 of 4
 
-#### [day3#shared-couriers] In a marketplace, one customer's treatment changes another's outcome
+#### [day3#shared-couriers] In a marketplace, treated and control orders wait for the same couriers
 
-*Interference*
+*Shared couriers*
+
+> **Recap.** Interference: one unit's treatment changes another unit's outcome.
 
 1. **Treated order** Goes to the next free courier first
 2. **Same couriers** Busy with treated orders
 3. **Control order** Waits longer than it would without the test
 
-This is **interference**. It appears whenever units share a limited resource: couriers, kitchen capacity, a budget, stock.
+It appears whenever units share a limited resource: couriers, kitchen capacity, a budget, stock.
 
-> **No interference is an assumption.** A randomised comparison is unbiased only if a unit's outcome depends on its own treatment alone. Its name is SUTVA, the stable unit treatment value assumption.
+> **No interference is an assumption.** A randomised comparison is unbiased only if a unit's outcome depends on its own treatment alone: the stable unit treatment value assumption (SUTVA).
 
-#### [day3#naive-dispatch] T-301 says treated orders arrive ten minutes sooner
+#### [day3#naive-dispatch] T-301: half the customers on a new dispatch rule
 
-*Lab 3.3, the customer-randomised test*
+*The customer-randomised test*
 
 - **-10.4 min** delivery time, treated minus control, mean of 30 simulated runs
 - **+4.4 points** conversion, orders per session
 
 Six cities, 14 operating hours a day, 14 days. Half the customers on the new dispatch rule.
 
-#### [day3#global-vs-naive] Run for everyone, the rule saves 1.8 minutes, not 10.4
+#### [day3#global-vs-naive] Run for everyone, how many minutes does the rule save?
 
-*Lab 3.3, step 4*
+*All against none*
+
+The global effect compares everyone on the rule with no one on it.
 
 | Item | Value |
 | --- | --- |
@@ -314,11 +317,11 @@ Six cities, 14 operating hours a day, 14 days. Half the customers on the new dis
 
 Conversion: +4.4 points naive, +0.7 global. The naive test overstates the delivery gain 5.8 times.
 
-> **In plain words.** The **global effect** compares everyone on the rule with no one on it. Priority creates no couriers: it moves waiting from control orders to treated ones.
+> **In plain words.** Priority creates no couriers: it moves waiting from control orders to treated ones.
 
-#### [day3#naive-decomposed] The 10.4 minutes are 1.8 real minutes and 8.6 minutes of moved waiting
+#### [day3#naive-decomposed] Where do the 10.4 minutes come from?
 
-*Lab 3.3, worked*
+*The 10.4 minutes, worked*
 
 1. No order on the rule: 33.65 minutes from order to door. Every order: 31.87.
 2. The real gain, from batching, is 33.65 - 31.87 = 1.78 minutes.
@@ -330,7 +333,7 @@ Conversion: +4.4 points naive, +0.7 global. The naive test overstates the delive
 
 #### [day3#memo-part1] The memo states the claim, the real effect and why they differ
 
-*LO5's evidence, first half*
+*The memo, first half*
 
 - "The customer-randomised test showed treated orders arriving 10.4 minutes sooner. Run for everyone, the simulator gives a gain of only 1.8 minutes. The test overstated the gain by 8.6 minutes because treated and control customers share couriers: the rule moved waiting from control orders to treated ones."
 
@@ -374,20 +377,22 @@ Measure the bias of a customer-randomised dispatch test in the marketplace simul
 
 Course map: Day 3 of 4, session 4 of 4
 
-#### [day3#randomise-the-cluster] Randomise what shares the couriers: the city-hour
+#### [day3#randomise-the-cluster] Randomise what shares the couriers
 
-*The fix: randomise in time*
+*Choosing the unit*
 
-- **Recall: cluster randomisation.** DS-205 put whole groups on one arm. Here that means whole cities: six units, hopeless power.
-- **Switchback.** Each city switches between rules hour by hour, at random: 6 cities × 14 hours × 14 days = 1,176 blocks.
+> **Recap.** Cluster randomisation puts whole groups of units on one arm.
 
-A **block** is one city in one hour. Inside a block every order has the same rule, so nobody jumps a queue of the other arm.
+- **Whole cities.** Each city on one arm for the whole test: six units, hopeless power.
+- **Switchback.** Each city switches between rules hour by hour, at random. One city in one hour is a block: 6 cities × 14 hours × 14 days = 1,176 blocks.
 
-A switchback reuses each city many times. The price: one period can spill into the next, called **carryover**.
+Inside a block every order has the same rule, so nobody jumps a queue of the other arm.
+
+A switchback reuses each city many times. The price: one period can spill into the next, called carryover.
 
 #### [day3#switchback-schedule] One random schedule: City C1, day 1
 
-*Lab 3.4, step 1*
+*One schedule*
 
 1. **Hours 1 to 3** new rule
 2. **Hours 4 to 6** old rule
@@ -398,9 +403,9 @@ A switchback reuses each city many times. The price: one period can spill into t
 
 Each operating hour of each city and day is assigned by a coin flip; runs of the same rule happen by chance. Each city has its own schedule.
 
-#### [day3#switchback-estimate] Estimate with city and hour fixed effects, block as the unit
+#### [day3#switchback-estimate] Estimate over blocks, comparing within cities and within hours
 
-*Lab 3.4, step 2*
+*The analysis*
 
 ```python
 # file: estimate
@@ -412,11 +417,11 @@ fit.params["treat"], fit.bse["treat"]      # one run: -1.19, se 0.30
 - One row per city-hour block, not per order: the block was randomised.
 - Each block counts once; weight by orders when the decision is about orders.
 
-> **In plain words.** **Fixed effects** add one term per city and per hour of the day. They remove the gaps between cities and between hours.
+> **In plain words.** Fixed effects add one term per city and per hour of the day. They remove the gaps between cities and between hours.
 
-#### [day3#switchback-power] Seven days give 95% power; the false-win rate stays near 5%
+#### [day3#switchback-power] How many days does the switchback need?
 
-*Lab 3.4, full mode, 200 runs each*
+*Power of the design*
 
 | Days | Mean estimate (min) | Spread | Power | False wins, no effect |
 | --- | --- | --- | --- | --- |
@@ -426,9 +431,9 @@ fit.params["treat"], fit.bse["treat"]      # one run: -1.19, se 0.30
 
 Power is the share of runs that found the real gain. Spread is how much the estimate varies between runs.
 
-#### [day3#switchback-one-run] One 14-day switchback: a gain of 1.19 minutes, and an honest standard error
+#### [day3#switchback-one-run] One 14-day switchback, from estimate to interval
 
-*Lab 3.4, worked*
+*One run, worked*
 
 1. 1,176 city-hour blocks; a coin gave 579 of them the new rule.
 2. The regression with city and hour effects gives -1.188 minutes, standard error 0.297.
@@ -438,9 +443,9 @@ Power is the share of runs that found the real gain. Spread is how much the esti
 
 > **So.** With blocks as the unit, the standard error matches the real spread. The interval covers the design's mean, -1.51.
 
-#### [day3#carryover] Carryover between hours is small in this simulator, so measure it
+#### [day3#carryover] How much does carryover move the estimate here?
 
-*Lab 3.4, step 4*
+*Spill between hours*
 
 - Unfinished deliveries spill into the next hour, whichever rule it has.
 - Measured: switchback with carryover -1.51 minutes, without -1.49.
@@ -448,7 +453,7 @@ Power is the share of runs that found the real gain. Spread is how much the esti
 
 > **An honest finding.** The design choice here is the weighting, not the block length. Your marketplace may differ: simulate yours.
 
-#### [day3#check-switchback] What is the unit of analysis in a switchback?
+#### [day3#check-switchback] Which unit must a switchback's standard error count?
 
 *Checkpoint*
 

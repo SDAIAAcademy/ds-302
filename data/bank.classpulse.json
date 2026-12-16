@@ -63,9 +63,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
-      "slide": 11
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
+      "slide": 13
     },
     {
       "id": "check-srm-q1",
@@ -75,7 +75,7 @@
         "Report the lift: the arms are large and the gap is only 1.2%",
         "Reweight the treatment arm up to 50% and report the adjusted lift",
         "Report no result, find where users are lost, fix it and rerun",
-        "Correct both p-values for multiple testing and report what survives"
+        "Correct both p-values for the number of tests and report what survives"
       ],
       "key": {
         "indices": [
@@ -94,14 +94,14 @@
         "Thinks a mismatch only costs a little precision; the missing users can create the whole lift",
         "Assumes reweighting can restore randomisation; it cannot recover who was lost or why",
         "",
-        "Treats the sample ratio check as one more metric to correct for multiplicity, not as a test of the experiment itself"
+        "Treats the sample ratio check as one more metric to correct for the number of tests, not as a test of the experiment itself"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
-      "slide": 19
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
+      "slide": 21
     },
     {
       "id": "check-metrics-q1",
@@ -135,9 +135,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
-      "slide": 27
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
+      "slide": 29
     },
     {
       "id": "check-cv-q1",
@@ -171,17 +171,17 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
-      "slide": 37
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
+      "slide": 39
     },
     {
       "id": "review-day1-q1",
       "type": "single",
       "prompt": "The analyst receives the results of a 28-day test with a 4% lift on the primary metric, all guardrails green. Which check comes first, before reading any of it?",
       "options": [
-        "Regression adjustment, to narrow the interval",
-        "A false discovery correction over the segments",
+        "Adjusting for pre-period behaviour, to narrow the interval",
+        "A correction for testing many segments",
         "The sample ratio check on the assignment counts",
         "A power calculation for the observed effect"
       ],
@@ -207,8 +207,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 3
     },
     {
@@ -243,8 +243,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 11
     },
     {
@@ -279,8 +279,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 20
     },
     {
@@ -315,8 +315,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 28
     },
     {
@@ -351,8 +351,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 36
     },
     {
@@ -387,8 +387,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 3
     },
     {
@@ -423,8 +423,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 11
     },
     {
@@ -434,7 +434,7 @@
       "options": [
         "A fixed test at alpha = 0.01",
         "A group sequential test with daily looks",
-        "A Bonferroni correction over the expected number of looks",
+        "A Bonferroni correction: 5% divided by the expected number of looks",
         "An always-valid test such as mSPRT"
       ],
       "key": {
@@ -459,8 +459,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 19
     },
     {
@@ -495,8 +495,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 27
     },
     {
@@ -531,8 +531,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 36
     },
     {
@@ -567,8 +567,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 3
     },
     {
@@ -603,8 +603,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 13
     },
     {
@@ -639,8 +639,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 21
     },
     {
@@ -675,8 +675,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 29
     },
     {
@@ -711,8 +711,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 37
     },
     {
@@ -747,9 +747,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
-      "slide": 9
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
+      "slide": 11
     },
     {
       "id": "purpose-limitation-field",
@@ -783,9 +783,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
-      "slide": 26
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
+      "slide": 28
     },
     {
       "id": "cap-tradeoff",
@@ -819,8 +819,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 8
     },
     {
@@ -855,8 +855,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 19
     },
     {
@@ -891,8 +891,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000
     },
     {
       "id": "strata-when",
@@ -926,8 +926,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 34
     },
     {
@@ -962,8 +962,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 5
     },
     {
@@ -998,8 +998,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 6
     },
     {
@@ -1034,8 +1034,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 14
     },
     {
@@ -1070,8 +1070,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 18
     },
     {
@@ -1106,8 +1106,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 16
     },
     {
@@ -1142,8 +1142,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 22
     },
     {
@@ -1178,8 +1178,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 35
     },
     {
@@ -1214,8 +1214,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 10
     },
     {
@@ -1250,8 +1250,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 18
     },
     {
@@ -1286,8 +1286,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 32
     },
     {
@@ -1322,9 +1322,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
-      "slide": 9
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
+      "slide": 11
     },
     {
       "id": "x-aa-false-win-rate",
@@ -1358,9 +1358,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
-      "slide": 17
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
+      "slide": 19
     },
     {
       "id": "x-srm-split-check",
@@ -1394,9 +1394,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
-      "slide": 14
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
+      "slide": 16
     },
     {
       "id": "x-ai-guardrail-pair",
@@ -1431,9 +1431,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
-      "slide": 23
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
+      "slide": 25
     },
     {
       "id": "x-primary-by-noise",
@@ -1467,9 +1467,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
-      "slide": 32
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
+      "slide": 34
     },
     {
       "id": "x-capped-revenue-read",
@@ -1503,8 +1503,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 10
     },
     {
@@ -1539,8 +1539,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 19
     },
     {
@@ -1575,8 +1575,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 14
     },
     {
@@ -1611,8 +1611,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 24
     },
     {
@@ -1647,8 +1647,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 32
     },
     {
@@ -1683,8 +1683,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 6
     },
     {
@@ -1719,8 +1719,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 16
     },
     {
@@ -1755,8 +1755,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 24
     },
     {
@@ -1791,8 +1791,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 35
     },
     {
@@ -1827,8 +1827,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 12
     },
     {
@@ -1863,8 +1863,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 11
     },
     {
@@ -1899,8 +1899,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 8
     },
     {
@@ -1935,8 +1935,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 16
     },
     {
@@ -1971,8 +1971,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 27
     },
     {
@@ -2008,8 +2008,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797343809000,
-      "updatedAt": 1797343809000,
+      "createdAt": 1797434381000,
+      "updatedAt": 1797434381000,
       "slide": 32
     }
   ]
