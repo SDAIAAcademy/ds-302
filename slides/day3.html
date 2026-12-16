@@ -3,7 +3,7 @@
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda">
-  <aside class="notes"><p>Two halves: monitoring (sessions 1 and 2, the daily-peeking simulator) and interference (sessions 3 and 4, the marketplace simulator). Both simulators are in marketplace.py and run in seconds.</p></aside>
+  <aside class="notes"><p>Two halves: monitoring (sessions 1 and 2, the daily-looks simulator) and shared couriers (sessions 3 and 4, the marketplace simulator). Both simulators are in marketplace.py and run in seconds. Do not explain the session titles now: each term is introduced on the slide that needs it.</p></aside>
 </section>
 
 <section class="slide" id="review-day2" data-lo="LO1" data-label="Review">
@@ -26,23 +26,22 @@
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
 <section class="slide" id="peeking-cost" data-lo="LO3" data-label="Peeking">
-  <div class="kicker">Recall from DS-205 · Lab 3.1, step 1</div>
-  <h2>Stopping at the first p below 0.05 gives 28% false wins</h2>
-  <div class="cols cols-2">
-    <div class="stat"><div class="big">28.1%</div><div class="lbl">of 4,000 simulated tests with no effect cross 1.96 on at least one of 28 daily looks</div></div>
+  <div class="kicker">Looking every day</div>
+  <h2>Stop at the first p below 0.05: how many false wins?</h2>
+  <div class="callout recap"><b>Recap.</b> <dfn data-term="peeking|peek|peeks|optional stopping">Peeking</dfn> is checking a running test and stopping as soon as p falls below 0.05.</div>
+  <div class="cols cols-2 mt-s">
+    <div class="stat frag"><div class="big">28.1%</div><div class="lbl">of 4,000 simulated tests with no effect cross 1.96 on at least one of 28 daily looks</div></div>
     <ul class="bullets small">
-      <li>Each look is another chance for noise to cross the line.</li>
-      <li>The daily z values are correlated, so the rate is not 1 - 0.95²⁸, but it is still far above 5%.</li>
-      <li>The fixed test, one look on day 28: 5.3%.</li>
-      <li>DS-205 measured this and banned the daily look. Today keeps the looks and repairs the error rate.</li>
+      <li class="frag">Each look is another chance for noise to cross the line.</li>
+      <li class="frag">The daily z values are correlated, so the rate is not 1 - 0.95²⁸, but it is still far above 5%.</li>
+      <li class="frag">The fixed test, one look on day 28: 5.3%.</li>
     </ul>
   </div>
-  <p class="small mt">In plain words: a |z| above 1.96 means p below 0.05.</p>
-  <aside class="notes"><p>The simulator: orders per customer, mean 5.0, standard deviation 6.0, 3,000 new customers per arm each day, 28 days. Numbers from the solution run of Lab 3.1, full mode. DS-205 measured this inflation; today repairs it.</p></aside>
+  <aside class="notes"><p>Lab 3.1, step 1. The simulator: orders per customer, mean 5.0, standard deviation 6.0, 3,000 new customers per arm each day, 28 days. Ask before press 1: with no effect at all, what share of tests stops with a win? Press 1: 28.1%, from the solution run of Lab 3.1, full mode. Press 2 and 3: why. Press 4: the fixed test for comparison. Depth on why peeking inflates false wins is in DS-205; this course keeps the daily looks and repairs the error rate.</p></aside>
 </section>
 
 <section class="slide" id="alpha-spending" data-lo="LO3" data-label="Alpha spending">
-  <div class="kicker">The idea</div>
+  <div class="kicker">A plan for the looks</div>
   <h2>Spend the 5% across the looks, on a schedule fixed in advance</h2>
   <div class="cols cols-2">
     <pre class="code" data-file="Lan-DeMets, O'Brien-Fleming type"><code class="language-python">def obf(t, alpha=0.05):   # t: share of the plan
@@ -50,72 +49,72 @@
     return 2 - 2 * norm.cdf(z / sqrt(t))</code></pre>
     <table class="t small">
       <tr><th>Day</th><th class="num">Alpha spent</th></tr>
-      <tr><td>7</td><td class="num">0.0001</td></tr>
-      <tr><td>14</td><td class="num">0.0056</td></tr>
-      <tr><td>21</td><td class="num">0.0236</td></tr>
-      <tr><td>28</td><td class="num">0.0500</td></tr>
+      <tr><td>7</td><td class="num frag" data-frag="a">0.0001</td></tr>
+      <tr><td>14</td><td class="num frag" data-frag="a">0.0056</td></tr>
+      <tr><td>21</td><td class="num frag" data-frag="a">0.0236</td></tr>
+      <tr><td>28</td><td class="num frag" data-frag="a">0.0500</td></tr>
     </table>
   </div>
-  <p class="small mt">Almost nothing early, when the data is thin; nearly all at the end.</p>
-  <div class="callout note mt-s"><b>Three terms.</b> <b>Alpha spending</b> shares the 5% among the looks. A <b>spending function</b> sets each share; O'Brien-Fleming is one type. Its input t, the <b>information fraction</b>, is the share of planned data seen: day 14 of 28 is 0.5.</div>
-  <aside class="notes"><p>Lan and DeMets introduced spending functions so the looks need not be equally spaced. Spotify's engineering blog describes its platform as using group sequential tests with Lan-DeMets alpha spending (course sources). A Pocock-type function spends evenly instead: easier early stops, a stricter last look.</p></aside>
+  <p class="small mt frag" data-frag="a">Almost nothing early, when the data is thin; nearly all at the end.</p>
+  <div class="callout note mt-s frag"><b>Three terms.</b> A <dfn data-term="group sequential test|group sequential tests|group sequential">group sequential test</dfn> shares the 5% among planned looks: <dfn>alpha spending</dfn>. A <dfn data-term="spending function|spending functions">spending function</dfn> sets each share; O'Brien-Fleming is one type. Its input t, the information fraction, is the share of planned data seen: day 14 of 28 is 0.5.</div>
+  <aside class="notes"><p>Read the three lines of code: the function takes the share of the plan seen so far. Ask before press 1: will it spend more early or late? Press 1: the schedule: almost nothing early, nearly all at the end. Press 2: the names: group sequential test, alpha spending, spending function, and the information fraction. Lan and DeMets introduced spending functions so the looks need not be equally spaced. Spotify's engineering blog describes its platform as using group sequential tests with Lan-DeMets alpha spending (course sources). A Pocock-type function spends evenly instead: easier early stops, a stricter last look.</p></aside>
 </section>
 
 <section class="slide" id="boundaries-by-simulation" data-lo="LO3" data-label="Boundaries">
-  <div class="kicker">Lab 3.1, step 3</div>
-  <h2>Compute each day's boundary by simulation</h2>
+  <div class="kicker">Each day's threshold</div>
+  <h2>Compute each day's stopping threshold by simulation</h2>
   <ol class="bullets small">
     <li>Simulate 40,000 tests with no effect.</li>
-    <li>At day k, among tests not yet stopped, find the |z| that stops exactly the alpha spent at day k, as a share of all tests.</li>
-    <li>Stop those tests; move to day k + 1.</li>
+    <li class="frag">At day k, among tests not yet stopped, find the |z| that stops exactly the alpha spent at day k, as a share of all tests.</li>
+    <li class="frag">Stop those tests; move to day k + 1.</li>
   </ol>
   <div class="bars mt-s">
-    <div class="row"><span>Day 7</span><div class="bar c-coral" style="--w:95%"></div><span class="val">3.80</span></div>
-    <div class="row"><span>Day 14</span><div class="bar c-amber" style="--w:73%"></div><span class="val">2.91</span></div>
-    <div class="row"><span>Day 21</span><div class="bar c-teal" style="--w:61%"></div><span class="val">2.44</span></div>
-    <div class="row"><span>Day 28</span><div class="bar c-teal" style="--w:54%"></div><span class="val">2.14</span></div>
+    <div class="row frag" data-frag="c"><span>Day 7</span><div class="bar c-coral" style="--w:95%"></div><span class="val">3.80</span></div>
+    <div class="row frag" data-frag="c"><span>Day 14</span><div class="bar c-amber" style="--w:73%"></div><span class="val">2.91</span></div>
+    <div class="row frag" data-frag="c"><span>Day 21</span><div class="bar c-teal" style="--w:61%"></div><span class="val">2.44</span></div>
+    <div class="row frag" data-frag="c"><span>Day 28</span><div class="bar c-teal" style="--w:54%"></div><span class="val">2.14</span></div>
   </div>
-  <div class="callout note mt-s"><b>In plain words.</b> A <b>boundary</b> is the |z| a test must pass on that day to stop and declare a win. Day 28 needs 2.14, not 1.96, because earlier looks used some alpha.</div>
-  <aside class="notes"><p>Days 1 to 6 have an infinite boundary: the alpha spent there is less than one test in 40,000. Exact boundaries come from numerical integration (R's ldbounds, or gsDesign); the simulation gives the same idea in ten lines and works for any spending function. The last boundary, 2.14, is above 1.96 because a little alpha was spent on earlier looks. With 40,000 runs the simulated boundaries carry Monte Carlo error: a run of 1.5 million paths gives about 3.9, 2.9, 2.4 and 2.18 on days 7, 14, 21 and 28; the shape and the lesson are the same.</p></aside>
+  <div class="callout note mt-s frag"><b>In plain words.</b> A <dfn data-term="boundary|boundaries">boundary</dfn> is the |z| a test must pass on that day to stop and declare a win. Day 28 needs 2.14, not 1.96, because earlier looks used some alpha.</div>
+  <aside class="notes"><p>Lab 3.1, step 3. Press 1 and 2: the procedure. Ask before press 3: will day 7's threshold be above or below 1.96, and day 28's? Press 3: the thresholds. Press 4: their name, boundary, and why day 28 is above 1.96. Days 1 to 6 have an infinite boundary: the alpha spent there is less than one test in 40,000. Exact boundaries come from numerical integration (R's ldbounds, or gsDesign); the simulation gives the same idea in ten lines and works for any spending function. With 40,000 runs the simulated boundaries carry Monte Carlo error: a run of 1.5 million paths gives about 3.9, 2.9, 2.4 and 2.18 on days 7, 14, 21 and 28; the shape and the lesson are the same.</p></aside>
 </section>
 
 <section class="slide" id="spending-by-hand" data-lo="LO3" data-label="Worked: one look">
-  <div class="kicker">Lab 3.1, worked</div>
-  <h2>Day 14 may spend only 0.0016 of the 5%, so its boundary is 2.91</h2>
+  <div class="kicker">One look, worked</div>
+  <h2>How much of the 5% may the look on day 14 spend?</h2>
   <ol class="bullets small">
     <li>Day 14 of 28 gives t = 0.5. Divide 1.96 by √0.5: 2.77.</li>
-    <li>Both tails beyond 2.77 hold 0.0056. That is all the alpha spent by day 14.</li>
-    <li>Day 13 gives t = 0.46. The same steps give 0.0040 spent by day 13.</li>
-    <li>So the look on day 14 alone may spend 0.0056 - 0.0040 = 0.0016.</li>
-    <li>The simulation finds the |z| that stops 0.0016 of all tests on that day: 2.91.</li>
+    <li class="frag">Both tails beyond 2.77 hold 0.0056. That is all the alpha spent by day 14.</li>
+    <li class="frag">Day 13 gives t = 0.46. The same steps give 0.0040 spent by day 13.</li>
+    <li class="frag">So the look on day 14 alone may spend 0.0056 - 0.0040 = 0.0016.</li>
+    <li class="frag" data-frag="d">The simulation finds the |z| that stops 0.0016 of all tests on that day: 2.91.</li>
   </ol>
-  <div class="callout note mt-s"><b>In plain words.</b> Each look gets a small, fixed share of the 5%. A small share means a high boundary.</div>
-  <aside class="notes"><p>The spent alpha by day is in the solution run of Lab 3.1 (reference d3_1_spent: 0.00402 on day 13, 0.00557 on day 14) and the boundary on day 14, 2.912, is in d3_1_bounds. By hand: 1.96 / 0.7071 = 2.772, and twice the normal tail beyond it is 0.00557; day 13: t = 13/28 = 0.464, 1.96 / 0.681 = 2.877, twice the tail is 0.00402. The boundary is above 2.77 because 0.0016 is a share of all tests, most of which are still running. Let participants do day 21 themselves: t = 0.75, 2.26, 0.0236 spent.</p></aside>
+  <div class="callout note mt-s frag" data-frag="d"><b>In plain words.</b> Each look gets a small, fixed share of the 5%. A small share means a high boundary.</div>
+  <aside class="notes"><p>Press 1: the alpha spent by day 14. Press 2: by day 13. Press 3: the difference, the look's own share. Press 4: the boundary it gives, and the rule. The spent alpha by day is in the solution run of Lab 3.1 (reference d3_1_spent: 0.00402 on day 13, 0.00557 on day 14) and the boundary on day 14, 2.912, is in d3_1_bounds. By hand: 1.96 / 0.7071 = 2.772, and twice the normal tail beyond it is 0.00557; day 13: t = 13/28 = 0.464, 1.96 / 0.681 = 2.877, twice the tail is 0.00402. The boundary is above 2.77 because 0.0016 is a share of all tests, most of which are still running. Let participants do day 21 themselves: t = 0.75, 2.26, 0.0236 spent.</p></aside>
 </section>
 
 <section class="slide" id="gst-result" data-lo="LO3" data-label="The result">
-  <div class="kicker">Lab 3.1, full mode, fresh simulations</div>
-  <h2>Five percent false wins, nearly the same power, a week saved</h2>
+  <div class="kicker">Three designs, fresh simulations</div>
+  <h2>Fixed, peeking and group sequential: false wins, power and stopping day</h2>
   <table class="t">
     <tr><th>Design</th><th class="num">False-positive rate</th><th class="num">Power, true lift 1.6%</th><th class="num">Mean stopping day</th></tr>
     <tr><td>Fixed, one look on day 28</td><td class="num">0.053</td><td class="num">0.777</td><td class="num">28</td></tr>
     <tr><td>Daily peeking at 1.96</td><td class="num">0.281</td><td class="num">not valid</td><td class="num">not valid</td></tr>
-    <tr class="hl"><td>Group sequential, O'Brien-Fleming</td><td class="num">0.052</td><td class="num">0.759</td><td class="num">21.1</td></tr>
+    <tr><td>Group sequential, O'Brien-Fleming</td><td class="num frag" data-frag="a">0.052</td><td class="num frag" data-frag="a">0.759</td><td class="num frag" data-frag="a">21.1</td></tr>
   </table>
-  <p class="small mt">The plan keeps false wins at 5%. Two points of power buy about a week.</p>
-  <aside class="notes"><p>LO3's evidence: error rates at or below the nominal level, with expected stopping times. 0.052 is within simulation error of 0.05 (band plus or minus 0.007 with 4,000 simulations). The cost of 28 looks is two points of power; the gain is stopping about a week early when the effect is real.</p></aside>
+  <p class="small mt frag">The plan keeps false wins at 5%. Two points of power buy about a week.</p>
+  <aside class="notes"><p>Lab 3.1, full mode, fresh simulations. The first two rows are known. Ask before press 1: what will the plan's false-win rate, power and stopping day be? Press 1: the group sequential row. Press 2: the trade. LO3's evidence: error rates at or below the nominal level, with expected stopping times. 0.052 is within simulation error of 0.05 (band plus or minus 0.007 with 4,000 simulations). The cost of 28 looks is two points of power; the gain is stopping about a week early when the effect is real.</p></aside>
 </section>
 
 <section class="slide" id="gst-rules" data-lo="LO3" data-label="The rules">
   <div class="kicker">What the pre-registration fixes</div>
   <h2>A group sequential plan is a contract written before day 1</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>The looks</h4><p class="small mb0">How many and when, or the information fractions.</p></div>
-    <div class="card c-cyan"><h4>The spending</h4><p class="small mb0">O'Brien-Fleming, Pocock or another function, with alpha.</p></div>
-    <div class="card c-navy"><h4>The maximum</h4><p class="small mb0">The longest the test may run: 28 days for T-101.</p></div>
+    <div class="card c-teal frag"><h4>The looks</h4><p class="small mb0">How many and when, or the information fractions.</p></div>
+    <div class="card c-cyan frag"><h4>The spending</h4><p class="small mb0">O'Brien-Fleming, Pocock or another function, with alpha.</p></div>
+    <div class="card c-navy frag"><h4>The maximum</h4><p class="small mb0">The longest the test may run: 28 days for T-101.</p></div>
   </div>
-  <div class="callout warn mt"><b>Guardrails can stop a test too.</b> A harm guardrail is usually monitored with its own, looser boundary: stopping for harm should be easy.</div>
-  <aside class="notes"><p>Ask the room what happens if someone adds a look on day 10 that was not in the plan. With a spending function the plan can absorb an unplanned look, provided the information fraction is recomputed; without one, the error rate is no longer known.</p></aside>
+  <div class="callout warn mt frag"><b>Guardrails can stop a test too.</b> A harm guardrail is usually monitored with its own, looser boundary: stopping for harm should be easy.</div>
+  <aside class="notes"><p>Ask the room what the plan must fix before day 1; one card per press. Press 4: guardrails. Ask the room what happens if someone adds a look on day 10 that was not in the plan. With a spending function the plan can absorb an unplanned look, provided the information fraction is recomputed; without one, the error rate is no longer known.</p></aside>
 </section>
 
 <section class="slide" id="check-gst" data-lo="LO3">
@@ -143,59 +142,59 @@
 
 <section class="slide" id="always-valid-idea" data-lo="LO3" data-label="Always valid">
   <div class="kicker">The other family</div>
-  <h2>An always-valid test lets you look and stop at any time</h2>
+  <h2>An <dfn data-term="always-valid test|always-valid tests|always-valid|always valid">always-valid test</dfn> lets you look and stop at any time</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>No plan of looks, no maximum duration.</li>
-      <li>Its statistic is a likelihood ratio averaged over possible effects; under no effect it never drifts upward on average.</li>
-      <li>So the chance it ever reaches 1 / alpha is at most alpha.</li>
+      <li class="frag">No plan of looks, no maximum duration.</li>
+      <li class="frag">Its statistic is a <dfn data-term="likelihood ratio|likelihood ratios">likelihood ratio</dfn>, how likely the data are with an effect against without one, averaged over possible effects.</li>
+      <li class="frag">Under no effect it never drifts upward on average, so the chance it ever reaches 1 / alpha is at most alpha.</li>
     </ul>
-    <div class="card c-purple"><h4>Names you will meet</h4><p class="small mb0">mixture sequential probability ratio test (mSPRT), confidence sequences, anytime-valid inference.</p></div>
+    <div class="card c-purple frag"><h4>Names you will meet</h4><p class="small mb0"><dfn data-term="mSPRT|mixture sequential probability ratio test">mixture sequential probability ratio test (mSPRT)</dfn>, confidence sequences, anytime-valid inference.</p></div>
   </div>
-  <div class="callout note mt"><b>In plain words.</b> A likelihood ratio compares how likely the data are with an effect and without one. An <b>always-valid p-value</b> may be read at every look. Stopping when it falls below 0.05 keeps false wins at or below 5%.</div>
-  <aside class="notes"><p>Johari, Pekelis and Walsh brought the mixture SPRT to A/B testing (course sources). GrowthBook's documentation says its sequential testing uses asymptotic confidence sequences (Waudby-Smith and colleagues), close to the generalised anytime-valid approach Spotify compared. The martingale argument is Ville's inequality; one sentence is enough for this room.</p></aside>
+  <div class="callout note mt frag"><b>In plain words.</b> An always-valid p-value may be read at every look. Stopping when it falls below 0.05 keeps false wins at or below 5%.</div>
+  <aside class="notes"><p>The heading names the idea. Press 1: what it does not need. Press 2: its statistic, the likelihood ratio. Press 3: why the guarantee holds. Press 4: the names the room will meet in tools; this session uses the mSPRT. Press 5: what it means for a dashboard. Johari, Pekelis and Walsh brought the mixture SPRT to A/B testing (course sources). GrowthBook's documentation says its sequential testing uses asymptotic confidence sequences (Waudby-Smith and colleagues), close to the generalised anytime-valid approach Spotify compared. The martingale argument is Ville's inequality; one sentence is enough for this room.</p></aside>
 </section>
 
 <section class="slide" id="msprt-formula" data-lo="LO3" data-label="mSPRT">
-  <div class="kicker">Lab 3.2, step 1</div>
+  <div class="kicker">The mSPRT in code</div>
   <h2>The mSPRT statistic needs the estimate, its variance and a width</h2>
   <pre class="code" data-file="msprt"><code class="language-python">v = se**2
 lam = sqrt(v / (v + tau**2)) * exp(tau**2 * est**2 / (2 * v * (v + tau**2)))
 stop = lam &gt;= 1 / alpha                     # 20 for alpha = 0.05</code></pre>
   <ul class="bullets small mt-s">
-    <li><b>est</b> is the difference in mean orders, <b>se</b> its standard error, <b>lam</b> the mixture likelihood ratio.</li>
-    <li><b>tau</b>, the mixture width, says which effects the test is tuned to: here 0.08 orders, the effect we hope for.</li>
-    <li>Platforms expose it as a tuning parameter; GrowthBook's default is 5,000 observations.</li>
+    <li class="frag"><b>est</b> is the difference in mean orders, <b>se</b> its standard error, <b>lam</b> the mixture likelihood ratio.</li>
+    <li class="frag"><b>tau</b>, the mixture width, says which effects the test is tuned to: here 0.08 orders, the effect we hope for.</li>
+    <li class="frag">Platforms expose it as a tuning parameter; GrowthBook's default is 5,000 observations.</li>
   </ul>
-  <aside class="notes"><p>The formula is for a normal estimate with known variance, which holds well for differences in means at these sizes. GrowthBook parameterises the width as the sample size at which the interval is narrowest; its documentation advises setting it near the sample size at which decisions are usually made.</p></aside>
+  <aside class="notes"><p>Lab 3.2, step 1. Read the three lines of code, then one press per input. The formula is for a normal estimate with known variance, which holds well for differences in means at these sizes. GrowthBook parameterises the width as the sample size at which the interval is narrowest; its documentation advises setting it near the sample size at which decisions are usually made.</p></aside>
 </section>
 
 <section class="slide" id="msprt-result" data-lo="LO3" data-label="Its price">
-  <div class="kicker">Lab 3.2, full mode</div>
-  <h2>Always valid, and far less powerful on a 28-day test</h2>
+  <div class="kicker">The price of always valid</div>
+  <h2>Group sequential against mSPRT, 28 daily looks</h2>
   <table class="t">
     <tr><th>Design, daily looks</th><th class="num">False-positive rate</th><th class="num">Power</th><th class="num">Mean stopping day</th></tr>
     <tr><td>Group sequential (O'Brien-Fleming)</td><td class="num">0.052</td><td class="num">0.759</td><td class="num">21.1</td></tr>
-    <tr class="hl"><td>mSPRT, tau = 0.08</td><td class="num">0.014</td><td class="num">0.459</td><td class="num">23.1</td></tr>
-    <tr><td>mSPRT, tau = 0.04</td><td class="num">0.004</td><td class="num">0.333</td><td class="num">25.5</td></tr>
-    <tr><td>mSPRT, tau = 0.32</td><td class="num">0.018</td><td class="num">0.378</td><td class="num">23.3</td></tr>
+    <tr><td>mSPRT, tau = 0.08</td><td class="num frag" data-frag="a">0.014</td><td class="num frag" data-frag="a">0.459</td><td class="num frag" data-frag="a">23.1</td></tr>
+    <tr><td>mSPRT, tau = 0.04</td><td class="num frag" data-frag="b">0.004</td><td class="num frag" data-frag="b">0.333</td><td class="num frag" data-frag="b">25.5</td></tr>
+    <tr><td>mSPRT, tau = 0.32</td><td class="num frag" data-frag="b">0.018</td><td class="num frag" data-frag="b">0.378</td><td class="num frag" data-frag="b">23.3</td></tr>
   </table>
-  <p class="small mt-s">The always-valid test spends far less than its 5%: it is built to stay valid beyond day 28 too. That unused alpha is the power it gives up.</p>
-  <aside class="notes"><p>Numbers from the solution of Lab 3.2. The always-valid test's false-positive rate over 28 days is well below 5% because its guarantee covers an unlimited horizon; that unused alpha is the power it gives up. Spotify's comparison reached the same conclusion: when the maximum sample size can be estimated, the group sequential test has the highest power.</p></aside>
+  <p class="small mt-s frag">The always-valid test spends far less than its 5%: it is built to stay valid beyond day 28 too. That unused alpha is the power it gives up.</p>
+  <aside class="notes"><p>Numbers from the solution of Lab 3.2. The first row is known from session 1. Ask before press 1: with tau at the hoped-for effect, what power will the mSPRT have? Press 1: 0.459. Press 2: a narrower and a wider tau, both worse. Press 3: why. The always-valid test's false-positive rate over 28 days is well below 5% because its guarantee covers an unlimited horizon. Spotify's comparison reached the same conclusion: when the maximum sample size can be estimated, the group sequential test has the highest power.</p></aside>
 </section>
 
 <section class="slide" id="msprt-day28-worked" data-lo="LO3" data-label="Worked: day 28">
-  <div class="kicker">Lab 3.2, worked</div>
-  <h2>On day 28 the hoped-for effect stops the group sequential test, not the mSPRT</h2>
+  <div class="kicker">Day 28, worked</div>
+  <h2>Day 28, the hoped-for effect: which test stops?</h2>
   <ol class="bullets small">
     <li>Day 28: 84,000 customers per arm, standard deviation 6.0, so se = 0.029.</li>
-    <li>Suppose the estimate is exactly the hoped-for effect, 0.08 orders: z = 2.73.</li>
-    <li>Group sequential: the day-28 boundary is 2.14. The test stops with a win.</li>
-    <li>mSPRT with tau = 0.08: its ratio Λ (lam in the code) = 0.34 × e<sup>3.29</sup> = 9.2. Below 20, it keeps running.</li>
-    <li>Λ reaches 20 only from an estimate of 0.089, that is z = 3.04.</li>
+    <li class="frag">Suppose the estimate is exactly the hoped-for effect, 0.08 orders: z = 2.73.</li>
+    <li class="frag">Group sequential: the day-28 boundary is 2.14. The test stops with a win.</li>
+    <li class="frag">mSPRT with tau = 0.08: its ratio Λ (lam in the code) = 0.34 × e<sup>3.29</sup> = 9.2. Below 20, it keeps running.</li>
+    <li class="frag" data-frag="d">Λ reaches 20 only from an estimate of 0.089, that is z = 3.04.</li>
   </ol>
-  <div class="callout note mt-s"><b>In plain words.</b> The always-valid test asks for stronger evidence on every day. That is the power it gives up.</div>
-  <aside class="notes"><p>The simulator of Labs 3.1 and 3.2: 3,000 new customers per arm a day, standard deviation 6.0, so after 28 days se = 6.0 × √(2 / 84,000) = 0.0293. The hoped-for effect is the 1.6% lift on a mean of 5.0 orders, 0.08, the tau of Lab 3.2. The boundary 2.14 is d3_1_bounds on day 28. Λ uses the formula of the msprt slide: √(v / (v + tau²)) = 0.344 and the exponent tau² est² / (2 v (v + tau²)) = 3.29, so Λ = 9.25. Solving Λ = 20 gives an estimate of 0.0889, z = 3.04. Under no effect Λ stays near the first factor, 0.34: the lab's first cell prints 0.35 to 0.48 for five null tests on day 28. Computed with the lab's formula; the lab itself reports the resulting power, 0.459 against 0.759.</p></aside>
+  <div class="callout note mt-s frag" data-frag="d"><b>In plain words.</b> The always-valid test asks for stronger evidence on every day. That is the power it gives up.</div>
+  <aside class="notes"><p>Press 1: the z of the hoped-for effect. Ask before press 2 and 3: does each test stop? Press 2: the group sequential test stops. Press 3: the mSPRT does not. Press 4: what it would need, and the summary. The simulator of Labs 3.1 and 3.2: 3,000 new customers per arm a day, standard deviation 6.0, so after 28 days se = 6.0 × √(2 / 84,000) = 0.0293. The hoped-for effect is the 1.6% lift on a mean of 5.0 orders, 0.08, the tau of Lab 3.2. The boundary 2.14 is d3_1_bounds on day 28. Λ uses the formula of the msprt slide: √(v / (v + tau²)) = 0.344 and the exponent tau² est² / (2 v (v + tau²)) = 3.29, so Λ = 9.25. Solving Λ = 20 gives an estimate of 0.0889, z = 3.04. Under no effect Λ stays near the first factor, 0.34: the lab's first cell prints 0.35 to 0.48 for five null tests on day 28. Computed with the lab's formula; the lab itself reports the resulting power, 0.459 against 0.759.</p></aside>
 </section>
 
 <section class="slide" id="choose-family" data-lo="LO3" data-label="Choosing">
@@ -203,12 +202,12 @@ stop = lam &gt;= 1 / alpha                     # 20 for alpha = 0.05</code></pre
   <h2>Choose by what you can promise in advance</h2>
   <table class="t small">
     <tr><th>If</th><th>Use</th></tr>
-    <tr><td>The maximum duration and the looks can be fixed</td><td>Group sequential: more power for that plan</td></tr>
-    <tr><td>People will look whenever they like, and stop whenever</td><td>Always valid: the guarantee survives any behaviour</td></tr>
-    <tr><td>One look at the end is enough</td><td>The fixed test: the most power of all</td></tr>
+    <tr><td>The maximum duration and the looks can be fixed</td><td class="frag">Group sequential: more power for that plan</td></tr>
+    <tr><td>People will look whenever they like, and stop whenever</td><td class="frag">Always valid: the guarantee survives any behaviour</td></tr>
+    <tr><td>One look at the end is enough</td><td class="frag">The fixed test: the most power of all</td></tr>
   </table>
-  <div class="callout tip mt"><b>For the capstone.</b> The sequential plan names its family and gives the reason in one line.</div>
-  <aside class="notes"><p>The culture of daily dashboard checks at the food-delivery marketplace (the case organisation) is a real input: if the board cannot stop people acting on day-5 numbers, an always-valid display may be the honest choice despite the power cost.</p></aside>
+  <div class="callout tip mt frag"><b>For the capstone.</b> The sequential plan names its family and gives the reason in one line.</div>
+  <aside class="notes"><p>Before each press, read the situation and ask the room which design fits. Press 1 to 3: one answer each. Press 4: what the capstone asks. The culture of daily dashboard checks at the food-delivery marketplace (the case organisation) is a real input: if the board cannot stop people acting on day-5 numbers, an always-valid display may be the honest choice despite the power cost.</p></aside>
 </section>
 
 <section class="slide" id="check-avi" data-lo="LO3">
@@ -219,7 +218,7 @@ stop = lam &gt;= 1 / alpha                     # 20 for alpha = 0.05</code></pre
     <div class="opts">
       <div class="opt" data-why="Assumes a stricter fixed threshold solves repeated looks, without knowing how many there will be">A fixed test at alpha = 0.01</div>
       <div class="opt" data-why="Needs looks and a maximum fixed in advance, which this team cannot promise">A group sequential test with daily looks</div>
-      <div class="opt" data-why="Corrects for a known number of tests, but the number of looks is unknown">A Bonferroni correction over the expected number of looks</div>
+      <div class="opt" data-why="Corrects for a known number of tests, but the number of looks is unknown">A Bonferroni correction: 5% divided by the expected number of looks</div>
       <div class="opt" data-ok>An always-valid test such as mSPRT</div>
     </div>
     <div class="callout tip why"><b>Why.</b> Only an always-valid test keeps its error rate whatever the number and timing of looks and with no fixed end.</div>
@@ -235,64 +234,66 @@ stop = lam &gt;= 1 / alpha                     # 20 for alpha = 0.05</code></pre
 <section class="slide section" id="s3" data-auto="section" data-session="3"></section>
 
 <section class="slide" id="shared-couriers" data-lo="LO5" data-label="Shared couriers">
-  <div class="kicker">Interference</div>
-  <h2>In a marketplace, one customer's treatment changes another's outcome</h2>
-  <div class="flow">
+  <div class="kicker">Shared couriers</div>
+  <h2>In a marketplace, treated and control orders wait for the same couriers</h2>
+  <div class="callout recap"><b>Recap.</b> <dfn data-term="interference">Interference</dfn>: one unit's treatment changes another unit's outcome.</div>
+  <div class="flow mt-s">
     <div class="step c-teal"><b>Treated order</b>Goes to the next free courier first</div>
-    <div class="arrow">→</div>
-    <div class="step c-amber"><b>Same couriers</b>Busy with treated orders</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>Control order</b>Waits longer than it would without the test</div>
+    <div class="arrow frag" data-frag="a">→</div>
+    <div class="step c-amber frag" data-frag="a"><b>Same couriers</b>Busy with treated orders</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-coral frag" data-frag="b"><b>Control order</b>Waits longer than it would without the test</div>
   </div>
-  <p class="small mt">This is <b>interference</b>. It appears whenever units share a limited resource: couriers, kitchen capacity, a budget, stock.</p>
-  <div class="callout warn mt-s"><b>No interference is an assumption.</b> A randomised comparison is unbiased only if a unit's outcome depends on its own treatment alone. Its name is SUTVA, the stable unit treatment value assumption.</div>
-  <aside class="notes"><p>The assumption has a name, SUTVA (stable unit treatment value). It fails whenever units share a limited resource: couriers, kitchen capacity, a promotion budget, inventory, a ranking slot.</p></aside>
+  <p class="small mt frag">It appears whenever units share a limited resource: couriers, kitchen capacity, a budget, stock.</p>
+  <div class="callout warn mt-s frag"><b>No interference is an assumption.</b> A randomised comparison is unbiased only if a unit's outcome depends on its own treatment alone: the <dfn data-term="SUTVA|stable unit treatment value assumption">stable unit treatment value assumption (SUTVA)</dfn>.</div>
+  <aside class="notes"><p>The recap line is all the room needs on interference; depth on choosing the unit is in DS-205. The new part is how it works in a marketplace, and what it does to the estimate. Press 1: treated orders take the couriers. Ask before press 2: what happens to control orders? Press 2: they wait longer. Press 3: where else it happens: a promotion budget, inventory, a ranking slot. Press 4: the assumption it breaks, SUTVA.</p></aside>
 </section>
 
 <section class="slide" id="naive-dispatch" data-lo="LO5" data-label="The naive test">
-  <div class="kicker">Lab 3.3, the customer-randomised test</div>
-  <h2>T-301 says treated orders arrive ten minutes sooner</h2>
+  <div class="kicker">The customer-randomised test</div>
+  <h2>T-301: half the customers on a new dispatch rule</h2>
   <div class="cols cols-2">
-    <div class="stat"><div class="big">-10.4 min</div><div class="lbl">delivery time, treated minus control, mean of 30 simulated runs</div></div>
-    <div class="stat"><div class="big">+4.4 points</div><div class="lbl">conversion, orders per session</div></div>
+    <div class="stat frag" data-frag="a"><div class="big">-10.4 min</div><div class="lbl">delivery time, treated minus control, mean of 30 simulated runs</div></div>
+    <div class="stat frag" data-frag="a"><div class="big">+4.4 points</div><div class="lbl">conversion, orders per session</div></div>
   </div>
   <p class="small mt">Six cities, 14 operating hours a day, 14 days. Half the customers on the new dispatch rule.</p>
-  <aside class="notes"><p>Numbers from Lab 3.3, full mode, 30 runs (standard deviation between runs 0.14 minutes). Ask the room whether the head of courier operations should roll it out: most will say yes. The next slide is why not.</p></aside>
+  <aside class="notes"><p>Lab 3.3, the customer-randomised test. Press 1: the result: treated orders arrive ten minutes sooner. Numbers from Lab 3.3, full mode, 30 runs (standard deviation between runs 0.14 minutes). Ask the room whether the head of courier operations should roll it out: most will say yes. The next slide is why not.</p></aside>
 </section>
 
 <section class="slide" id="global-vs-naive" data-lo="LO5" data-label="The bias">
-  <div class="kicker">Lab 3.3, step 4</div>
-  <h2>Run for everyone, the rule saves 1.8 minutes, not 10.4</h2>
+  <div class="kicker">All against none</div>
+  <h2>Run for everyone, how many minutes does the rule save?</h2>
+  <p class="small">The <dfn data-term="global effect|global effects">global effect</dfn> compares everyone on the rule with no one on it.</p>
   <div class="bars">
     <div class="row"><span>Naive, customer-randomised</span><div class="bar c-coral" style="--w:100%"></div><span class="val">-10.4 min</span></div>
-    <div class="row"><span>Global, all against none</span><div class="bar c-teal" style="--w:17%"></div><span class="val">-1.8 min</span></div>
-    <div class="row"><span>Bias</span><div class="bar c-purple" style="--w:83%"></div><span class="val">-8.6 min</span></div>
+    <div class="row frag"><span>Global, all against none</span><div class="bar c-teal" style="--w:17%"></div><span class="val">-1.8 min</span></div>
+    <div class="row frag" data-frag="b"><span>Bias</span><div class="bar c-purple" style="--w:83%"></div><span class="val">-8.6 min</span></div>
   </div>
-  <p class="small mt">Conversion: +4.4 points naive, +0.7 global. The naive test overstates the delivery gain 5.8 times.</p>
-  <div class="callout note mt-s"><b>In plain words.</b> The <b>global effect</b> compares everyone on the rule with no one on it. Priority creates no couriers: it moves waiting from control orders to treated ones.</div>
-  <aside class="notes"><p>Priority does not create couriers: it moves waiting from control to treated orders, so the difference counts the transfer twice. Only the batching gain, which exists when a whole city-hour runs the rule, is real. The stretch shows that the naive effect also changes with the share treated.</p></aside>
+  <p class="small mt frag" data-frag="b">Conversion: +4.4 points naive, +0.7 global. The naive test overstates the delivery gain 5.8 times.</p>
+  <div class="callout note mt-s frag"><b>In plain words.</b> Priority creates no couriers: it moves waiting from control orders to treated ones.</div>
+  <aside class="notes"><p>Lab 3.3, step 4. Ask before press 1: if the whole city runs the rule, how many minutes does it save? Press 1: 1.8. Press 2: the bias, and the same for conversion. Press 3: why. Priority does not create couriers: it moves waiting from control to treated orders, so the difference counts the transfer twice. Only the batching gain, which exists when a whole city-hour runs the rule, is real. The stretch shows that the naive effect also changes with the share treated.</p></aside>
 </section>
 
 <section class="slide" id="naive-decomposed" data-lo="LO5" data-label="Worked: the 10.4">
-  <div class="kicker">Lab 3.3, worked</div>
-  <h2>The 10.4 minutes are 1.8 real minutes and 8.6 minutes of moved waiting</h2>
+  <div class="kicker">The 10.4 minutes, worked</div>
+  <h2>Where do the 10.4 minutes come from?</h2>
   <ol class="bullets small">
     <li>No order on the rule: 33.65 minutes from order to door. Every order: 31.87.</li>
-    <li>The real gain, from batching, is 33.65 - 31.87 = 1.78 minutes.</li>
-    <li>In the 50/50 test, treated orders took 26.91 minutes: 4.96 faster than all on the rule.</li>
-    <li>Control orders took 37.30 minutes: 3.65 slower than none on the rule.</li>
-    <li>The naive difference adds all three: 1.78 + 4.96 + 3.65 = 10.39, about 10.4.</li>
+    <li class="frag">The real gain, from batching, is 33.65 - 31.87 = 1.78 minutes.</li>
+    <li class="frag">In the 50/50 test, treated orders took 26.91 minutes: 4.96 faster than all on the rule.</li>
+    <li class="frag">Control orders took 37.30 minutes: 3.65 slower than none on the rule.</li>
+    <li class="frag" data-frag="d">The naive difference adds all three: 1.78 + 4.96 + 3.65 = 10.39, about 10.4.</li>
   </ol>
-  <div class="callout warn mt-s"><b>So.</b> The test counts the moved waiting twice: once as a gain for treated orders, once as a loss for control.</div>
-  <aside class="notes"><p>Means over the 30 runs of Lab 3.3, step 4, full mode, with the lab's seeds: all on the rule 31.87, none 33.65, treated arm 26.91, control arm 37.30 minutes, weighted by orders as in the lab's summary(). The lab prints only the differences (naive -10.38, global -1.78, bias -8.61; reference d3_3_bias); the four arm means are its intermediate values. Unrounded: 4.96 + 3.65 = 8.61, the bias. Ask the room which of the three parts a city would see after launch: only the first.</p></aside>
+  <div class="callout warn mt-s frag" data-frag="d"><b>So.</b> The test counts the moved waiting twice: once as a gain for treated orders, once as a loss for control.</div>
+  <aside class="notes"><p>Press 1: the real gain. Press 2: what treated orders gained beyond it. Press 3: what control orders lost. Press 4: the sum, and the conclusion. Means over the 30 runs of Lab 3.3, step 4, full mode, with the lab's seeds: all on the rule 31.87, none 33.65, treated arm 26.91, control arm 37.30 minutes, weighted by orders as in the lab's summary(). The lab prints only the differences (naive -10.38, global -1.78, bias -8.61; reference d3_3_bias); the four arm means are its intermediate values. Unrounded: 4.96 + 3.65 = 8.61, the bias. Ask the room which of the three parts a city would see after launch: only the first.</p></aside>
 </section>
 
 <section class="slide" id="memo-part1" data-lo="LO5" data-label="The memo">
-  <div class="kicker">LO5's evidence, first half</div>
+  <div class="kicker">The memo, first half</div>
   <h2>The memo states the claim, the real effect and why they differ</h2>
   <div class="card c-navy flat"><p class="small mb0">"The customer-randomised test showed treated orders arriving 10.4 minutes sooner. Run for everyone, the simulator gives a gain of only 1.8 minutes. The test overstated the gain by 8.6 minutes because treated and control customers share couriers: the rule moved waiting from control orders to treated ones."</p></div>
   <p class="small mt">From the solution of Lab 3.3, step 5, shortened. Lab 3.4 adds the design.</p>
-  <aside class="notes"><p>The memo is written for the head of courier operations, not for statisticians: no SUTVA, no potential outcomes, the numbers and one causal sentence.</p></aside>
+  <aside class="notes"><p>LO5's evidence, first half. The memo is written for the head of courier operations, not for statisticians: no SUTVA, no potential outcomes, the numbers and one causal sentence.</p></aside>
 </section>
 
 <section class="slide" id="check-interference" data-lo="LO5">
@@ -318,20 +319,21 @@ stop = lam &gt;= 1 / alpha                     # 20 for alpha = 0.05</code></pre
 <!-- ======================= SESSION 4 ======================= -->
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
-<section class="slide" id="randomise-the-cluster" data-lo="LO5" data-label="Clusters">
+<section class="slide" id="randomise-the-cluster" data-lo="LO5" data-label="City-hours">
   <div class="kicker">The fix: randomise in time</div>
   <h2>Randomise what shares the couriers: the city-hour</h2>
-  <div class="cols cols-2">
-    <div class="card c-teal"><h4>Recall: cluster randomisation</h4><p class="small mb0">DS-205 put whole groups on one arm. Here that means whole cities: six units, hopeless power.</p></div>
-    <div class="card c-cyan"><h4>Switchback</h4><p class="small mb0">Each city switches between rules hour by hour, at random: 6 cities × 14 hours × 14 days = 1,176 blocks.</p></div>
+  <div class="callout recap"><b>Recap.</b> <dfn data-term="cluster randomisation|cluster|clusters">Cluster randomisation</dfn> puts whole groups of units on one arm.</div>
+  <div class="cols cols-2 mt-s">
+    <div class="card c-teal"><h4>Whole cities</h4><p class="small mb0">Each city on one arm for the whole test: six units, hopeless power.</p></div>
+    <div class="card c-cyan frag"><h4><dfn data-term="switchback|switchbacks|switchback design">Switchback</dfn></h4><p class="small mb0">Each city switches between rules hour by hour, at random. One city in one hour is a block: 6 cities × 14 hours × 14 days = 1,176 blocks.</p></div>
   </div>
-  <p class="small mt">A <b>block</b> is one city in one hour. Inside a block every order has the same rule, so nobody jumps a queue of the other arm.</p>
-  <p class="small">A switchback reuses each city many times. The price: one period can spill into the next, called <b>carryover</b>.</p>
-  <aside class="notes"><p>Cluster randomisation and the design effect belong to DS-205; recall them in one sentence and move on. Bojinov, Simchi-Levi and Zhao give the design and analysis of switchback experiments (course sources). Delivery platforms use switchbacks for dispatch and pricing for exactly this reason.</p></aside>
+  <p class="small mt frag" data-frag="b">Inside a block every order has the same rule, so nobody jumps a queue of the other arm.</p>
+  <p class="small frag">A switchback reuses each city many times. The price: one period can spill into the next, called <dfn>carryover</dfn>.</p>
+  <aside class="notes"><p>The recap line is all the room needs on cluster randomisation; depth on it and on the design effect is in DS-205. Ask before press 1: whole cities are too few; what else could be the unit? Press 1: the switchback and its blocks. Press 2: why a block removes the queue-jumping. Press 3: its price, carryover. Bojinov, Simchi-Levi and Zhao give the design and analysis of switchback experiments (course sources). Delivery platforms use switchbacks for dispatch and pricing for exactly this reason.</p></aside>
 </section>
 
 <section class="slide" id="switchback-schedule" data-lo="LO5" data-label="A schedule">
-  <div class="kicker">Lab 3.4, step 1</div>
+  <div class="kicker">One schedule</div>
   <h2>One random schedule: City C1, day 1</h2>
   <div class="flow">
     <div class="step c-teal"><b>Hours 1 to 3</b>new rule</div>
@@ -341,68 +343,68 @@ stop = lam &gt;= 1 / alpha                     # 20 for alpha = 0.05</code></pre
     <div class="step c-teal"><b>Hour 11</b>new rule</div>
     <div class="step c-navy"><b>Hours 12 to 14</b>old rule</div>
   </div>
-  <p class="small mt">Each operating hour of each city and day is assigned by a coin flip; runs of the same rule happen by chance. Each city has its own schedule.</p>
-  <aside class="notes"><p>From the solution run (seed 301): 579 of 1,176 blocks treated. The analysis compares treated and control blocks within the same city and the same hour of the day, which removes most of the variance between blocks.</p></aside>
+  <p class="small mt frag">Each operating hour of each city and day is assigned by a coin flip; runs of the same rule happen by chance. Each city has its own schedule.</p>
+  <aside class="notes"><p>Lab 3.4, step 1. Ask before press 1: who planned the runs of three hours? Press 1: nobody: a coin per hour. From the solution run (seed 301): 579 of 1,176 blocks treated. The analysis compares treated and control blocks within the same city and the same hour of the day, which removes most of the variance between blocks.</p></aside>
 </section>
 
 <section class="slide" id="switchback-estimate" data-lo="LO5" data-label="Estimate">
-  <div class="kicker">Lab 3.4, step 2</div>
-  <h2>Estimate with city and hour fixed effects, block as the unit</h2>
+  <div class="kicker">The analysis</div>
+  <h2>Estimate over blocks, comparing within cities and within hours</h2>
   <pre class="code" data-file="estimate"><code class="language-python">fit = smf.ols("delivery_min ~ treat + C(city) + C(hour)",
               data=blocks).fit(cov_type="HC1")
 fit.params["treat"], fit.bse["treat"]      # one run: -1.19, se 0.30</code></pre>
   <ul class="bullets small mt-s">
-    <li>One row per city-hour block, not per order: the block was randomised.</li>
-    <li>Each block counts once; weight by orders when the decision is about orders.</li>
+    <li class="frag">One row per city-hour block, not per order: the block was randomised.</li>
+    <li class="frag">Each block counts once; weight by orders when the decision is about orders.</li>
   </ul>
-  <div class="callout note mt-s"><b>In plain words.</b> <b>Fixed effects</b> add one term per city and per hour of the day. They remove the gaps between cities and between hours.</div>
-  <aside class="notes"><p>The regression weights every city-hour equally; the global effect of Lab 3.3 weights every order. That is why the switchback's mean estimate, -1.51, sits below the per-order -1.78 in size: busy hours, where the gain is largest, count once like quiet ones.</p></aside>
+  <div class="callout note mt-s frag"><b>In plain words.</b> <dfn data-term="fixed effects|fixed effect">Fixed effects</dfn> add one term per city and per hour of the day. They remove the gaps between cities and between hours.</div>
+  <aside class="notes"><p>Lab 3.4, step 2. Read the regression: the arm, plus one term per city and per hour. Press 1: the unit. Press 2: the weighting. Press 3: the name of the city and hour terms, fixed effects. The regression weights every city-hour equally; the global effect of Lab 3.3 weights every order. That is why the switchback's mean estimate, -1.51, sits below the per-order -1.78 in size: busy hours, where the gain is largest, count once like quiet ones.</p></aside>
 </section>
 
 <section class="slide" id="switchback-power" data-lo="LO5" data-label="Power">
-  <div class="kicker">Lab 3.4, full mode, 200 runs each</div>
-  <h2>Seven days give 95% power; the false-win rate stays near 5%</h2>
+  <div class="kicker">Power of the design</div>
+  <h2>How many days does the switchback need?</h2>
   <table class="t">
     <tr><th class="num">Days</th><th class="num">Mean estimate (min)</th><th class="num">Spread</th><th class="num">Power</th><th class="num">False wins, no effect</th></tr>
-    <tr><td class="num">3</td><td class="num">-1.42</td><td class="num">0.51</td><td class="num">0.80</td><td class="num">0.050</td></tr>
-    <tr class="hl"><td class="num">7</td><td class="num">-1.53</td><td class="num">0.41</td><td class="num">0.95</td><td class="num">0.050</td></tr>
-    <tr><td class="num">14</td><td class="num">-1.51</td><td class="num">0.30</td><td class="num">1.00</td><td class="num">0.035</td></tr>
+    <tr><td class="num">3</td><td class="num frag" data-frag="a">-1.42</td><td class="num frag" data-frag="a">0.51</td><td class="num frag" data-frag="a">0.80</td><td class="num frag" data-frag="a">0.050</td></tr>
+    <tr><td class="num">7</td><td class="num frag" data-frag="b">-1.53</td><td class="num frag" data-frag="b">0.41</td><td class="num frag" data-frag="b">0.95</td><td class="num frag" data-frag="b">0.050</td></tr>
+    <tr><td class="num">14</td><td class="num frag" data-frag="c">-1.51</td><td class="num frag" data-frag="c">0.30</td><td class="num frag" data-frag="c">1.00</td><td class="num frag" data-frag="c">0.035</td></tr>
   </table>
   <p class="small mt">Power is the share of runs that found the real gain. Spread is how much the estimate varies between runs.</p>
-  <aside class="notes"><p>LO5's evidence, second half: the power of the new design. The false-win rate is measured with the batching gain set to zero, where the rule has no global effect. With 200 runs the band around 5% is about plus or minus 3 points, so 3.5% is consistent with 5%.</p></aside>
+  <aside class="notes"><p>Lab 3.4, full mode, 200 runs each. Ask before press 1: how many days for 80% power? Press 1 to 3: one length each; seven days give 95% power, and the false-win rate stays near 5%. LO5's evidence, second half: the power of the new design. The false-win rate is measured with the batching gain set to zero, where the rule has no global effect. With 200 runs the band around 5% is about plus or minus 3 points, so 3.5% is consistent with 5%.</p></aside>
 </section>
 
 <section class="slide" id="switchback-one-run" data-lo="LO5" data-label="Worked: one run">
-  <div class="kicker">Lab 3.4, worked</div>
-  <h2>One 14-day switchback: a gain of 1.19 minutes, and an honest standard error</h2>
+  <div class="kicker">One run, worked</div>
+  <h2>One 14-day switchback, from estimate to interval</h2>
   <ol class="bullets small">
     <li>1,176 city-hour blocks; a coin gave 579 of them the new rule.</li>
-    <li>The regression with city and hour effects gives -1.188 minutes, standard error 0.297.</li>
-    <li>z = -1.188 / 0.297 = -4.0, so p = 0.00006.</li>
-    <li>95% interval: -1.188 ± 1.96 × 0.297 = -1.188 ± 0.582, so -1.77 to -0.61 minutes.</li>
-    <li>Check the error: 200 reruns of 14 days spread by 0.30 too.</li>
+    <li class="frag">The regression with city and hour effects gives -1.188 minutes, standard error 0.297.</li>
+    <li class="frag">z = -1.188 / 0.297 = -4.0, so p = 0.00006.</li>
+    <li class="frag">95% interval: -1.188 ± 1.96 × 0.297 = -1.188 ± 0.582, so -1.77 to -0.61 minutes.</li>
+    <li class="frag" data-frag="d">Check the error: 200 reruns of 14 days spread by 0.30 too.</li>
   </ol>
-  <div class="callout tip mt-s"><b>So.</b> With blocks as the unit, the standard error matches the real spread. The interval covers the design's mean, -1.51.</div>
-  <aside class="notes"><p>The single run is step 2 of the solution of Lab 3.4 (seed 301; reference d3_4_one: -1.188, se 0.297, p = 0.000064); the 579 treated blocks are from the schedule cell. The spread of 0.30 and the mean of -1.51 are the 14-day row of the power grid (d3_4_grid, 200 runs, sd 0.3005). Unrounded, z = -4.00 and the interval is -1.77 to -0.61. Contrast with Day 2's ratio metric: there the per-session standard error was 2.6 times too small; here the per-block one agrees with the reruns.</p></aside>
+  <div class="callout tip mt-s frag" data-frag="d"><b>So.</b> With blocks as the unit, the standard error matches the real spread. The interval covers the design's mean, -1.51.</div>
+  <aside class="notes"><p>Press 1: the estimate. Press 2: z and p. Press 3: the interval. Ask before press 4: is the standard error honest? Press 4: the reruns agree. The single run is step 2 of the solution of Lab 3.4 (seed 301; reference d3_4_one: -1.188, se 0.297, p = 0.000064); the 579 treated blocks are from the schedule cell. The spread of 0.30 and the mean of -1.51 are the 14-day row of the power grid (d3_4_grid, 200 runs, sd 0.3005). Unrounded, z = -4.00 and the interval is -1.77 to -0.61. Contrast with Day 2's ratio metric: there the per-session standard error was 2.6 times too small; here the per-block one agrees with the reruns.</p></aside>
 </section>
 
 <section class="slide" id="carryover" data-lo="LO5" data-label="Carryover">
-  <div class="kicker">Lab 3.4, step 4</div>
-  <h2>Carryover between hours is small in this simulator, so measure it</h2>
+  <div class="kicker">Spill between hours</div>
+  <h2>How much does carryover move the estimate here?</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
       <li>Unfinished deliveries spill into the next hour, whichever rule it has.</li>
-      <li>Measured: switchback with carryover -1.51 minutes, without -1.49.</li>
-      <li>In a real city the spill can be larger: test two-hour blocks, or drop the first hour after each switch.</li>
+      <li class="frag">Measured: switchback with carryover -1.51 minutes, without -1.49.</li>
+      <li class="frag">In a real city the spill can be larger: test two-hour blocks, or drop the first hour after each switch.</li>
     </ul>
-    <div class="callout note"><b>An honest finding.</b> The design choice here is the weighting, not the block length. Your marketplace may differ: simulate yours.</div>
+    <div class="callout note frag"><b>An honest finding.</b> The design choice here is the weighting, not the block length. Your marketplace may differ: simulate yours.</div>
   </div>
-  <aside class="notes"><p>The simulator's spill applies to both arms almost equally, which is why the bias is near zero. Do not generalise this number; generalise the method: simulate the design with and without the nuisance and compare.</p></aside>
+  <aside class="notes"><p>Lab 3.4, step 4. Ask before press 1: will the spill move the estimate much? Press 1: hardly, in this simulator. Press 2: what to do in a real city. Press 3: the honest finding. The simulator's spill applies to both arms almost equally, which is why the bias is near zero. Do not generalise this number; generalise the method: simulate the design with and without the nuisance and compare.</p></aside>
 </section>
 
 <section class="slide" id="check-switchback" data-lo="LO5">
   <div class="kicker">Checkpoint</div>
-  <h2>What is the unit of analysis in a switchback?</h2>
+  <h2>Which unit must a switchback's standard error count?</h2>
   <div class="quiz" data-type="single" data-lo="LO5">
     <p class="lead">The courier team's switchback randomised 1,176 city-hour blocks; they contain about 83,000 orders. The analyst computes the standard error from the 83,000 orders as independent rows. What is wrong?</p>
     <div class="opts">
@@ -424,20 +426,20 @@ fit.params["treat"], fit.bse["treat"]      # one run: -1.19, se 0.30</code></pre
   <div class="kicker">Day 3</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Plan the looks</h4><p class="small mb0">Daily peeking gave 28% false wins; a spending plan gave 5% and stopped a week early.</p></div>
-    <div class="card c-purple"><h4>Or pay for freedom</h4><p class="small mb0">Always-valid tests survive any looking, at a large cost in power over a fixed horizon.</p></div>
-    <div class="card c-coral"><h4>Randomise what is shared</h4><p class="small mb0">Shared couriers made a 1.8-minute gain look like 10.4.</p></div>
+    <div class="card c-teal frag"><h4>Plan the looks</h4><p class="small mb0">Daily peeking gave 28% false wins; a spending plan gave 5% and stopped a week early.</p></div>
+    <div class="card c-purple frag"><h4>Or pay for freedom</h4><p class="small mb0">Always-valid tests survive any looking, at a large cost in power over a fixed horizon.</p></div>
+    <div class="card c-coral frag"><h4>Randomise what is shared</h4><p class="small mb0">Shared couriers made a 1.8-minute gain look like 10.4.</p></div>
   </div>
-  <aside class="notes"><p>Ask: which of your team's tests share a resource between treated and control users?</p></aside>
+  <aside class="notes"><p>Ask the room for the day's three lessons before each press; one card per press. Then ask: which of your team's tests share a resource between treated and control users?</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Day 4</div>
   <h2>Next: deciding, and defending the decision</h2>
   <ul class="bullets">
-    <li>The chat-assistant test and its harm guardrail</li>
-    <li>Many metrics, twenty segments and the false wins hiding in them</li>
-    <li>A one-page recommendation and the review board</li>
+    <li class="frag">The chat-assistant test and its harm guardrail</li>
+    <li class="frag">Many metrics, twenty segments and the false wins hiding in them</li>
+    <li class="frag">A one-page recommendation and the review board</li>
   </ul>
-  <aside class="notes"><p>Ask participants to think about which AI-feature change they would like for the capstone; Lab 4.4 makes the choice.</p></aside>
+  <aside class="notes"><p>One press per line. Ask participants to think about which AI-feature change they would like for the capstone; Lab 4.4 makes the choice.</p></aside>
 </section>
