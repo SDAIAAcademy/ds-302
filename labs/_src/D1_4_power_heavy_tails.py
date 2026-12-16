@@ -219,9 +219,9 @@ U.check(d_ord < d_rev, "orders per customer needs far less traffic than revenue 
 #    more customers does revenue need? <details><summary>Answer</summary>(1.46 / 1.03) squared, about 2.0: the
 #    size grows with the square of the coefficient of variation.</details>
 # 2. Why simulate when the formula exists? <details><summary>Answer</summary>The simulation uses the metric's real
-#    distribution and the real analysis (capping, triggering, a sequential plan), where the formula's assumptions
+#    distribution and the real analysis (limits on large orders, triggering, daily looks), where the formula's assumptions
 #    may not hold.</details>
 # 3. You size on all customers but analyse triggered ones. What goes wrong? <details><summary>Answer</summary>The
 #    sigma, the mean and the traffic all differ; the test can be badly over- or under-powered.</details>
 #
-# **Carry forward.** Day 2 narrows the same interval with capping, pre-period data and strata.
+# **Carry forward.** Day 2 narrows the same interval by limiting large orders, with pre-period data and with groups of similar customers.

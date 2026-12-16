@@ -216,7 +216,7 @@ U.check(balance_p > 0.001, "trigger rates do not differ between the arms")
 # ## ✱ Stretch · Orders after exposure only
 #
 # Count only orders on or after each customer's exposure day. The difference does not change much, but the
-# control mean falls: why? Which version would you pre-register, and why must it be computed the same way in
+# control mean falls: why? Which version would you write into the analysis plan before the test, and why must it be computed the same way in
 # both arms?
 
 # %% [markdown]

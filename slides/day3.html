@@ -28,7 +28,7 @@
 <section class="slide" id="peeking-cost" data-lo="LO3" data-label="Peeking">
   <div class="kicker">Looking every day</div>
   <h2>Stop at the first p below 0.05: how many false wins?</h2>
-  <div class="callout recap"><b>Recap.</b> <dfn data-term="peeking|peek|peeks|optional stopping">Peeking</dfn> is checking a running test and stopping as soon as p falls below 0.05.</div>
+  <div class="callout recap"><b>Recap.</b> <dfn data-term="peeking|peek|peeks|optional stopping">Peeking</dfn>, also called optional stopping, is checking a running test and stopping as soon as p falls below 0.05.</div>
   <div class="cols cols-2 mt-s">
     <div class="stat frag"><div class="big">28.1%</div><div class="lbl">of 4,000 simulated tests with no effect cross 1.96 on at least one of 28 daily looks</div></div>
     <ul class="bullets small">
@@ -147,7 +147,7 @@
     <ul class="bullets">
       <li class="frag">No plan of looks, no maximum duration.</li>
       <li class="frag">Its statistic is a <dfn data-term="likelihood ratio|likelihood ratios">likelihood ratio</dfn>, how likely the data are with an effect against without one, averaged over possible effects.</li>
-      <li class="frag">Under no effect its expected value stays at 1 at every look, a <dfn data-term="martingale|martingales">martingale</dfn>, so the chance it ever reaches 1 / alpha is at most alpha.</li>
+      <li class="frag">Under no effect, its expected next value, given the looks so far, equals its current value, and it starts at 1: a <dfn data-term="martingale|martingales">martingale</dfn>, so the chance it ever reaches 1 / alpha is at most alpha.</li>
     </ul>
     <div class="card c-purple frag"><h4>Names you will meet</h4><p class="small mb0"><dfn data-term="mSPRT|mixture sequential probability ratio test">mixture sequential probability ratio test (mSPRT)</dfn>, confidence sequences, anytime-valid inference.</p></div>
   </div>
@@ -319,9 +319,9 @@ stop = lam &gt;= 1 / alpha                     # 20 for alpha = 0.05</code></pre
 <!-- ======================= SESSION 4 ======================= -->
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
-<section class="slide" id="randomise-the-cluster" data-lo="LO5" data-label="City-hours">
-  <div class="kicker">The fix: randomise in time</div>
-  <h2>Randomise what shares the couriers: the city-hour</h2>
+<section class="slide" id="randomise-the-cluster" data-lo="LO5" data-label="The unit">
+  <div class="kicker">Choosing the unit</div>
+  <h2>Randomise what shares the couriers</h2>
   <div class="callout recap"><b>Recap.</b> <dfn data-term="cluster randomisation|cluster|clusters">Cluster randomisation</dfn> puts whole groups of units on one arm.</div>
   <div class="cols cols-2 mt-s">
     <div class="card c-teal"><h4>Whole cities</h4><p class="small mb0">Each city on one arm for the whole test: six units, hopeless power.</p></div>

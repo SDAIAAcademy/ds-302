@@ -197,7 +197,7 @@ U.check(FINDING["test"] == "T-203" and FINDING["build"] == "7.4", "T-203, build 
 #    on every test, often every day; a strict threshold keeps false alarms rare, and real mismatches are usually
 #    far below it.</details>
 # 3. An A/A over 500 reshuffles gives 9% false wins. What does that tell you? <details><summary>Answer</summary>The
-#    analysis is wrong for this data: often the unit of analysis does not match the unit of randomisation, or the
+#    analysis is wrong for this data: often it counts smaller units (orders) than the ones randomised (customers), or the
 #    variance is underestimated.</details>
 #
 # **Carry forward.** Lab 4.4 checks a write-up for exactly this fault.
