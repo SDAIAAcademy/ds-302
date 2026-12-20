@@ -25,10 +25,10 @@ on a short path: `set UV_PROJECT_ENVIRONMENT=C:\uvenv` before `uv sync`.
 
 ## Before and after the course
 
-- **Pre-work (two hours).** Study power and the two-sample test: what alpha and power mean, the standard error
-  of a difference in means, and the sample-size formula that Day 1 Session 4 starts from. DS-201 and DS-205 teach
-  them in depth. Then take the entry quiz: the Day 1 questions on the practice page of the course site, without an
-  assistant. Run `00_setup_check.ipynb` at the end.
+- **Before Day 1.** Revise what alpha and power mean, the standard error of a difference in means, the sample-size
+  formula that Day 1 Session 4 starts from, and joins and window functions in SQL. DS-201 and DS-205 teach the
+  first three in depth. Run `00_setup_check.ipynb` once. The practice questions on the course page are a
+  self-check for each day, without marks.
 - **Follow-up (tracked).** Within the period your trainer sets, review one experiment from your workplace, or a
   public write-up, against the review board's checklist of Lab 4.4, and submit the one-page review.
 

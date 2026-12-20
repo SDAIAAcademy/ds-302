@@ -1,7 +1,7 @@
 ---
 course: "Online Experiments and A/B Testing"
 code: "DS-302"
-version: "2027.5.1"
+version: "2027.6.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-302/index.html"
@@ -19,7 +19,7 @@ Participants run the statistics behind an experimentation programme that include
 
 **Who it is for:** Specialists. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.
 
-**Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
+**Format:** Intensive: 4 teaching days of four sessions and a capstone day, with a short revision list before Day 1 and a tracked follow-up task
 
 ## The case study
 
@@ -167,7 +167,7 @@ A design and analysis pack for an AI-feature change (pre-registration, sequentia
 - DS-201 Statistical Inference by Simulation
 - DS-205 Designing and Reading Experiments
 - Writes SQL with joins and window functions over event logs
-- Pre-work: two hours on power and the two-sample test, with an entry quiz (see labs/README.md)
+- Before Day 1: revise power and the two-sample test (the list is in labs/README.md)
 - Setup: a laptop processor with uv, or Google Colab. No lab calls a model or downloads one. Run 00_setup_check before Day 1.
 
 ## Sources
@@ -203,4 +203,4 @@ A design and analysis pack for an AI-feature change (pre-registration, sequentia
 
 SDAIA Academy · Data Science Track · Online Experiments and A/B Testing
 
-Course version 2027.5.1 · engine 1.1.2 · built 2026-12-20 · commit 4b498be
+Course version 2027.6.0 · engine 1.1.2 · built 2026-12-20 · commit e6b8a1d
