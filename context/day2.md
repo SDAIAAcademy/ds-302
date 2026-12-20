@@ -1,7 +1,7 @@
 ---
 course: "Online Experiments and A/B Testing"
 code: "DS-302"
-version: "2027.5.0"
+version: "2027.5.1"
 deck: "day2"
 day: 2
 language: "en"
@@ -148,7 +148,7 @@ Smallest at the 99th percentile: less noise is worth a small bias.
 **Question:** The analyst wants to cap order value at the 99th percentile for T-101's revenue metric. Which data should set the cap?
 
 - A. Order values from both arms pooled, or from history before the test
-- B. Order values of the control arm only
+- B. Control's order values, to cap the control arm only
 - C. Each arm's own 99th percentile
 - D. Whichever cap gives the smallest p-value
 
@@ -275,7 +275,7 @@ Gain = 1 / (1 - rho²). Orders: rho = 0.85. Revenue: rho = 0.59, so 1 / (1 - 0.3
 
 - A. Number of searches during the test
 - B. Revenue during the test
-- C. Day of the first search in the test
+- C. Day of the last search in the test
 - D. Revenue in the 28 pre-period days
 
 #### [day2#lab-2-2] Regression adjustment with 28 pre-period days
@@ -502,7 +502,7 @@ On a 3,000-customer pilot repeated 1,000 times, city post-stratification cut the
 
 Lab 2.4 · 25 min
 
-Estimate a city-stratified test with and without post-stratification, on the full test and on a small pilot.
+Estimate the search test with and without post-stratification by city, on the full test and on a small pilot.
 
 [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-302/blob/main/labs/D2_4_stratification.ipynb)
 

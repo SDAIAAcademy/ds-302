@@ -1,7 +1,7 @@
 ---
 course: "Online Experiments and A/B Testing"
 code: "DS-302"
-version: "2027.5.0"
+version: "2027.5.1"
 deck: "day4"
 day: 4
 language: "en"
@@ -70,7 +70,7 @@ Course map: Day 4 of 4, session 1 of 4
 
 *The chat-assistant test*
 
-- 60,203 customers with the chat assistant, 59,797 with the old help menu, four weeks.
+- 59,797 customers with the chat assistant, 60,203 with the old help menu, four weeks.
 - Primary: orders per customer over the four weeks.
 - Guardrails: p95 response time at most 5 s, cost per conversation at most 0.12 SAR, complaints at most +1.0 per 1,000 orders.
 - **Harm guardrail:** wrong ingredient or allergen complaints at most +0.3 per 1,000 orders, judged on the upper bound.

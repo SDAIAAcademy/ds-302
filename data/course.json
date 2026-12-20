@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.1.1",
+  "engine": "1.1.2",
   "build": {
-    "at": "2026-12-16T15:19:41Z",
-    "version": "2027.5.0",
-    "commit": "5e2f371"
+    "at": "2026-12-20T06:51:19Z",
+    "version": "2027.5.1",
+    "commit": "4b498be"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ds-302",
     "code": "DS-302",
-    "version": "2027.5.0",
+    "version": "2027.5.1",
     "title": "Online Experiments and A/B Testing",
     "tagline": "Run trustworthy online experiments, including tests of AI features, and defend a launch, iterate or stop decision with the right interval",
     "description": "Participants run the statistics behind an experimentation programme that includes tests of AI features. On a synthetic event stream from a fictional food-delivery marketplace (the case organisation), they check tests for trust problems, analyse triggered exposure, reduce variance with pre-experiment data, compute intervals for ratio metrics, design sequential tests for daily monitoring, set guardrails for latency, cost and harm, and measure interference through shared couriers, ending on a mock review board that decides launch, iterate or stop.",
@@ -452,7 +452,7 @@
             "lab": {
               "id": "2.4",
               "title": "City strata in the search test",
-              "summary": "Estimate a city-stratified test with and without post-stratification, on the full test and on a small pilot.",
+              "summary": "Estimate the search test with and without post-stratification by city, on the full test and on a small pilot.",
               "minutes": 25,
               "href": "../labs/D2_4_stratification.ipynb",
               "steps": [

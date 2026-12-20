@@ -1,7 +1,7 @@
 ---
 course: "Online Experiments and A/B Testing"
 code: "DS-302"
-version: "2027.5.0"
+version: "2027.5.1"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-302/index.html"
@@ -203,4 +203,4 @@ A design and analysis pack for an AI-feature change (pre-registration, sequentia
 
 SDAIA Academy · Data Science Track · Online Experiments and A/B Testing
 
-Course version 2027.5.0 · engine 1.1.1 · built 2026-12-16 · commit 5e2f371
+Course version 2027.5.1 · engine 1.1.2 · built 2026-12-20 · commit 4b498be

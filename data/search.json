@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.1.1",
+  "engine": "1.1.2",
   "build": {
-    "at": "2026-12-16T15:19:41Z",
-    "version": "2027.5.0",
-    "commit": "5e2f371"
+    "at": "2026-12-20T06:51:19Z",
+    "version": "2027.5.1",
+    "commit": "4b498be"
   },
   "lang": "en",
   "dir": "ltr",
@@ -483,7 +483,7 @@
       "n": 11,
       "session": 1,
       "title": "Where does the cap come from?",
-      "text": "Checkpoint Where does the cap come from? The analyst wants to cap order value at the 99th percentile for T-101's revenue metric. Which data should set the cap? Order values from both arms pooled, or from history before the test Order values of the control arm only Each arm's own 99th percentile Whichever cap gives the smallest p-value",
+      "text": "Checkpoint Where does the cap come from? The analyst wants to cap order value at the 99th percentile for T-101's revenue metric. Which data should set the cap? Order values from both arms pooled, or from history before the test Control's order values, to cap the control arm only Each arm's own 99th percentile Whichever cap gives the smallest p-value",
       "href": "../slides/day2.html#check-capping"
     },
     {
@@ -564,7 +564,7 @@
       "n": 20,
       "session": 2,
       "title": "What can go into the adjustment?",
-      "text": "Checkpoint What can go into the adjustment? The analyst wants a stronger adjustment for T-101 and considers adding one more covariate to the regression. Which one is safe? Number of searches during the test Revenue during the test Day of the first search in the test Revenue in the 28 pre-period days",
+      "text": "Checkpoint What can go into the adjustment? The analyst wants a stronger adjustment for T-101 and considers adding one more covariate to the regression. Which one is safe? Number of searches during the test Revenue during the test Day of the last search in the test Revenue in the 28 pre-period days",
       "href": "../slides/day2.html#check-cuped"
     },
     {
@@ -717,7 +717,7 @@
       "n": 37,
       "session": 4,
       "title": "City strata in the search test",
-      "text": "Lab 2.4 · 25 min City strata in the search test Estimate a city-stratified test with and without post-stratification, on the full test and on a small pilot. Open in Colab Orders by city: how much the cities differ 4 min The simple difference and its standard error 4 min The post-stratified estimate and standard error 7 min A 3,000-customer pilot, 1,000 times 6 min When strata help: write two sentences 4 min ✱ Stretch: Stratify on deciles of pre-period orders and compare with Lab 2.2",
+      "text": "Lab 2.4 · 25 min City strata in the search test Estimate the search test with and without post-stratification by city, on the full test and on a small pilot. Open in Colab Orders by city: how much the cities differ 4 min The simple difference and its standard error 4 min The post-stratified estimate and standard error 7 min A 3,000-customer pilot, 1,000 times 6 min When strata help: write two sentences 4 min ✱ Stretch: Stratify on deciles of pre-period orders and compare with Lab 2.2",
       "href": "../slides/day2.html#lab-2-4"
     },
     {
@@ -1140,7 +1140,7 @@
       "n": 6,
       "session": 1,
       "title": "T-401: an in-app chat assistant replaces the help menu for half the customers",
-      "text": "The chat-assistant test T-401: an in-app chat assistant replaces the help menu for half the customers 60,203 customers with the chat assistant, 59,797 with the old help menu, four weeks. Primary: orders per customer over the four weeks. Guardrails: p95 response time at most 5 s, cost per conversation at most 0.12 SAR, complaints at most +1.0 per 1,000 orders. Harm guardrail: wrong ingredient or allergen complaints at most +0.3 per 1,000 orders, judged on the upper bound. The written rule Stop if the harm guardrail fails. Otherwise launch if the primary interval is above zero and every guardrail holds; iterate if a non-harm guardrail fails.",
+      "text": "The chat-assistant test T-401: an in-app chat assistant replaces the help menu for half the customers 59,797 customers with the chat assistant, 60,203 with the old help menu, four weeks. Primary: orders per customer over the four weeks. Guardrails: p95 response time at most 5 s, cost per conversation at most 0.12 SAR, complaints at most +1.0 per 1,000 orders. Harm guardrail: wrong ingredient or allergen complaints at most +0.3 per 1,000 orders, judged on the upper bound. The written rule Stop if the harm guardrail fails. Otherwise launch if the primary interval is above zero and every guardrail holds; iterate if a non-harm guardrail fails.",
       "href": "../slides/day4.html#chat-assistant-test"
     },
     {
