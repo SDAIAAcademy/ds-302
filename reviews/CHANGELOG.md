@@ -4,7 +4,7 @@
 
 The course now promises only what it holds. Text only: no lab code, data, outcome, checkpoint key or practice question changed.
 
-- Assessment: the supervised entry and exit checks are no longer promised, because the course holds no items for them. Their 20% is shared between the other two parts: the capstone counts for 75% and the review-board defence for 25%. Passing is 70% overall and at least 60% on the capstone rubric. Changed in the README and the capstone brief.
+- Assessment: the supervised entry and exit checks are no longer promised, because the course holds no items for them. Their 20% is shared between the other two parts: the capstone counts for 75% and the review-board defence for 25%. Passing is 70% overall and at least 60% on the capstone rubric. Changed in the README, the capstone brief and a note of the capstone deck.
 - Before Day 1: the two hours of pre-work and the entry quiz had no file of their own. A short revision list takes their place, with the setup check and the practice questions as a self-check without marks. Changed in the README, the labs' README, the prerequisites, the format line and the notes of three Day 1 slides.
 
 ## 2027.5.1 (2026-12-20)
