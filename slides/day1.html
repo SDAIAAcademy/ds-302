@@ -26,7 +26,7 @@ uv run jupyter lab
       <li class="frag"><b>Quick mode</b>: <code>DS302_QUICK=1</code> uses 30,000 customers in place of 200,000. The slides quote full mode.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Ask everyone to run the setup check now, while you introduce the case. It prints the library versions and generates the stream (about 15 seconds on a laptop in full mode); the generator uses fixed seeds, so every machine gets the same data. Press 1: nothing to download. Press 2: no key and no model call. Press 3: quick mode, for slow laptops. On Windows, if an import fails with a long path error, set UV_PROJECT_ENVIRONMENT to a short folder before uv sync; labs/README.md says how. Ask who did the pre-work quiz on power and the two-sample test: Session 4 builds on it.</p></aside>
+  <aside class="notes"><p>Ask everyone to run the setup check now, while you introduce the case. It prints the library versions and generates the stream (about 15 seconds on a laptop in full mode); the generator uses fixed seeds, so every machine gets the same data. Press 1: nothing to download. Press 2: no key and no model call. Press 3: quick mode, for slow laptops. On Windows, if an import fails with a long path error, set UV_PROJECT_ENVIRONMENT to a short folder before uv sync; labs/README.md says how. Ask who revised power and the two-sample test: Session 4 builds on them.</p></aside>
 </section>
 
 <section class="slide" id="meet-the-marketplace" data-label="The case">
@@ -52,7 +52,7 @@ uv run jupyter lab
     <li class="frag"><dfn data-term="power|powered">Power</dfn>: the chance a test detects a true effect of a given size; 80% is usual.</li>
     <li class="frag">An estimate has <dfn data-term="bias|biased|unbiased|biases">bias</dfn> when it misses the truth on average, however large the test.</li>
   </ul>
-  <aside class="notes"><p>A refresher, not a lesson: one line each, about two minutes in all. Before each press, say the term and ask the room for it in their own words, then show the line. Press 1: the A/B test and its words, arm, control and treatment, used on every slide. Press 2: variance and the standard deviation; Day 1 sizes tests with them and Day 2 shrinks them. Press 3: the standard error and the 95% interval, the unit of every result in the course. Press 4: the p-value, alpha and the word significant. Press 5: power, which Session 4 needs. Press 6: bias, which Days 2 and 3 measure. The pre-work practised power and the two-sample test; if several people struggle with a line, point them to the pre-work. Depth on all six is in DS-201 and DS-205.</p></aside>
+  <aside class="notes"><p>A refresher, not a lesson: one line each, about two minutes in all. Before each press, say the term and ask the room for it in their own words, then show the line. Press 1: the A/B test and its words, arm, control and treatment, used on every slide. Press 2: variance and the standard deviation; Day 1 sizes tests with them and Day 2 shrinks them. Press 3: the standard error and the 95% interval, the unit of every result in the course. Press 4: the p-value, alpha and the word significant. Press 5: power, which Session 4 needs. Press 6: bias, which Days 2 and 3 measure. The revision list in labs/README.md names power and the two-sample test; if several people struggle with a line, point them to it. Depth on all six is in DS-201 and DS-205.</p></aside>
 </section>
 
 <!-- ======================= SESSION 1 ======================= -->
@@ -361,7 +361,7 @@ left join (select customer_id, min(day) as exposed_day
     <li class="frag">Revenue's few giant orders inflate its SD: 747 SAR on a mean of 511.</li>
     <li class="frag">Day 2 is about making the SD smaller.</li>
   </ul>
-  <aside class="notes"><p>The recap line is the formula the room needs, used as a tool; depth on power and sample size is in DS-205, and the pre-work practised it. 7.85 is (1.96 + 0.84)², the lines for 5% two-sided and 80% power. If the entry quiz showed gaps in power, point to the pre-work for the evening and move on. Press 1: the square, which is why the tail matters. Press 2: the tail inflates the SD. Press 3: tomorrow's subject.</p></aside>
+  <aside class="notes"><p>The recap line is the formula the room needs, used as a tool; depth on power and sample size is in DS-205. 7.85 is (1.96 + 0.84)², the lines for 5% two-sided and 80% power. If the room shows gaps in power, point to the revision list in labs/README.md for the evening and move on. Press 1: the square, which is why the tail matters. Press 2: the tail inflates the SD. Press 3: tomorrow's subject.</p></aside>
 </section>
 
 <section class="slide" id="cv-decides" data-lo="LO4" data-label="Relative lift">

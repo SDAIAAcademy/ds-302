@@ -65,8 +65,8 @@ Every number in the pack comes from code in the repository that reruns from `cap
 | Recommendation | 20 |
 | Reproducibility | 10 |
 
-The capstone counts for 60% of the course result and you need at least 60% on this rubric. The review-board
-defence counts for 20%, and the supervised entry and exit checks for 20%. The pass mark is 70% overall.
+The capstone counts for 75% of the course result and you need at least 60% on this rubric. The review-board
+defence counts for 25%. The pass mark is 70% overall.
 
 **AI policy.** AI-full: an assistant may write code with you. You defend every number live, including a power
 calculation rerun on the traffic or the pre-period the assessor chooses.

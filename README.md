@@ -9,7 +9,7 @@ Run trustworthy online experiments, including tests of AI features, and defend a
 
 Participants run the statistics behind an experimentation programme that includes tests of AI features. On a synthetic event stream from a fictional food-delivery marketplace (the case organisation), they check tests for trust problems, analyse triggered exposure, reduce variance with pre-experiment data, compute intervals for ratio metrics, design sequential tests for daily monitoring, set guardrails for latency, cost and harm, and measure interference through shared couriers, ending on a mock review board that decides launch, iterate or stop.
 
-**Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
+**Format:** Intensive: 4 teaching days of four sessions and a capstone day, with a short revision list before Day 1 and a tracked follow-up task
 
 **Course page:** https://sdaiaacademy.github.io/ds-302/
 <!-- /academy:title -->
@@ -47,9 +47,9 @@ All data is synthetic and deterministic. `labs/marketplace.py` generates, with f
 
 Four teaching days of four sessions, then a capstone day. Each session is about 50 minutes: 20 to 25 minutes of ideas and demonstration, a checkpoint, then a 25-minute lab in a notebook that starts from a supplied reference state. No lab depends on another.
 
-- **Pre-work** (two hours): power and the two-sample test, with an entry quiz. The practice page of the course site holds the questions; DS-201 and DS-205 cover the ground.
-- **Assessment**: AI-off entry and exit checks on power, intervals and trust problems (20%); the capstone rubric (60%); the review-board defence (20%). Passing needs 70% overall and at least 60% on both the capstone rubric and the supervised check.
-- **AI use**: no AI help in the supervised checks and in the first attempt at power and interval calculations (Labs 1.4, 2.2, 2.3 and 2.4 say so); an assistant as a tutor in the other labs, hinting without writing the analysis; full use in the capstone, which is defended live.
+- **Before Day 1**: revise what alpha and power mean, the standard error of a difference in means, the sample-size formula for a two-sample test, and joins and window functions in SQL. DS-201 and DS-205 cover the first three. Run `labs/00_setup_check.ipynb` once. The practice questions on the course page are a self-check for each day, without marks.
+- **Assessment**: the capstone rubric (75%) and the review-board defence (25%). Passing needs 70% overall and at least 60% on the capstone rubric.
+- **AI use**: no AI help in the first attempt at power and interval calculations (Labs 1.4, 2.2, 2.3 and 2.4 say so); an assistant as a tutor in the other labs, hinting without writing the analysis; full use in the capstone, which is defended live.
 - **Follow-up**: review one experiment from your workplace or a public write-up against the review checklist of Lab 4.4.
 - **Responsible use**: experiments are run on people. Harm guardrails (complaints, wrong-information complaints, courier earnings) sit beside business metrics, the board stops a test whose harm guardrail worsens, and Lab 1.3 decides which event data a test may use under purpose limitation.
 

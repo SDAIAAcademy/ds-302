@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "ds-302",
   "code": "DS-302",
-  "version": "2027.5.1",
+  "version": "2027.6.0",
   "lang": "en",
   "title": {
     "en": "Online Experiments and A/B Testing",
@@ -22,7 +22,7 @@
     "DS-201 Statistical Inference by Simulation",
     "DS-205 Designing and Reading Experiments",
     "Writes SQL with joins and window functions over event logs",
-    "Pre-work: two hours on power and the two-sample test, with an entry quiz (see labs/README.md)",
+    "Before Day 1: revise power and the two-sample test (the list is in labs/README.md)",
     "Setup: a laptop processor with uv, or Google Colab. No lab calls a model or downloads one. Run 00_setup_check before Day 1."
   ],
   "site": {
@@ -72,7 +72,7 @@
     "summary": "The case organisation is a fictional food-delivery marketplace in six Saudi cities whose experimentation programme now tests AI features: AI-ranked search and an in-app chat assistant. Participants check its tests for trust problems, size and analyse the AI-ranked search test with variance reduction and ratio intervals, monitor tests daily without inflating false wins, measure how a dispatch test is biased by shared couriers, and sit on its review board. All data is synthetic and generated with fixed seeds: 200,000 customers, about two million orders, a daily-peeking simulator and a marketplace simulator."
   },
   "format": "intensive",
-  "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",
+  "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with a short revision list before Day 1 and a tracked follow-up task",
   "hours": {
     "instruction": 6,
     "lab": 7,
