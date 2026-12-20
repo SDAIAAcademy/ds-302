@@ -22,7 +22,7 @@ Participants run the statistics behind an experimentation programme that include
 | LO2 | Compute intervals for ratio metrics with the delta method and with a bootstrap over the randomisation unit, given order-level logs from a customer-randomised test | Applied | two agreeing intervals and a note on why the naive one is too narrow |
 | LO3 | Implement group sequential and always-valid tests and measure their false-positive rates under daily monitoring by simulation, given a simulator with and without a true effect | Applied | error rates at or below the nominal level, with expected stopping times |
 | LO4 | Design the metric set, power and decision rule for launching an AI feature, given a proposed AI-ranked search change with goals and expected traffic | Performance | a pre-registration with guardrail thresholds, sample size and a written decision rule |
-| LO5 | Diagnose interference in a marketplace test and design a cluster or switchback alternative with its power, given a simulator in which treated customers take couriers from control customers | Performance | a memo quantifying the naive bias and the power of the new design |
+| LO5 | Diagnose interference in a marketplace test and design a switchback alternative with its power, given a simulator in which treated customers take couriers from control customers | Performance | a memo quantifying the naive bias and the power of the new design |
 | LO6 | Review experiment write-ups and decide launch, iterate or stop for each, given five write-ups with seeded faults such as sample ratio mismatch, peeking and novelty decay | Performance | a review log scored against reference decisions |
 
 <!-- academy:units -->

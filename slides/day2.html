@@ -122,7 +122,7 @@ revenue = v.groupby(orders.customer_id).sum()</code></pre>
     <p class="lead">The analyst wants to cap order value at the 99th percentile for T-101's revenue metric. Which data should set the cap?</p>
     <div class="opts">
       <div class="opt" data-ok>Order values from both arms pooled, or from history before the test</div>
-      <div class="opt" data-why="Thinks the control arm is neutral, but a cap set by control's own extremes rests on half the data and always cuts exactly 1% of control's orders, not of treatment's">Order values of the control arm only</div>
+      <div class="opt" data-why="Thinks the cap is a correction for control, but capping one arm measures the two arms by different rules">Control's order values, to cap the control arm only</div>
       <div class="opt" data-why="Believes each arm deserves its own percentile, which makes the metric depend on the treatment">Each arm's own 99th percentile</div>
       <div class="opt" data-why="Chooses the cap after seeing the result, which lets the analyst pick a favourable estimate">Whichever cap gives the smallest p-value</div>
     </div>
@@ -237,12 +237,12 @@ fit.params["treat"], fit.bse["treat"]    # 0.2261, 0.0241</code></pre>
     <div class="opts">
       <div class="opt" data-why="Ignores that searches after assignment can be changed by the new ranking, so the covariate carries part of the effect">Number of searches during the test</div>
       <div class="opt" data-why="Treats an outcome of the test as a covariate, which removes the effect itself">Revenue during the test</div>
-      <div class="opt" data-why="Forgets that the trigger day depends on behaviour during the test, which the treatment may affect in other tests">Day of the first search in the test</div>
+      <div class="opt" data-why="Treats a date as harmless, but the new ranking can change whether and when customers search again">Day of the last search in the test</div>
       <div class="opt" data-ok>Revenue in the 28 pre-period days</div>
     </div>
     <div class="callout tip why"><b>Why.</b> A covariate measured before assignment cannot be changed by the treatment, so adjusting for it removes noise without removing effect.</div>
   </div>
-  <aside class="notes"><p>Answer: D. Option C is subtle: in T-101 the first search is not affected by the ranking, but the rule "before assignment" is the one to remember.</p></aside>
+  <aside class="notes"><p>Answer: D. Option C is subtle: a day is not an outcome, but the ranking can change when a customer searches last. The rule "before assignment" is the one to remember.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-2-2" data-auto="lab" data-lab="2.2">

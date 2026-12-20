@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "ds-302",
   "code": "DS-302",
-  "version": "2027.5.0",
+  "version": "2027.5.1",
   "lang": "en",
   "title": {
     "en": "Online Experiments and A/B Testing",
@@ -404,7 +404,7 @@
           "lab": {
             "id": "2.4",
             "title": "City strata in the search test",
-            "summary": "Estimate a city-stratified test with and without post-stratification, on the full test and on a small pilot.",
+            "summary": "Estimate the search test with and without post-stratification by city, on the full test and on a small pilot.",
             "minutes": 25,
             "href": "D2_4_stratification.ipynb",
             "steps": [

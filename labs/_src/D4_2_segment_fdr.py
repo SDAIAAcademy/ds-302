@@ -204,7 +204,8 @@ U.check(set(T.segment[T.bh]) == {"Mandi", "Coffee"}, "the two planted segments s
 # ## Checkpoint
 #
 # 1. Twenty segments, one with p = 0.01. Is that evidence? <details><summary>Answer</summary>Weak: Bonferroni needs
-#    p below 0.0025, and Benjamini-Hochberg would keep it only if it were the smallest and below 0.0025 too.
+#    p below 0.0025, and so does Benjamini-Hochberg when no other segment is small. It would keep p = 0.01 only if
+#    enough other segments were small too, for example as the fourth smallest (0.05 x 4 / 20 = 0.01).
 #    </details>
 # 2. When is the false discovery rate the right target? <details><summary>Answer</summary>When you report a list of
 #    findings and can accept that a stated share of them are false, as in exploring segments; a launch decision on

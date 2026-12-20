@@ -142,7 +142,7 @@ left join (select customer_id, min(day) as exposed_day
 </section>
 
 <section class="slide lab" id="lab-1-1" data-auto="lab" data-lab="1.1">
-  <aside class="notes"><p>AI-tutor lab: an assistant may explain SQL, not write the queries. Walk the room for the inner-join bug (counts of customers per arm fall below 100,000 in step 3) and for a query that counts pre-period orders (no filter on day). The stretch: orders after exposure only lower the control mean because the days before exposure are left out in both arms; the difference barely moves.</p></aside>
+  <aside class="notes"><p>AI-tutor lab: an assistant may explain SQL, not write the queries. Walk the room for the inner-join bug (in step 3 the counts add up to about 80,000 customers per arm, not 100,417 in control and 99,583 in treatment) and for a query that counts pre-period orders (no filter on day). The stretch: orders after exposure only lower the control mean because the days before exposure are left out in both arms; the difference barely moves.</p></aside>
 </section>
 
 <!-- ======================= SESSION 2 ======================= -->
@@ -404,7 +404,7 @@ power = hits / sims</code></pre>
   </table>
   <p class="small mt-s frag">They agree because means of tens of thousands of values are close to a bell curve: the <dfn data-term="central limit theorem">central limit theorem</dfn>.</p>
   <div class="callout warn mt-s frag"><b>What the formula hides.</b> Its SD came from one sample. How much does that matter?</div>
-  <aside class="notes"><p>Lab 1.4, full mode, 400 simulations. Press 1: the two smaller sizes. Ask before press 2: at the formula's size, 83,699 per arm, what will the simulation say? Press 2: 0.77 against 0.80, and above it. With 400 simulations the simulated power has a standard error of about 0.02, so 0.77 against 0.80 is agreement. Press 3: why they agree, the central limit theorem, named here because Day 2 asks when it does not rescue an interval. Press 4: the catch.</p></aside>
+  <aside class="notes"><p>Lab 1.4, full mode: 400 simulations at 83,699 per arm, 200 at the other three sizes. Press 1: the two smaller sizes. Ask before press 2: at the formula's size, 83,699 per arm, what will the simulation say? Press 2: 0.77 against 0.80, and above it. With 400 simulations the simulated power has a standard error of about 0.02, so 0.77 against 0.80 is agreement. Press 3: why they agree, the central limit theorem, named here because Day 2 asks when it does not rescue an interval. Press 4: the catch.</p></aside>
 </section>
 
 <section class="slide" id="small-sample-sd" data-lo="LO4" data-label="One sample">

@@ -1,5 +1,15 @@
 # Changes
 
+## 2027.5.1 (2026-12-20)
+
+Source: a check of every figure in the course against the labs' own full-mode runs.
+
+- Accuracy, slides: `chat-assistant-test` had the two arms of T-401 swapped; 59,797 customers had the chat assistant and 60,203 the old help menu (Lab 4.1).
+- Accuracy, notes: `lab-3-1` said that counting only the tests still alive gives boundaries that are too low and a false-positive rate near 7%; it gives boundaries slightly too high (2.161 against 2.145 on day 28), a rate still near 5% and a little less power. `lab-1-1` now gives the arm sizes that show the inner-join bug, about 80,000 per arm in place of 100,417 and 99,583. `formula-vs-sim` says which size used 400 simulations and which used 200.
+- Accuracy, labs: the first checkpoint answer of Lab 4.2 says when Benjamini-Hochberg would keep p = 0.01 among twenty segments; the text under the first output of Lab 2.2 says the pre-period means are equal apart from a small chance gap. Text only, changed identically in the source and both notebooks.
+- Accuracy, manifest and READMEs: Lab 2.4's summary no longer calls T-101 a city-stratified test; LO5 in `README.md` has the wording of `course.json`; the quick start of `labs/README.md` enters the folder the clone creates, and its data table says that no lab reads `tests_registry.json`.
+- Checkpoints: one wrong option of `check-capping` and one of `check-cuped` could be defended, so they were replaced: a cap on the control arm only, and the day of the last search. The keys and their positions are unchanged.
+
 ## 2027.5.0 (2026-12-16)
 
 Teaching standard of 15 Dec 2026: the course stands alone, every term is introduced before it is used, and slides reveal in speaking order.

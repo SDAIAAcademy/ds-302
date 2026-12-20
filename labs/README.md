@@ -16,7 +16,7 @@ downloaded at run time, so a laptop CPU or a Colab CPU runtime is enough and no 
 **Local**, with [uv](https://docs.astral.sh/uv/):
 ```bash
 git clone https://github.com/SDAIAAcademy/ds-302
-cd online-experiments/labs
+cd ds-302/labs
 uv sync                        # creates .venv from pyproject.toml; uv.lock pins every version
 uv run jupyter lab
 ```
@@ -67,7 +67,8 @@ it still run. Solutions are in `solutions/`.
 | `marketplace.dispatch_sim()` | a marketplace in which couriers are shared between arms | Labs 3.3 and 3.4 |
 | `marketplace.chat_assistant()` | T-401, the chat-assistant test: weekly orders, conversations, complaints | Lab 4.1 |
 | `marketplace.capstone_data()` | the three capstone changes | Lab 4.4, capstone |
-| `data/tests_registry.json`, `srm_tests.csv` | The marketplace's test registry and the daily assignment log of three tests | Lab 1.2 |
+| `data/srm_tests.csv` | the daily assignment log of three tests | Lab 1.2 |
+| `data/tests_registry.json` | the marketplace's test registry | for reference only: no lab reads it |
 | `data/data_inventory.csv` | event fields with their classification, for the purpose-limitation decision | Lab 1.3 |
 | `data/preregistration_T101.json` | T-101's pre-registration: guardrail limits and the decision rule | Lab 4.3 |
 | `data/segments_T205.csv` | twenty segment results of T-205 (menu photos) | Lab 4.2 |

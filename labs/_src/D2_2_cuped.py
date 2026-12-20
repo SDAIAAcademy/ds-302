@@ -52,8 +52,8 @@ print(len(df), "triggered customers")
 print(df.groupby("variant")[["orders_pre", "orders"]].mean().round(3))
 
 # %% [markdown]
-# The pre-period means are equal in both arms (randomisation), the test-period means are not. That is the point:
-# the pre-period carries no effect, only each customer's habit.
+# Randomisation makes the pre-period means equal apart from a small chance gap; the test-period means also carry
+# the effect of the ranking. That is the point: the pre-period carries no effect, only each customer's habit.
 #
 # ## 1 · The unadjusted effect (4')
 #
