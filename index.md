@@ -1,7 +1,7 @@
 ---
 course: "Online Experiments and A/B Testing"
 code: "DS-302"
-version: "2027.6.0"
+version: "2027.6.1"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-302/index.html"
@@ -17,7 +17,7 @@ Run trustworthy online experiments, including tests of AI features, and defend a
 
 Participants run the statistics behind an experimentation programme that includes tests of AI features. On a synthetic event stream from a fictional food-delivery marketplace (the case organisation), they check tests for trust problems, analyse triggered exposure, reduce variance with pre-experiment data, compute intervals for ratio metrics, design sequential tests for daily monitoring, set guardrails for latency, cost and harm, and measure interference through shared couriers, ending on a mock review board that decides launch, iterate or stop.
 
-**Who it is for:** Specialists. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.
+**Who it is for:** Practitioners. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.
 
 **Format:** Intensive: 4 teaching days of four sessions and a capstone day, with a short revision list before Day 1 and a tracked follow-up task
 
@@ -203,4 +203,4 @@ A design and analysis pack for an AI-feature change (pre-registration, sequentia
 
 SDAIA Academy · Data Science Track · Online Experiments and A/B Testing
 
-Course version 2027.6.0 · engine 1.1.2 · built 2026-12-20 · commit e6b8a1d
+Course version 2027.6.1 · engine 1.1.2 · built 2026-12-24 · commit d74f4e2

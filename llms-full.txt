@@ -1,7 +1,7 @@
 ---
 course: "Online Experiments and A/B Testing"
 code: "DS-302"
-version: "2027.6.0"
+version: "2027.6.1"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -14,7 +14,7 @@ Run trustworthy online experiments, including tests of AI features, and defend a
 
 Participants run the statistics behind an experimentation programme that includes tests of AI features. On a synthetic event stream from a fictional food-delivery marketplace (the case organisation), they check tests for trust problems, analyse triggered exposure, reduce variance with pre-experiment data, compute intervals for ratio metrics, design sequential tests for daily monitoring, set guardrails for latency, cost and harm, and measure interference through shared couriers, ending on a mock review board that decides launch, iterate or stop.
 
-- **Audience:** Specialists. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.
+- **Audience:** Practitioners. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.
 - **Prerequisites:** DS-201 Statistical Inference by Simulation; DS-205 Designing and Reading Experiments; Writes SQL with joins and window functions over event logs; Before Day 1: revise power and the two-sample test (the list is in labs/README.md); Setup: a laptop processor with uv, or Google Colab. No lab calls a model or downloads one. Run 00_setup_check before Day 1.
 - **Case study:** A food-delivery marketplace: The case organisation is a fictional food-delivery marketplace in six Saudi cities whose experimentation programme now tests AI features: AI-ranked search and an in-app chat assistant. Participants check its tests for trust problems, size and analyse the AI-ranked search test with variance reduction and ratio intervals, monitor tests daily without inflating false wins, measure how a dispatch test is biased by shared couriers, and sit on its review board. All data is synthetic and generated with fixed seeds: 200,000 customers, about two million orders, a daily-peeking simulator and a marketplace simulator.
 

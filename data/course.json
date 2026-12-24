@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T13:47:26Z",
-    "version": "2027.6.0",
-    "commit": "e6b8a1d"
+    "at": "2026-12-24T03:03:13Z",
+    "version": "2027.6.1",
+    "commit": "d74f4e2"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ds-302",
     "code": "DS-302",
-    "version": "2027.6.0",
+    "version": "2027.6.1",
     "title": "Online Experiments and A/B Testing",
     "tagline": "Run trustworthy online experiments, including tests of AI features, and defend a launch, iterate or stop decision with the right interval",
     "description": "Participants run the statistics behind an experimentation programme that includes tests of AI features. On a synthetic event stream from a fictional food-delivery marketplace (the case organisation), they check tests for trust problems, analyse triggered exposure, reduce variance with pre-experiment data, compute intervals for ratio metrics, design sequential tests for daily monitoring, set guardrails for latency, cost and harm, and measure interference through shared couriers, ending on a mock review board that decides launch, iterate or stop.",
@@ -26,7 +26,7 @@
       "name": "Data Science",
       "level": "Associate"
     },
-    "audience": "Specialists. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.",
+    "audience": "Practitioners. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.",
     "prerequisites": [
       "DS-201 Statistical Inference by Simulation",
       "DS-205 Designing and Reading Experiments",
